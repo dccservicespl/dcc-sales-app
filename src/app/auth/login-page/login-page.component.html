@@ -1,3 +1,70 @@
-<p>
+<!-- <p>
   login-page works!
-</p>
+</p> -->
+<ion-content  fullscreen class="login_bg">
+   
+
+
+  <form> 
+    <ion-list lines="none" class="ion-margin ion-padding ion-text-center">
+
+      <div class="logo_section">
+        <img src="assets/images/logo.png" alt="">
+      </div>
+
+      <ion-item class="ion-margin-vertical">
+        <ion-icon 
+          name="mail-outline" slot="end" color="medium">
+        </ion-icon>
+        <ion-input 
+          formControlName="username" 
+          placeholder="Enter Code">
+        </ion-input>
+      </ion-item>
+
+      <ion-text 
+        class="ion-text-left"
+        color="danger">
+        <p 
+          class="error">
+          *Please enter your username
+        </p>
+      </ion-text>
+
+      <ion-item class="ion-margin-vertical">
+        <ion-icon>
+        </ion-icon>
+        <ion-input 
+          formControlName="password" 
+          placeholder="Enter Password"
+          maxlength="10">
+        </ion-input>
+      </ion-item>
+
+      <ion-text 
+        class="ion-text-left"
+        color="danger">
+        <p 
+          class="error">
+          *Please enter your Password
+        </p>
+        <p 
+          class="error">
+          *Password must be of atleast 10 characters
+        </p>
+      </ion-text>
+
+      <ion-button color="primary" shape="round">Log In</ion-button>
+
+      <p class="signup">
+        <ion-note>
+          Powered by <ion-text routerLink="/home/signup" color="primary">DCC Services PVT.LTD</ion-text>
+        </ion-note>
+      </p>
+      <p class="signup" style="padding: 0; margin: 0;"><b>Version</b> 1.0.0 </p>      
+    </ion-list>
+  </form>
+  
+
+</ion-content>
+
