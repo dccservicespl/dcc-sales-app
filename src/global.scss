@@ -24,3 +24,87 @@
 @import "@ionic/angular/css/text-alignment.css";
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
+
+body {
+    //  font-family: 'Inter', sans-serif !important;
+    //  font-size: 17px;
+    //  background: transparent;
+    //  #f9fafb;
+    font-family: "Inter", sans-serif;
+    font-size: 17px;
+    background: transparent;
+  }
+  //  html.md {
+  //    --ion-default-font: 'Inter', sans-serif !important;
+  // }
+  //  ion-card {
+  //   box-shadow: none;
+  //  }
+  ion-content {
+    --background: #ffffff;
+    // --padding: 5px;
+  }
+  .circleBase {
+    border-radius: 50%;
+  }
+  .type1 {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    background: linear-gradient(90deg, #9cb6e3 0%, #2201a3 100%);
+    box-shadow: 0px 1px 10px rgba(98, 140, 255, 0.5);
+    top: -50px;
+    left: -50px;
+  }
+  .type2 {
+    width: 100px;
+    height: 100px;
+    background: #304d7b;
+  }
+  .circle1 {
+    margin-left: 180px;
+    margin-top: 50px;
+  }
+  .circle2 {
+    position: absolute;
+    top: 150px;
+    left: -20px;
+  }
+  .welcomeMessage {
+    position: absolute;
+    top: 70px;
+    left: 50px;
+    p {
+      font-weight: bold;
+      font-size: 1.8rem;
+      margin-top: 5px;
+    }
+  }
+  .error {
+    font-size: 0.75rem;
+  }
+  .header-section {
+    position: relative;
+    box-shadow: none;
+    padding: 0 0;
+    margin: 0 auto;
+    background: #5a66f2;
+  }
+  .header-section-bg {
+    --background: none;
+    color: #ffffff;
+  }
+  .header-section p {
+    padding: 0 15px;
+    font-size: 14px;
+    opacity: 0.5;
+  }
+  .body-section {
+    --background: #ecedff;
+    width: 100%;
+    height: auto;
+  }
+  .ion-container {
+    padding: 15px;
+    margin: 0 auto;
+  }

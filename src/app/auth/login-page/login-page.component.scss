@@ -13,8 +13,8 @@
   }
   
   ion-list {
-    background: transparent;
-    transform: translateY(20vh);
+    background:transparent;
+    transform: translateY(0vh);
     ion-item {
       border: 1px solid var(--ion-color-medium);
       border-radius: 10px;
@@ -27,6 +27,7 @@
       margin: auto;
       height: 48px;
       --border-radius: 10px;
+      --background: #8cc844;
     }
     .alignItems {
       ion-checkbox, ion-note {
@@ -62,7 +63,7 @@
     padding: 0;
     width: 100%;   
     position: relative;
-    --background: url(/assets/images/bg.jpg) repeat-x #ffffff top center;
+    --background: url(/assets/images/bg.jpg) repeat-x #fff bottom center;
   }
 
   .logo_section{

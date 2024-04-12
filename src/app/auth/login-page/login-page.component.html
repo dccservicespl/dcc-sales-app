@@ -1,10 +1,6 @@
-<!-- <p>
-  login-page works!
-</p> -->
+
 <ion-content  fullscreen class="login_bg">
    
-
-
   <form> 
     <ion-list lines="none" class="ion-margin ion-padding ion-text-center">
 
@@ -12,10 +8,8 @@
         <img src="assets/images/logo.png" alt="">
       </div>
 
-      <ion-item class="ion-margin-vertical">
-        <ion-icon 
-          name="mail-outline" slot="end" color="medium">
-        </ion-icon>
+      <ion-item class="ion-margin-vertical"> 
+        <ion-icon  name="mail-outline" slot="end" color="medium"></ion-icon>
         <ion-input 
           formControlName="username" 
           placeholder="Enter Code">
@@ -25,40 +19,41 @@
       <ion-text 
         class="ion-text-left"
         color="danger">
-        <p 
+        <!-- <p 
           class="error">
           *Please enter your username
-        </p>
+        </p> -->
       </ion-text>
 
       <ion-item class="ion-margin-vertical">
-        <ion-icon>
-        </ion-icon>
+        
+        <ion-icon name="lock-closed-outline"slot="end" color="medium"></ion-icon>
+        
         <ion-input 
           formControlName="password" 
-          placeholder="Enter Password"
-          maxlength="10">
+         
+          placeholder="Enter Password">
         </ion-input>
       </ion-item>
 
       <ion-text 
         class="ion-text-left"
         color="danger">
-        <p 
+        <!-- <p 
           class="error">
           *Please enter your Password
         </p>
         <p 
           class="error">
           *Password must be of atleast 10 characters
-        </p>
+        </p> -->
       </ion-text>
 
-      <ion-button color="primary" shape="round">Log In</ion-button>
+      <ion-button  shape="round">Log In</ion-button>
 
       <p class="signup">
         <ion-note>
-          Powered by <ion-text routerLink="/home/signup" color="primary">DCC Services PVT.LTD</ion-text>
+          Powered by <ion-text routerLink="/home/signup" style="color: #8cc844;">Data Consultants</ion-text>
         </ion-note>
       </p>
       <p class="signup" style="padding: 0; margin: 0;"><b>Version</b> 1.0.0 </p>      
