@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
+import { MainModule } from './main/main.module';
 
 const routes: Routes = [
   {
@@ -8,7 +9,15 @@ const routes: Routes = [
   },
   {
     path: 'main',
-    loadChildren : () => import('./main/main.module').then( m => m.MainModule)
+    // loadChildren : () => import('./main/main.module').then( m => m.MainModule),
+    // component: MainModule,
+
+    children:[
+      {
+        path: 'dashboard',
+        loadChildren:()=>import("./main/dashboard/dashboard.module").then(m=>m.DashboardModule)
+      }
+    ]
   },
 ];
 
