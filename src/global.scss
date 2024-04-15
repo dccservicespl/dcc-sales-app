@@ -188,7 +188,18 @@ body {
     font-weight: 400;
   }
 
-
+  .button2 {
+    width: 100%;
+    background: transparent;
+    border: 1px solid #5a66f2;
+    border-radius: 10px;
+    color: #5a66f2;
+    padding: 5px;
+    margin: 0 auto;
+    text-transform: unset;
+    font-size: 17px;
+    font-weight: 400;
+  }
 
   .date-section {
     padding: 0;
@@ -212,3 +223,41 @@ body {
     margin: 0 auto;
   }
   
+  .Beat-section{
+    position: relative;
+    cursor: pointer;
+  }
+
+  .Beat-section .chevron-section {
+    position: absolute;
+    top: 38%;
+  }
+  
+
+  .Beat-section h2 {
+    padding: 5px 10px;
+    margin: 0;
+    font-size: 17px;
+    font-weight: 400;
+    color: #999;
+  }
+
+  .Beat-section h3 {
+    padding: 5px 10px;
+    margin: 0;
+    font-size:18px;
+    font-weight: 400;
+    color: #270046;
+  }
+
+  .Beat-section h3 span {
+    background: #acd4b2;
+    color: #18311c;
+    width: 35px;
+    height: 35px;
+    display: inline-block;
+    text-align: center;
+    border-radius: 50%;
+    line-height: 35px;
+    font-size: 15px;
+  }

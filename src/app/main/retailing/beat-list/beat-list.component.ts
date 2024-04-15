@@ -5,10 +5,10 @@ import { Component, OnInit } from '@angular/core';
   templateUrl: './beat-list.component.html',
   styleUrls: ['./beat-list.component.scss'],
 })
-export class BeatListComponent  implements OnInit {
+export class BeatListComponent   {
 
   constructor() { }
 
-  ngOnInit() {}
+
 
 }
