@@ -1,14 +1,17 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-retailing-dashboard',
   templateUrl: './retailing-dashboard.component.html',
   styleUrls: ['./retailing-dashboard.component.scss'],
 })
-export class RetailingDashboardComponent  implements OnInit {
+export class RetailingDashboardComponent  {
 
-  constructor() { }
+  constructor(private router : Router) { }
 
-  ngOnInit() {}
+  gotoBeatList(){
+    this.router.navigate(['/retailing/beat-list']);
+  }
 
 }
