@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login-page',
@@ -7,7 +8,11 @@ import { Component, OnInit } from '@angular/core';
 })
 export class LoginPageComponent  {
 
-  constructor() { }
+  constructor(private route: Router) { }
+
+  onSubmit(){
+    this.route.navigate(['/main/dashboard']);
+  }
 
 
 
