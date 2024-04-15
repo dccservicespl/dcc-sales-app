@@ -11,7 +11,11 @@ import { AlertController, LoadingController, ModalController, ToastController } 
 })
 export class DashboardPageComponent {
 
-  
+  constructor(private router : Router) { }
+
+  navigateToRetailing(){
+    this.router.navigate(['/retailing/retailing-dashboard']);
+  }
 
   
   }
