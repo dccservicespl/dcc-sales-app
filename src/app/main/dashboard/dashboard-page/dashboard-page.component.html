@@ -1,7 +1,3 @@
-<!-- <p>
-  dashboard-page works!
-</p> -->
-
 <ion-header class="header-section">
   <ion-toolbar class="header-section-bg">
     <ion-buttons slot="start">
@@ -11,7 +7,171 @@
       <ion-title>Dashboard</ion-title>
     </ion-buttons>
     <ion-text slot="end">
-      <p>V 1.0.0</p> 
+      <p>V 1.0.0</p>
     </ion-text>
   </ion-toolbar>
 </ion-header>
+
+<ion-content [fullscreen]="true" fullscreen class="body-section">
+  <div class="ion-container">
+
+    <section class="card-section">
+
+      <ion-row>
+        <ion-col>
+          <div class="box-section2 p-10 color-out-line1">
+            <div class="card_icon"> <img src="assets/images/retailing.png" alt=""> </div>
+           <h6>Retailing</h6>
+          </div>
+
+        </ion-col>
+        <ion-col>
+          <div class="box-section2 p-10 color-out-line1">
+            <div class="card_icon"> <img src="assets/images/Official-Work.png" alt=""> </div>
+            <h6>Official Work</h6>
+          </div>
+
+        </ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col>
+          <div class="box-section2 p-10 color-out-line1">
+            <div class="card_icon"> <img src="assets/images/joint-work.png" alt=""> </div>
+           <h6>Joint Work</h6>
+          </div>
+
+        </ion-col>
+        <ion-col>
+          <div class="box-section2 p-10 color-out-line1">
+            <div class="card_icon"> <img src="assets/images/mark-leave.png" alt=""> </div>
+            <h6>Mark Leave</h6>
+          </div>
+
+        </ion-col>
+      </ion-row>
+      
+    </section>
+
+
+    <section class="card-section">
+
+          <div class="date-section">
+            <ion-row >
+              <ion-col>
+                <p style="padding-top: 15px;">My Activity</p>
+              </ion-col>
+              <ion-col>
+                <ion-item>
+                  <ion-input label=""  id="open_cal" value="04-15-2024"></ion-input>
+                </ion-item>
+                
+              
+
+                <ion-popover [trigger]="'open_cal'" class="date_box_date">
+                  <ng-template>
+                    <ion-content>
+                      <ion-datetime  presentation="date" value="04-15-2024"
+                      #popoverDate 
+                      showDefaultButtons="true" mode='md' ></ion-datetime>
+                    </ion-content>
+                  </ng-template>
+                </ion-popover>
+
+              </ion-col>
+            </ion-row>
+          </div>
+
+    
+    <div class="timeline">
+
+        <div class="container   right" >
+          <div class="card-timeline">
+            <ion-grid>
+              <ion-row>
+                <ion-col>
+
+                  <div class="thumbnail_img" >
+                    <img src="assets/images/user.png" alt="">
+                  </div>
+
+                  <h2>Store Login</h2>                  
+                  <p>Apr 15, 2024, 11:08:04 AM</p>
+
+                  <div >
+                    <h3> &#8377;8450</h3>
+                  </div>
+                  
+                </ion-col>
+        
+              
+                
+                </ion-row>
+              <ion-row>
+                
+                
+              </ion-row>
+            </ion-grid>
+
+          </div>
+        </div>
+
+        <div class="container   right" >
+          <div class="card-timeline">
+            <ion-grid>
+              <ion-row>
+                <ion-col>
+
+                  <div class="thumbnail_img" >
+                    <img src="assets/images/user.png" alt="">
+                  </div>
+
+                  <h2>Store Login</h2>                  
+                  <p>Apr 15, 2024, 11:08:04 AM</p>
+
+                  <div >
+                    <h3> &#8377;8450</h3>
+                  </div>
+                  
+                </ion-col>
+        
+              
+                
+                </ion-row>
+              <ion-row>
+                
+                
+              </ion-row>
+            </ion-grid>
+
+          </div>
+        </div>
+        
+
+    </div>
+    <!-- <div class="Invoice-sale-box" >
+      <ion-row>
+        <ion-col>
+          <ion-item>
+            <ion-label style="text-align: center"
+              >Activity not found for this Date</ion-label
+            >
+          </ion-item>
+        </ion-col>
+      </ion-row>
+    </div> -->
+
+
+
+      
+    </section>
+
+
+
+
+
+
+    
+
+  </div>
+</ion-content>
