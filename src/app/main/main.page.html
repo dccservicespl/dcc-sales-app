@@ -1,0 +1,44 @@
+
+<footer class="footer-section">
+    <!-- <ion-tabs>
+      <ion-tab-bar slot="bottom">
+        <ion-tab-button *ngFor="let tab of tabMenu" 
+        tab="{{tab.tabUrl}}" disabled="{{tab.disabled}}" class="footer-button">
+          <ion-label>{{tab.tabName}}</ion-label>
+          <ion-icon name="{{tab.tabIcon}}"></ion-icon>
+        </ion-tab-button>
+      </ion-tab-bar>
+    </ion-tabs> -->
+
+    <ion-tabs>  
+
+      <ion-fab  vertical="bottom" horizontal="center" translucent="true">
+        <ion-fab-button >
+          <ion-icon name="home-outline"></ion-icon>
+        </ion-fab-button>
+      </ion-fab>
+      
+      <ion-tab-bar slot="bottom" class="ion-no-border">
+        <ion-tab-button>
+          <ion-icon name="apps"></ion-icon>
+        </ion-tab-button>
+    
+        <ion-tab-button class="comments" >
+          <ion-icon name="bar-chart"></ion-icon>
+          <!-- <ion-badge *ngIf="new_message">{{new_message}}</ion-badge> -->
+        </ion-tab-button>
+    
+        <svg height="50" viewBox="0 0 100 50" width="100" xmlns="http://www.w3.org/2000/svg"><path d="M100 0v50H0V0c.543 27.153 22.72 49 50 49S99.457 27.153 99.99 0h.01z" fill="red" fill-rule="evenodd"></path></svg>
+    
+        <ion-tab-button class="notifs" >
+            <div class="notification-no"> </div> 
+          <ion-icon name="notifications"></ion-icon>     
+          <!-- <ion-badge *ngIf="new_activities">{{new_activities}}</ion-badge> -->
+        </ion-tab-button>
+    
+        <ion-tab-button >
+          <ion-icon name="person"></ion-icon>
+        </ion-tab-button>
+      </ion-tab-bar>
+    </ion-tabs>
+  </footer>

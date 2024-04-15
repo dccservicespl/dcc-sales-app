@@ -8,16 +8,17 @@ const routes: Routes = [
     loadChildren: () => import('./auth/auth.module').then( m => m.AuthModule)
   },
   {
-    path: 'main',
-    // loadChildren : () => import('./main/main.module').then( m => m.MainModule),
-    // component: MainModule,
+    path: 'main', 
+    loadChildren: () => import('./main/main.module').then( m => m.MainModule)
+    
+    // loadChildren : () => import('./main/main.module').then( m => m.MainModule)
 
-    children:[
-      {
-        path: 'dashboard',
-        loadChildren:()=>import("./main/dashboard/dashboard.module").then(m=>m.DashboardModule)
-      }
-    ]
+    // children:[
+    //   {
+    //     path: 'dashboard',
+    //     loadChildren:()=>import("./main/dashboard/dashboard.module").then(m=>m.DashboardModule)
+    //   }
+    // ]
   },
 ];
 

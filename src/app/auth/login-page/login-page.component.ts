@@ -11,7 +11,7 @@ export class LoginPageComponent  {
   constructor(private route: Router) { }
 
   onSubmit(){
-    this.route.navigate(['/main/dashboard']);
+    this.route.navigate(['/main']);
   }
 
 
