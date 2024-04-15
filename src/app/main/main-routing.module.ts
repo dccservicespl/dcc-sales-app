@@ -1,9 +1,17 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { MainPage } from './main.page';
 
 const routes: Routes = [
   {
-    path: '',loadChildren:()=>import('./dashboard/dashboard.module').then(m=>m.DashboardModule)
+    path: '',
+    component : MainPage,
+
+    children:[
+      {
+        path:'', loadChildren:()=>import('./dashboard/dashboard.module').then(m=>m.DashboardModule)
+      }
+    ]
   }
 ];
 
