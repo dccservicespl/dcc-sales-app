@@ -90,6 +90,30 @@ body {
       0 0.25rem 0.53125rem rgba(4, 9, 20, 0.05),
       0 0.125rem 0.1875rem rgba(4, 9, 20, 0.03);
   }
+
+  .card-searchbar {
+
+    margin: 0 auto 15px ;
+    padding: 0 ;
+    border: 1px solid #cacaca;
+    border-radius: 15px !important;
+    position: relative;
+
+  }
+
+  .card-searchbar .sc-ion-searchbar-md-h {
+    --background: #ffffff;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    position: relative;
+    --border-radius: 15px !important;
+    --box-shadow: none;
+  }
+
+
+
+
+  
   .p-10 {
     padding: 10px;
   }
@@ -99,8 +123,8 @@ body {
     margin: 0 auto;
     text-align: center;
     font-size: 14px;
-    font-weight: 400;
     color: #030629;
+    font-weight: 300;
   }
 
 
@@ -201,6 +225,19 @@ body {
     font-weight: 400;
   }
 
+  .header-section .button3 {
+    width: 100%;
+    --background: transparent;
+    color: #ffffff;
+    --box-shadow: none;
+    padding: 0;
+    margin: 0 auto;
+    text-transform: unset;
+    font-size: 14px;
+    font-weight: 300;
+  }
+  
+
   .date-section {
     padding: 0;
     margin: 0 auto;
@@ -211,6 +248,7 @@ body {
     margin: 0;
     font-size: 15px;
     color: #05092f;
+    font-weight: 300;
   }
 
   .card_icon_circle {
@@ -230,28 +268,29 @@ body {
 
   .Beat-section .chevron-section {
     position: absolute;
-    top: 38%;
+    top: 32%;
+    right: 20%;
   }
   
 
   .Beat-section h2 {
-    padding: 5px 10px;
+    padding: 10px 10px;
     margin: 0;
-    font-size: 17px;
-    font-weight: 400;
-    color: #999;
-  }
-
-  .Beat-section h3 {
-    padding: 5px 10px;
-    margin: 0;
-    font-size:18px;
-    font-weight: 400;
+    font-size: 15px;
+    font-weight: 300;
     color: #270046;
   }
 
+  .Beat-section h3 {
+    padding: 0 0 5px 10px;
+    margin: 0;
+    font-size: 12px;
+    font-weight: 300;
+    color: #999;
+  }
+
   .Beat-section h3 span {
-    background: #acd4b2;
+    background: #e8e5e5;
     color: #18311c;
     width: 35px;
     height: 35px;

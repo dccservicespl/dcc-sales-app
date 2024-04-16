@@ -18,8 +18,8 @@ const routes: Routes = [
 
   },
   {
-    
-    path: 'retailing-dashboard',
+    // retailing-dashboard
+    path: '',
     component: RetailingDashboardComponent,
 
   },
