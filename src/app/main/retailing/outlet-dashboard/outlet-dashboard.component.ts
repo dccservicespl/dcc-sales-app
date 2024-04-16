@@ -5,10 +5,10 @@ import { Component, OnInit } from '@angular/core';
   templateUrl: './outlet-dashboard.component.html',
   styleUrls: ['./outlet-dashboard.component.scss'],
 })
-export class OutletDashboardComponent  implements OnInit {
+export class OutletDashboardComponent  {
 
   constructor() { }
 
-  ngOnInit() {}
+
 
 }

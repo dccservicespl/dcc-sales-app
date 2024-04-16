@@ -141,65 +141,8 @@ body {
     margin: 0 auto;
   }
 
-  .color_box1{
-    background:#8cc844;
-  }
 
-  .color-out-line1{
-    border: 1px solid #8cc844;
-  }
-
-  .color_box2{
-    background:#c5e4a1;
-  }
-
-
-  .color-out-line2{
-    border: 1px solid #c5e4a1;
-  }
-
-  .color_box3{
-    background:#f2f2f2;
-  }
-
-  .color-out-line3{
-    border: 1px solid #f2f2f2;
-  }
-
-  .color_box4{
-    background:#742a81;
-  }
-
-  .color-out-line4{
-    border: 1px solid #742a81;
-  }
-
-  .color_box5{
-    background:#8495c1;
-  }
-
-  .color-out-line5{
-    border: 1px solid #8495c1;
-  }
-
-  .color_box6{
-    background:#fed06e;
-  }
-
-  .color-out-line6{
-    border: 1px solid #fed06e;
-  }
-
-  .color_box7{
-    background:#ff8a69;
-  }
-
-  .color-out-line7{
-    border: 1px solid #ff8a69;
-  }
-
-
-
+  
   .button1 {
     width: 100%;
     background: #5a66f2;
@@ -236,7 +179,76 @@ body {
     font-size: 14px;
     font-weight: 300;
   }
-  
+
+
+  .button4 {
+    width: 100%;
+    border-radius: 10px;
+    color: #ffffff;
+    padding: 5px;
+    margin: 0 auto;
+    text-transform: unset;
+    font-weight: 400;
+  }
+
+
+
+  .color_box1{
+    background:#8cc844 !important;
+  }
+
+  .color-out-line1{
+    border: 1px solid #8cc844 !important;
+  }
+
+  .color_box2{
+    background:#c5e4a1 !important;
+  }
+
+
+  .color-out-line2{
+    border: 1px solid #c5e4a1 !important;
+  }
+
+  .color_box3{
+    background:#f2f2f2 !important;
+  }
+
+  .color-out-line3{
+    border: 1px solid #f2f2f2 !important;
+  }
+
+  .color_box4{
+    background:#742a81 !important;
+  }
+
+  .color-out-line4{
+    border: 1px solid #742a81 !important;
+  }
+
+  .color_box5{
+    background:#8495c1 !important;
+  }
+
+  .color-out-line5{
+    border: 1px solid #8495c1 !important;
+  }
+
+  .color_box6{
+    background:#fed06e !important;
+  }
+
+  .color-out-line6{
+    border: 1px solid #fed06e !important;
+  }
+
+  .color_box7{
+    background:#ff8a69 !important;
+  }
+
+  .color-out-line7{
+    border: 1px solid #ff8a69 !important;
+  }
 
   .date-section {
     padding: 0;
@@ -271,7 +283,19 @@ body {
     top: 32%;
     right: 20%;
   }
-  
+  .Beat-section h1 {
+    padding: 10px 5px 0px 10px;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 400;
+  }
+
+  .Beat-section h1 b {
+    font-weight: 300;
+    color: #080622;    
+    font-size: 12px;
+  } 
+
 
   .Beat-section h2 {
     padding: 10px 10px;
@@ -289,6 +313,11 @@ body {
     color: #999;
   }
 
+  .Beat-section h3 b {
+    font-weight: 300;
+    color: #080622;
+  }  
+
   .Beat-section h3 span {
     background: #e8e5e5;
     color: #18311c;
@@ -299,4 +328,9 @@ body {
     border-radius: 50%;
     line-height: 35px;
     font-size: 15px;
+  }
+
+  .LastOrder .Beat-section {
+    border-bottom: 1px solid #e6e5e5;
+    padding: 5px;
   }
