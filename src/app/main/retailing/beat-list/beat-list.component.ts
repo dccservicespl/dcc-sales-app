@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-beat-list',
@@ -7,7 +8,11 @@ import { Component, OnInit } from '@angular/core';
 })
 export class BeatListComponent   {
 
-  constructor() { }
+  constructor(private route:Router) { }
+
+  gotoOutlet(){
+    this.route.navigate(['main/retailing/outlet-list']);
+  }
 
 
 
