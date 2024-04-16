@@ -14,7 +14,7 @@ export class DashboardPageComponent {
   constructor(private router : Router) { }
 
   navigateToRetailing(){
-    this.router.navigate(['/retailing/retailing-dashboard']);
+    this.router.navigate(['main/retailing/retailing-dashboard']);
   }
 
   

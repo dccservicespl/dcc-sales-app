@@ -20,10 +20,6 @@ const routes: Routes = [
     //   }
     // ]
   },
-  {
-    path: 'retailing',
-    loadChildren: () => import('./main/retailing/retailing.module').then( m => m.RetailingModule)
-  }
 ];
 
 @NgModule({

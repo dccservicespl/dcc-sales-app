@@ -10,6 +10,9 @@ const routes: Routes = [
     children:[
       {
         path:'', loadChildren:()=>import('./dashboard/dashboard.module').then(m=>m.DashboardModule)
+      },
+      {
+        path:'retailing', loadChildren:()=>import('./retailing/retailing.module').then(m=>m.RetailingModule)
       }
     ]
   }

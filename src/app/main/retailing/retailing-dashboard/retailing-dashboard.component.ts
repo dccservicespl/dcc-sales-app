@@ -11,7 +11,7 @@ export class RetailingDashboardComponent  {
   constructor(private router : Router) { }
 
   gotoBeatList(){
-    this.router.navigate(['/retailing/beat-list']);
+    this.router.navigate(['main/retailing/beat-list']);
   }
 
 }
