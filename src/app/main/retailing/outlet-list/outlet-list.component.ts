@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-outlet-list',
@@ -7,8 +8,12 @@ import { Component, OnInit } from '@angular/core';
 })
 export class OutletListComponent   {
 
-  constructor() { }
+  constructor(private route : Router) { }
 
+  goToOutletDashboard(){
+    this.route.navigate(['main/retailing/outlet-dashboard']);
+  }
 
+ 
 
 }

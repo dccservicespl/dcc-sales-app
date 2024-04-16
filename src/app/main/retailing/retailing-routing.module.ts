@@ -1,8 +1,9 @@
-import { NgModule } from '@angular/core';
+import { Component, NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { BeatListComponent } from './beat-list/beat-list.component';
 import { OutletListComponent } from './outlet-list/outlet-list.component';
 import { RetailingDashboardComponent } from './retailing-dashboard/retailing-dashboard.component';
+import { OutletDashboardComponent } from './outlet-dashboard/outlet-dashboard.component';
 
 const routes: Routes = [
   {
@@ -23,6 +24,12 @@ const routes: Routes = [
     component: RetailingDashboardComponent,
 
   },
+  {
+    path:'outlet-dashboard',
+    component: OutletDashboardComponent
+
+  }
+ 
 
 ];
 

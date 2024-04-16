@@ -1,4 +1,5 @@
 import { Component, NgZone } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'app-users',
@@ -7,9 +8,12 @@ import { Component, NgZone } from '@angular/core';
 })
 export class MainPage {
 
-    constructor(){
+    constructor(private router: Router,){
         console.log("Main Page...");
         
     }
 
+    goToDashboard(){
+        this.router.navigate(['/main']);
+      }
  }
