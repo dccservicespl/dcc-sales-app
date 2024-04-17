@@ -50,10 +50,10 @@ export class AuthenticationService {
   }
 
   checkToken() {
-    let userDetails: any = localStorage.getItem('userDetails');
+    let userDetails: any = localStorage.getItem('userDetails'); 
 
     if (userDetails !== null) {
-      userDetails = JSON.parse(userDetails);
+      userDetails = JSON.parse(userDetails); 
       // JSON.parse(localStorage?.getItem('userDetails') || '')
       this.fetchUesrById(userDetails?.userId).subscribe({
         next: (res: any) => {
