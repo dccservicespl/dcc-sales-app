@@ -1,65 +1,67 @@
-
-<ion-content  fullscreen class="login_bg">
-   
-  <form> 
+<ion-content fullscreen class="login_bg">
+  <form [formGroup]="form">
     <ion-list lines="none" class="ion-margin ion-padding ion-text-center">
-
       <div class="logo_section">
-        <img src="assets/images/logo.png" alt="">
+        <img src="assets/images/logo.png" alt="" />
       </div>
 
-      <ion-item class="ion-margin-vertical"> 
-        <ion-icon  name="mail-outline" slot="end" color="medium"></ion-icon>
-        <ion-input 
-          formControlName="username" 
-          placeholder="Enter Code">
+      <ion-item class="ion-margin-vertical">
+        <ion-icon name="mail-outline" slot="end" color="medium"></ion-icon>
+         <ion-input formControlName="username" placeholder="Enter Code" maxlength="7" >
         </ion-input>
       </ion-item>
 
-      <ion-text 
+      <ion-text
         class="ion-text-left"
-        color="danger">
-        <!-- <p 
-          class="error">
-          *Please enter your username
-        </p> -->
+        color="danger"
+        *ngIf="!form.get('username').valid && form.get('username').touched">
+        <p 
+        class="error" 
+        *ngIf="form.get('username').invalid && form.get('username').errors.required">
+        *Please enter your username
+      </p>
       </ion-text>
 
       <ion-item class="ion-margin-vertical">
-        
-        <ion-icon name="lock-closed-outline"slot="end" color="medium"></ion-icon>
-        
+        <ion-icon (click) = "onChange()"
+          [name] = "isTypePassword ? 'lock-closed-outline' : 'lock-open-outline'"
+          slot="end"
+          [color] = "isTypePassword ? 'medium' : 'primary'"
+        ></ion-icon>
+
         <ion-input 
-          formControlName="password" 
-         
-          placeholder="Enter Password">
+        formControlName="password" 
+        placeholder="Enter Password"
+        [type] = "isTypePassword ? 'password' : 'text'"
+        maxlength="10">
         </ion-input>
       </ion-item>
 
-      <ion-text 
-        class="ion-text-left"
-        color="danger">
-        <!-- <p 
-          class="error">
+      <ion-text class="ion-text-left" color="danger"
+        *ngIf="!form.get('password').valid && form.get('password').touched">
+        <p 
+          class="error"
+          *ngIf="form.get('password').invalid && form.get('password').errors.required">
           *Please enter your Password
         </p>
         <p 
-          class="error">
+          class="error"
+          *ngIf="form.get('password').dirty">
           *Password must be of atleast 10 characters
-        </p> -->
+        </p>
       </ion-text>
 
-      <ion-button  shape="round" (click)="onSubmit()">Log In</ion-button>
+      <ion-button shape="round" (click)="onSubmit()">Log In</ion-button>
 
       <p class="signup">
         <ion-note>
-          Powered by <ion-text routerLink="/home/signup" style="color: #8cc844;">Data Consultants</ion-text>
+          Powered by
+          <ion-text routerLink="/home/signup" style="color: #8cc844"
+            >Data Consultants</ion-text
+          >
         </ion-note>
       </p>
-      <p class="signup" style="padding: 0; margin: 0;"><b>Version</b> 1.0.0 </p>      
+      <p class="signup" style="padding: 0; margin: 0"><b>Version</b> 1.0.0</p>
     </ion-list>
   </form>
-  
-
 </ion-content>
-
