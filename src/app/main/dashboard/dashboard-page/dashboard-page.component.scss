@@ -4,10 +4,13 @@
     padding: 0 ;
     border-radius: 10px;
     position: relative;
-    box-shadow: 0 0.46875rem 2.1875rem rgba(4, 9, 20, 0.03),
-      0 0.9375rem 1.40625rem rgba(4, 9, 20, 0.03),
-      0 0.25rem 0.53125rem rgba(4, 9, 20, 0.05),
-      0 0.125rem 0.1875rem rgba(4, 9, 20, 0.03);
+    border: 1px solid #999;
+    // box-shadow: 0 0.46875rem 2.1875rem rgba(4, 9, 20, 0.03),
+    //   0 0.9375rem 1.40625rem rgba(4, 9, 20, 0.03),
+    //   0 0.25rem 0.53125rem rgba(4, 9, 20, 0.05),
+    //   0 0.125rem 0.1875rem rgba(4, 9, 20, 0.03);
+
+
   }
 
 
@@ -81,14 +84,14 @@
     background-color: #5c2dff;
     top: 0;
     bottom: 0;
-    left: 50%;
+    left: 3%;
     margin-left: -3px;
   }
   .container {
-    padding: 10px 40px;
+    padding: 10px 10px;
     position: relative;
     background-color: inherit;
-    width: 50%;
+    width:95%;
   }
   
   /* The circles on the timeline */
@@ -112,7 +115,7 @@
   
   /* Place the container to the right */
   .right {
-    left: 50%;
+    left: 3.7%;
   }
   
   /* Add arrows to the left container (pointing right) */
@@ -137,10 +140,10 @@
     top: 22px;
     width: 0;
     z-index: 1;
-    left: 30px;
+    left: 0;
     border: medium solid white;
     border-width: 10px 10px 10px 0;
-    border-color: transparent white transparent transparent;
+    border-color: transparent #999 transparent transparent;
   }
   
   /* Fix the circle for containers on the right side */
@@ -172,7 +175,7 @@
     left: 28px;
     border: medium solid white;
     border-width: 10px 10px 10px 0;
-    border-color: transparent white transparent transparent;
+    border-color: transparent #999 transparent transparent;
     }
   
     /* Make sure all circles are at the same spot */
