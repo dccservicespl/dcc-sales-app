@@ -27,7 +27,11 @@
     "@capacitor/core": "^5.0.0",
     "@capacitor/geolocation": "^5.0.0",
     "@capacitor/google-maps": "^5.0.0",
+<<<<<<< HEAD
+    "@capacitor/network": "^6.0.0",
+=======
     "@capacitor/preferences": "^6.0.0",
+>>>>>>> 005cf0648a2a83cd204ab496d3dadbc1b8f1676d
     "@ionic/angular": "^7.0.0",
     "ionicons": "^7.0.0",
     "rxjs": "~7.8.0",

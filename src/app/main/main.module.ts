@@ -4,13 +4,15 @@ import { CommonModule } from '@angular/common';
 import { MainRoutingModule } from './main-routing.module';
 import { IonicModule } from '@ionic/angular';
 import { MainPage } from './main.page';
+import { ComponentsModule } from '../components/components.module';
 
 @NgModule({
   declarations: [MainPage],
   imports: [
     CommonModule,
     MainRoutingModule,
-    IonicModule
+    IonicModule,
+    ComponentsModule
   ]
 })
 export class MainModule { }
