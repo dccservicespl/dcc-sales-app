@@ -8,7 +8,7 @@ import { OutletDashboardComponent } from './outlet-dashboard/outlet-dashboard.co
 const routes: Routes = [
   {
     
-    path: 'beat-list',
+    path: 'beat-list/:id',
     component: BeatListComponent,
 
   },
