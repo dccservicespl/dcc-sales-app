@@ -1,4 +1,14 @@
 
+<ion-content fullscreen class="body-section">
+  <ion-modal [isOpen]="status === false" class="ion-padding-error">
+    <ng-template>
+      <ion-content>
+        <app-empty-screen [model]="model" (retry)="checkStatus($event)"></app-empty-screen>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>
+
 <footer class="footer-section">
     <!-- <ion-tabs>
       <ion-tab-bar slot="bottom">

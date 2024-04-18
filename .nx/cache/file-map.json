@@ -1,0 +1,430 @@
+{
+  "version": "6.0",
+  "nxVersion": "18.3.0",
+  "deps": {
+    "@angular/animations": "^17.0.2",
+    "@angular/common": "^17.0.2",
+    "@angular/compiler": "^17.0.2",
+    "@angular/core": "^17.0.2",
+    "@angular/forms": "^17.0.2",
+    "@angular/platform-browser": "^17.0.2",
+    "@angular/platform-browser-dynamic": "^17.0.2",
+    "@angular/router": "^17.0.2",
+    "@awesome-cordova-plugins/android-permissions": "^6.6.0",
+    "@awesome-cordova-plugins/location-accuracy": "^6.6.0",
+    "@capacitor/core": "^5.0.0",
+    "@capacitor/geolocation": "^5.0.0",
+    "@capacitor/google-maps": "^5.0.0",
+    "@capacitor/network": "^6.0.0",
+    "@ionic/angular": "^7.0.0",
+    "ionicons": "^7.0.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "zone.js": "~0.14.2",
+    "@angular-devkit/build-angular": "^17.0.0",
+    "@angular-eslint/builder": "^17.0.0",
+    "@angular-eslint/eslint-plugin": "^17.0.0",
+    "@angular-eslint/eslint-plugin-template": "^17.0.0",
+    "@angular-eslint/schematics": "^17.0.0",
+    "@angular-eslint/template-parser": "^17.0.0",
+    "@angular/cli": "^17.0.0",
+    "@angular/compiler-cli": "^17.0.2",
+    "@angular/language-service": "^17.0.2",
+    "@capacitor/cli": "^5.0.0",
+    "@ionic/angular-toolkit": "^11.0.1",
+    "@types/jasmine": "~5.1.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.57.0",
+    "eslint-plugin-import": "^2.29.1",
+    "eslint-plugin-jsdoc": "^48.2.1",
+    "eslint-plugin-prefer-arrow": "1.2.2",
+    "jasmine-core": "~5.1.0",
+    "jasmine-spec-reporter": "~5.0.0",
+    "karma": "~6.4.0",
+    "karma-chrome-launcher": "~3.2.0",
+    "karma-coverage": "~2.2.0",
+    "karma-jasmine": "~5.1.0",
+    "karma-jasmine-html-reporter": "~2.1.0",
+    "typescript": "~5.2.2"
+  },
+  "pathMappings": {},
+  "nxJsonPlugins": [],
+  "fileMap": {
+    "projectFileMap": {},
+    "nonProjectFiles": [
+      {
+        "file": ".browserslistrc",
+        "hash": "8928530114349553238"
+      },
+      {
+        "file": ".editorconfig",
+        "hash": "17241496168097493888"
+      },
+      {
+        "file": ".eslintrc.json",
+        "hash": "3555539555184033037"
+      },
+      {
+        "file": ".gitignore",
+        "hash": "13924459389979241635"
+      },
+      {
+        "file": ".vscode/extensions.json",
+        "hash": "9820145720478233062"
+      },
+      {
+        "file": ".vscode/settings.json",
+        "hash": "14730831395863803542"
+      },
+      {
+        "file": "angular.json",
+        "hash": "14215648430791989837"
+      },
+      {
+        "file": "ionic.config.json",
+        "hash": "18089448441077437268"
+      },
+      {
+        "file": "karma.conf.js",
+        "hash": "15586218685649057480"
+      },
+      {
+        "file": "package-lock.json",
+        "hash": "11572466739627133194"
+      },
+      {
+        "file": "package.json",
+        "hash": "9343815422287630026"
+      },
+      {
+        "file": "src/app/app-routing.module.ts",
+        "hash": "12822417388161437823"
+      },
+      {
+        "file": "src/app/app.component.html",
+        "hash": "1863388359251399181"
+      },
+      {
+        "file": "src/app/app.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/app.component.spec.ts",
+        "hash": "8509923302263693287"
+      },
+      {
+        "file": "src/app/app.component.ts",
+        "hash": "3442851017626927042"
+      },
+      {
+        "file": "src/app/app.module.ts",
+        "hash": "9314004463298906653"
+      },
+      {
+        "file": "src/app/auth/auth-routing.module.ts",
+        "hash": "4634697530949997827"
+      },
+      {
+        "file": "src/app/auth/auth.module.ts",
+        "hash": "15221611612466879146"
+      },
+      {
+        "file": "src/app/auth/login-page/login-page.component.html",
+        "hash": "17928478774557275660"
+      },
+      {
+        "file": "src/app/auth/login-page/login-page.component.scss",
+        "hash": "15519472352198398741"
+      },
+      {
+        "file": "src/app/auth/login-page/login-page.component.spec.ts",
+        "hash": "16631965356984239639"
+      },
+      {
+        "file": "src/app/auth/login-page/login-page.component.ts",
+        "hash": "17852621110510579403"
+      },
+      {
+        "file": "src/app/home/home-routing.module.ts",
+        "hash": "7920919376139784282"
+      },
+      {
+        "file": "src/app/home/home.module.ts",
+        "hash": "6896698746494463234"
+      },
+      {
+        "file": "src/app/home/home.page.html",
+        "hash": "12244080597320621527"
+      },
+      {
+        "file": "src/app/home/home.page.scss",
+        "hash": "8148748346756957973"
+      },
+      {
+        "file": "src/app/home/home.page.spec.ts",
+        "hash": "13869736993720727379"
+      },
+      {
+        "file": "src/app/home/home.page.ts",
+        "hash": "8343912944577920427"
+      },
+      {
+        "file": "src/app/main/attendance/add-attendance/add-attendance.component.html",
+        "hash": "4777030769684156517"
+      },
+      {
+        "file": "src/app/main/attendance/add-attendance/add-attendance.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/main/attendance/add-attendance/add-attendance.component.spec.ts",
+        "hash": "18147551338045520359"
+      },
+      {
+        "file": "src/app/main/attendance/add-attendance/add-attendance.component.ts",
+        "hash": "10043153949216972430"
+      },
+      {
+        "file": "src/app/main/attendance/attendance-routing.module.ts",
+        "hash": "2480276895183983004"
+      },
+      {
+        "file": "src/app/main/attendance/attendance.module.ts",
+        "hash": "298063990242467865"
+      },
+      {
+        "file": "src/app/main/attendance/attendance.page.html",
+        "hash": "1055616870244657609"
+      },
+      {
+        "file": "src/app/main/attendance/attendance.page.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/main/attendance/attendance.page.ts",
+        "hash": "6849776957012290294"
+      },
+      {
+        "file": "src/app/main/attendance/service/attendance.service.ts",
+        "hash": "16432655755184654899"
+      },
+      {
+        "file": "src/app/main/dashboard/dashboard-page/dashboard-page.component.html",
+        "hash": "6942966063630377188"
+      },
+      {
+        "file": "src/app/main/dashboard/dashboard-page/dashboard-page.component.scss",
+        "hash": "16625476986450970584"
+      },
+      {
+        "file": "src/app/main/dashboard/dashboard-page/dashboard-page.component.spec.ts",
+        "hash": "9634764532413684295"
+      },
+      {
+        "file": "src/app/main/dashboard/dashboard-page/dashboard-page.component.ts",
+        "hash": "15637201514381497042"
+      },
+      {
+        "file": "src/app/main/dashboard/dashboard-routing.module.ts",
+        "hash": "8965563625196814521"
+      },
+      {
+        "file": "src/app/main/dashboard/dashboard.module.ts",
+        "hash": "1600956327193119173"
+      },
+      {
+        "file": "src/app/main/main-routing.module.ts",
+        "hash": "4257174033446719462"
+      },
+      {
+        "file": "src/app/main/main.module.ts",
+        "hash": "14576215539760576070"
+      },
+      {
+        "file": "src/app/main/main.page.html",
+        "hash": "17855094449720796957"
+      },
+      {
+        "file": "src/app/main/main.page.scss",
+        "hash": "5860677641042139848"
+      },
+      {
+        "file": "src/app/main/main.page.ts",
+        "hash": "4329314084107714153"
+      },
+      {
+        "file": "src/app/main/retailing/beat-list/beat-list.component.html",
+        "hash": "2997888414486791356"
+      },
+      {
+        "file": "src/app/main/retailing/beat-list/beat-list.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/main/retailing/beat-list/beat-list.component.spec.ts",
+        "hash": "9463714163771637438"
+      },
+      {
+        "file": "src/app/main/retailing/beat-list/beat-list.component.ts",
+        "hash": "1383060435385904717"
+      },
+      {
+        "file": "src/app/main/retailing/outlet-dashboard/outlet-dashboard.component.html",
+        "hash": "7227147517111617856"
+      },
+      {
+        "file": "src/app/main/retailing/outlet-dashboard/outlet-dashboard.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/main/retailing/outlet-dashboard/outlet-dashboard.component.spec.ts",
+        "hash": "2619429662926488922"
+      },
+      {
+        "file": "src/app/main/retailing/outlet-dashboard/outlet-dashboard.component.ts",
+        "hash": "2609259229353827316"
+      },
+      {
+        "file": "src/app/main/retailing/outlet-list/outlet-list.component.html",
+        "hash": "17493473452377058851"
+      },
+      {
+        "file": "src/app/main/retailing/outlet-list/outlet-list.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/main/retailing/outlet-list/outlet-list.component.spec.ts",
+        "hash": "18376369464200219963"
+      },
+      {
+        "file": "src/app/main/retailing/outlet-list/outlet-list.component.ts",
+        "hash": "5735607634145730317"
+      },
+      {
+        "file": "src/app/main/retailing/retailing-dashboard/retailing-dashboard.component.html",
+        "hash": "7818329452341593527"
+      },
+      {
+        "file": "src/app/main/retailing/retailing-dashboard/retailing-dashboard.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/main/retailing/retailing-dashboard/retailing-dashboard.component.spec.ts",
+        "hash": "15637747707066043025"
+      },
+      {
+        "file": "src/app/main/retailing/retailing-dashboard/retailing-dashboard.component.ts",
+        "hash": "15937498403626495597"
+      },
+      {
+        "file": "src/app/main/retailing/retailing-routing.module.ts",
+        "hash": "12414975011618517218"
+      },
+      {
+        "file": "src/app/main/retailing/retailing.module.ts",
+        "hash": "18018562700105806296"
+      },
+      {
+        "file": "src/app/shared/constants/constants.ts",
+        "hash": "10701698904243666559"
+      },
+      {
+        "file": "src/app/shared/service/http.service.ts",
+        "hash": "13726838667704326616"
+      },
+      {
+        "file": "src/app/shared/service/refresh.service.ts",
+        "hash": "6281438328366633016"
+      },
+      {
+        "file": "src/app/shared/shared.module.ts",
+        "hash": "6626447526467318842"
+      },
+      {
+        "file": "src/assets/icon/favicon.png",
+        "hash": "17482944836898362639"
+      },
+      {
+        "file": "src/assets/images/Official-Work.png",
+        "hash": "6894658555808356339"
+      },
+      {
+        "file": "src/assets/images/bg.jpg",
+        "hash": "15053469924711385805"
+      },
+      {
+        "file": "src/assets/images/joint-work.png",
+        "hash": "11225492535412059397"
+      },
+      {
+        "file": "src/assets/images/logo.png",
+        "hash": "6972985396190489879"
+      },
+      {
+        "file": "src/assets/images/mark-leave.png",
+        "hash": "7258658871984591745"
+      },
+      {
+        "file": "src/assets/images/retailing.png",
+        "hash": "11176889556293596541"
+      },
+      {
+        "file": "src/assets/images/user.png",
+        "hash": "12049447377336982704"
+      },
+      {
+        "file": "src/assets/shapes.svg",
+        "hash": "6713572288142939778"
+      },
+      {
+        "file": "src/environments/environment.prod.ts",
+        "hash": "11847377846594200203"
+      },
+      {
+        "file": "src/environments/environment.ts",
+        "hash": "14410313991637913761"
+      },
+      {
+        "file": "src/global.scss",
+        "hash": "1246780251984440326"
+      },
+      {
+        "file": "src/index.html",
+        "hash": "12859993114988254134"
+      },
+      {
+        "file": "src/main.ts",
+        "hash": "14418682105238715715"
+      },
+      {
+        "file": "src/polyfills.ts",
+        "hash": "6334563476032399242"
+      },
+      {
+        "file": "src/test.ts",
+        "hash": "7876741224155508608"
+      },
+      {
+        "file": "src/theme/variables.scss",
+        "hash": "1401588435906922895"
+      },
+      {
+        "file": "src/zone-flags.ts",
+        "hash": "6117193595888083885"
+      },
+      {
+        "file": "tsconfig.app.json",
+        "hash": "7685451593566938896"
+      },
+      {
+        "file": "tsconfig.json",
+        "hash": "14025965691221551535"
+      },
+      {
+        "file": "tsconfig.spec.json",
+        "hash": "14277469517724802009"
+      }
+    ]
+  }
+}
