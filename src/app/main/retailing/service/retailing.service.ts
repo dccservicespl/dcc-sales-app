@@ -11,7 +11,12 @@ export class RetailingService {
 
   fetchBeatList(id : any):Observable<Object> | undefined {
     return this.httpService.get(`/api/so/beats/${id}`);
+  }
 
+  addBeat(payload :any):Observable<Object> | undefined {
+    return this.httpService.post(`/api/beats/save`,payload);
 
   }
+
+  
 }

@@ -14,6 +14,10 @@ export class HttpService {
     return this.client.get(this.baseUrl + url);
   }
 
+  post(url: string, payload: any) {
+    return this.client.post(this.baseUrl + url, payload);
+  }
+
   fileUploadRequest(url: string, formData: FormData) {
     let headers = new HttpHeaders();
     // headers.append('Content-Type', 'multipart/form-data');

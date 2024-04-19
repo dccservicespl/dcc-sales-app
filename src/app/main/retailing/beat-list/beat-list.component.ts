@@ -13,21 +13,25 @@ export class BeatListComponent {
     private route: Router,
     private activateRoute: ActivatedRoute,
     private retailingService: RetailingService
-  ) {}
+  ) {
+    this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
+  }
 
   loaded = false;
   beatList: any = [];
-
+  userDetails: any;
+  beatListArr = new Array(10);
   // gotoOutlet(){
   //   this.route.navigate(['main/retailing/outlet-list']);
   // }
 
   ionViewDidEnter() {
-    this.callBeatList()?.subscribe;
+    this.callBeatList()?.subscribe({});
   }
 
   callBeatList() {
-    const soId = this.activateRoute.snapshot.params['id'];
+    // const soId = this.activateRoute.snapshot.params['id'];
+    const soId = this.userDetails?.userId;
     this.loaded = false;
     const response = this.retailingService.fetchBeatList(soId)?.pipe(
       map((res: any) => {
@@ -48,4 +52,24 @@ export class BeatListComponent {
     );
     return response;
   }
+
+  callAddBeat() {
+    // const payload = {
+    //   id: 2,
+    //   beatId: 8,
+    //   beatName: 'ALIPUR',
+    //   user: this.userDetails?.userId,
+    // };
+  
+    // this.retailingService.addBeat(payload)?.subscribe({
+    //   next: (res: any) => {
+    //     console.log('Beat added successfully:', res);
+    //     // Optionally, you can perform further actions upon successful addition
+    //   },
+    //   error: (error: any) => {
+    //     console.error('Beat Already Associated with this user!', error);
+    //   }
+    // });
+  }
+  
 }

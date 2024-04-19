@@ -1,0 +1,15 @@
+.beatListArr {
+    border-radius: 20px;
+    margin: 10px;
+    ion-item {
+      ion-label {
+        p {
+          padding-top: 3px;
+        }
+      }
+    }
+  }
+
+  :root {
+    --ion-color-myCustomColor: #8cc844;
+  }
