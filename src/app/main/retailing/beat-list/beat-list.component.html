@@ -7,7 +7,7 @@
     <ion-text slot="end">
       <ion-button class="button3" id="open-modal" expand="block">
         <ion-icon name="add-circle-outline"></ion-icon>&nbsp;
-        CreateBeat
+        Create Beat
         </ion-button>
     </ion-text>
   </ion-toolbar>
@@ -39,7 +39,7 @@
         [inset]="true"
         *ngFor="let beat of beatListArr"
       >
-        <ion-item [button]="true" [detail]="true">
+        <ion-item [button]="true" [detail]="true" >
           <ion-label  class="ion-text-nowrap">
             <ion-col>
               <h2>
@@ -65,10 +65,11 @@
       <ion-content class="ion-padding">
         <div class="ion-margin-top">
           <ion-row>
-            <p> Create Beat Name</p>
+            <p> Create Beat</p>
               <ion-input
                 fill="outline"
                 placeholder="Enter Beat Name"
+                [(ngModel)]="beatName"
               ></ion-input>
             </ion-row>
             <ion-row class="ion-justify-content-end">

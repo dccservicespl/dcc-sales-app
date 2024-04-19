@@ -7,6 +7,7 @@ import { RetailingDashboardComponent } from './retailing-dashboard/retailing-das
 import { BeatListComponent } from './beat-list/beat-list.component';
 import { OutletListComponent } from './outlet-list/outlet-list.component';
 import { OutletDashboardComponent } from './outlet-dashboard/outlet-dashboard.component';
+import { FormsModule } from '@angular/forms';
 
 
 @NgModule({
@@ -19,7 +20,8 @@ import { OutletDashboardComponent } from './outlet-dashboard/outlet-dashboard.co
   imports: [
     CommonModule,
     RetailingRoutingModule,
-    IonicModule
+    IonicModule,
+    FormsModule
   ]
 })
 export class RetailingModule { }

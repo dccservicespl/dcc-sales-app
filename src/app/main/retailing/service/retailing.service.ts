@@ -14,7 +14,7 @@ export class RetailingService {
   }
 
   addBeat(payload :any):Observable<Object> | undefined {
-    return this.httpService.post(`/api/beats/save`,payload);
+    return this.httpService.post(`/api/so/beats/save`,payload);
 
   }
 
