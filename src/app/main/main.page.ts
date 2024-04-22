@@ -1,3 +1,4 @@
+/* eslint-disable @angular-eslint/use-lifecycle-interface */
 import { Component, NgZone } from '@angular/core';
 import { Router } from '@angular/router';
 import { PluginListenerHandle } from '@capacitor/core';

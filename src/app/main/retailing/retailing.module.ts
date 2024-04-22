@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { RetailingRoutingModule } from './retailing-routing.module';
@@ -9,6 +9,7 @@ import { OutletListComponent } from './outlet-list/outlet-list.component';
 import { OutletDashboardComponent } from './outlet-dashboard/outlet-dashboard.component';
 import { FormsModule } from '@angular/forms';
 import { DistributorListComponent } from './distributor-list/distributor-list.component';
+import { BeginVisitMapComponent } from './begin-visit-map/begin-visit-map.component';
 
 
 @NgModule({
@@ -17,13 +18,15 @@ import { DistributorListComponent } from './distributor-list/distributor-list.co
     BeatListComponent,
     OutletListComponent,
     OutletDashboardComponent,
-    DistributorListComponent
+    DistributorListComponent,
+    BeginVisitMapComponent
   ],
   imports: [
     CommonModule,
     RetailingRoutingModule,
     IonicModule,
     FormsModule
-  ]
+  ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class RetailingModule { }

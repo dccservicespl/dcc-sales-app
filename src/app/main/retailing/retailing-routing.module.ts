@@ -5,6 +5,7 @@ import { OutletListComponent } from './outlet-list/outlet-list.component';
 import { RetailingDashboardComponent } from './retailing-dashboard/retailing-dashboard.component';
 import { OutletDashboardComponent } from './outlet-dashboard/outlet-dashboard.component';
 import { DistributorListComponent } from './distributor-list/distributor-list.component';
+import { BeginVisitMapComponent } from './begin-visit-map/begin-visit-map.component';
 
 const routes: Routes = [
   {
@@ -33,6 +34,11 @@ const routes: Routes = [
   {
     path:'outlet-dashboard/distributor-list',
     component: DistributorListComponent
+
+  },
+  {
+    path:'outlet-dashboard/begin-visit-map',
+    component: BeginVisitMapComponent
 
   }
  
