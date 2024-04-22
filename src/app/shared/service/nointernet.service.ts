@@ -47,7 +47,7 @@ export class NoInternetService {
         button: 'RETRY', 
         buttonColor: 'dark' 
       };
-      this.ngOnDestroy();
+      this.removeNetworkListen();
     }
   }
 
@@ -55,7 +55,7 @@ export class NoInternetService {
     this.initialApp();
   }
 
-  async ngOnDestroy() {
+  async removeNetworkListen() {
     // this.backButtonSubscription.unsubscribe();
     if(this.networkListner) 
       (await this.networkListner).remove();
