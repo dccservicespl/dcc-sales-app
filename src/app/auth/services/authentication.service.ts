@@ -130,7 +130,7 @@ export class AuthenticationService {
   fetchUserDetails() {
     return this.fetchuserDetails().pipe(
       map((res: any) => {
-        console.log(res);
+        console.log("User Details:",res);
         // this.outletsArr = res.data?.assotiateOutletList;
         const userDetails = {
           userId: res.data?.id,
@@ -138,6 +138,8 @@ export class AuthenticationService {
           userCode: res.data?.userCred.username,
           assotiateOutletList: res.data?.assotiateOutletList,
           userType: res.data?.userType,
+          zoneId:res.data?.companyZone.id
+
         };
 
         localStorage.setItem('userDetails', JSON.stringify(userDetails));

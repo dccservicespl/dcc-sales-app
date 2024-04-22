@@ -11,11 +11,40 @@ import { AlertController, LoadingController, ModalController, ToastController } 
 })
 export class DashboardPageComponent {
 
-  constructor(private router : Router) { }
+  constructor(private router : Router, private loadingControler : LoadingController) { }
 
+
+  ionViewDidEnter(){
+    this.loadingControler.create({
+      message:'Please wait...',
+      spinner:'crescent',
+      duration:1000
+    }).then((loading)=>{
+      loading.present();
+    })
+  }
   navigateToRetailing(){
     this.router.navigate(['main/retailing']);
   }
+
+  features: any[] = [
+    {
+      id:1, name: 'Retailing', src:'assets/images/retailing.png', page:'',
+      routing:'/main/retailing'
+    },
+    {
+      id:2, name: 'Official Work', src:'assets/images/Official-Work.png', page:'',
+      routing:''
+    },
+    {
+      id:3, name: 'Joint Work', src:'assets/images/joint-work.png', page:'',
+      routing:''
+    },
+    {
+      id:4, name: 'Mark Leave', src:'assets/images/mark-leave.png', page:'',
+      routing:''
+    }
+  ]
 
   
   }
