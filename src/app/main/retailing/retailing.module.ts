@@ -8,6 +8,7 @@ import { BeatListComponent } from './beat-list/beat-list.component';
 import { OutletListComponent } from './outlet-list/outlet-list.component';
 import { OutletDashboardComponent } from './outlet-dashboard/outlet-dashboard.component';
 import { FormsModule } from '@angular/forms';
+import { DistributorListComponent } from './distributor-list/distributor-list.component';
 
 
 @NgModule({
@@ -15,7 +16,8 @@ import { FormsModule } from '@angular/forms';
     RetailingDashboardComponent,
     BeatListComponent,
     OutletListComponent,
-    OutletDashboardComponent
+    OutletDashboardComponent,
+    DistributorListComponent
   ],
   imports: [
     CommonModule,

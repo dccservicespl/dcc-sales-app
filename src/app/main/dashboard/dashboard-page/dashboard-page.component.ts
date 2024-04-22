@@ -24,7 +24,7 @@ export class DashboardPageComponent {
     })
   }
   navigateToRetailing(){
-    this.router.navigate(['main/retailing']);
+    this.router.navigate(['main/retailing/beat-list']);
   }
 
   features: any[] = [
