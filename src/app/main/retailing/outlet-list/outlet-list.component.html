@@ -2,7 +2,7 @@
   <ion-toolbar class="header-section-bg">
     <ion-buttons slot="start">
       <ion-back-button> </ion-back-button>
-      <ion-title>Outlet List</ion-title>
+      <ion-title><span>Beat</span> <font>ALIPURDUAR </font> </ion-title>
     </ion-buttons>
     <ion-text slot="end">
       <ion-button class="button3"> <ion-icon name="add-circle-outline"></ion-icon>&nbsp;Create Outlet</ion-button>
@@ -16,19 +16,34 @@
 
     <section class="card-searchbar">
         <ion-searchbar></ion-searchbar>
-    </section>
+    </section> 
 
-    <h1 style="padding: 0 5px 10px 5px;
+    <!-- <h1 style="padding: 0 5px 10px 5px;
     margin: 0;
     font-size: 15px;
-    font-weight: 400;">Coochbehar</h1>
+    font-weight: 400;">Coochbehar</h1> -->
+
+
+
+<ion-segment value="default">
+  <ion-segment-button value="default">
+    <ion-label>Not Visited</ion-label>
+  </ion-segment-button>
+  <ion-segment-button value="segment">
+    <ion-label>Visited</ion-label>
+  </ion-segment-button>
+</ion-segment>
+
+
+
+
 
     <section class="card-section">
 
       <ion-row class="Beat-section">
         <ion-col size="10" (click)="goToOutletDashboard()">
           <h2>Anukul Ladies Corner (C01839)</h2>
-          <h3>Last Visit: 16th April, 2024</h3>
+          <h3>Address, City, Pin</h3>
        
         </ion-col>
         <ion-col size="2">
@@ -47,7 +62,7 @@
       <ion-row class="Beat-section">
         <ion-col size="10">
           <h2>City Corner (C01845)</h2>
-          <h3>Last Visit: 16th April, 2024</h3>
+          <h3>Address, City, Pin</h3>
        
         </ion-col>
         <ion-col size="2">
@@ -66,7 +81,7 @@
       <ion-row class="Beat-section">
         <ion-col size="10">
           <h2>Bangalaxmi Stores (C14386)</h2>
-          <h3>Last Visit: 16th April, 2024</h3>
+          <h3>Address, City, Pin</h3>
        
         </ion-col>
         <ion-col size="2">
@@ -85,7 +100,7 @@
       <ion-row class="Beat-section">
         <ion-col size="10">
           <h2>Cosmo Bazar-Mathabhanga (C16711) </h2>
-          <h3>Last Visit: 16th April, 2024</h3>
+          <h3>Address, City, Pin</h3>
        
         </ion-col>
         <ion-col size="2">
@@ -104,7 +119,7 @@
       <ion-row class="Beat-section">
         <ion-col size="10">
           <h2>Tiasi Micro Gold (C08312)</h2>
-          <h3>Last Visit: 16th April, 2024</h3>
+          <h3>Address, City, Pin</h3>
        
         </ion-col>
         <ion-col size="2">

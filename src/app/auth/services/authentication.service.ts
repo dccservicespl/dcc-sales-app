@@ -59,7 +59,7 @@ export class AuthenticationService {
         next: (res: any) => {
           if (res.status === 200) {
             // this.authenticationState.next(true);
-            this.navController.navigateRoot(['/main']);
+            // this.navController.navigateRoot(['/main']);
           }
         },
       });

@@ -1,8 +1,8 @@
 <ion-header class="header-section">
   <ion-toolbar class="header-section-bg">
     <ion-buttons slot="start">
-      <ion-back-button> </ion-back-button>
-      <ion-title>Outlet Dashboard</ion-title>
+      <ion-back-button> </ion-back-button> 
+      <ion-title><span>Outlet</span> </ion-title>
     </ion-buttons>
     <ion-text slot="end">
       <!-- <p>V 1.0.0</p> -->
@@ -16,27 +16,35 @@
     <section class="card-section">
 
       <ion-row class="Beat-section">
-        <ion-col size="12" >
+        <ion-col size="3">
+          <ion-thumbnail>
+            <ion-icon name="expand-outline" class="expand_icon"></ion-icon>
+            <img src="assets/images/0e39.jpeg" alt="" />
+          </ion-thumbnail>
+        </ion-col>
+        <ion-col size="9" >
           <h1>Anukul Ladies Corner <br>
           <b> 49-5, Karl Marx Sarani Rd, Babu Bazar, Khidirpur, Kolkata, West Bengal 700023</b>
           </h1>
         </ion-col>
+      </ion-row>
+
+      <ion-row class="Beat-section" style="margin-top: 15px;"> 
         <ion-col size="6" >
           <h3>Code<br><b>(C01839)</b></h3>
         </ion-col>        
         <ion-col size="6" >
           <h3>Beat Name <br><b>Coochbehar</b> </h3>
         </ion-col>   
-        </ion-row>
-        <ion-row class="Beat-section" style="padding-bottom: 10px;">
+      </ion-row> 
+
+      <ion-row class="Beat-section" style="padding-bottom: 10px;">
         <ion-col size="6" >
           <h3>Last Visited <br><b><strong>15th April, 2024</strong> </b>    </h3>
         </ion-col>        
         <ion-col size="6" >
           <h3>Order Value <br><b><strong>₹ 15,000.00</strong> </b>   </h3>
         </ion-col>          
-
-        
       </ion-row>
 
     </section>
@@ -65,19 +73,40 @@
 
     </section>
 
-      <h1 style="padding: 15px 5px 10px 5px;
-      margin: 0;
-      font-size: 15px;
-      font-weight: 400;">Last 5 Order</h1>
+
+ 
+
+
+    <section class="card-section LastOrder">
+      <ion-row class="Beat-section">            
+        <ion-col size="12" >
+          <h3><b><strong>MTD</strong> </b></h3>
+        </ion-col>         
+      </ion-row>
+
+      <ion-row class="Beat-section" style="text-align: center;">      
+        <ion-col size="6" >
+          <h3> <b> ₹ 0.00 </b> <br> Total Order Value</h3>
+        </ion-col>        
+        <ion-col size="6" >
+          <h3><b>0  </b> <br>  Total Order QTY</h3>
+        </ion-col>         
+      </ion-row>
+    
+    
+
+    </section>
+
+
 
 
     <section class="card-section LastOrder">
       <ion-row class="Beat-section">      
         <ion-col size="6" >
-          <h3><b><strong>Order Date</strong> </b> </h3>
+          <h3><b><strong>Last 5 Order</strong> </b> </h3>
         </ion-col>        
         <ion-col size="6" >
-          <h3><b><strong>Order Value</strong> </b></h3>
+          <h3><b>₹ 100000.00 </b> <br>  Order Value </h3>
         </ion-col>         
       </ion-row>
 

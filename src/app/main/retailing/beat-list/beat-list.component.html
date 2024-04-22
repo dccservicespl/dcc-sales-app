@@ -11,10 +11,17 @@
         </ion-button>
     </ion-text>
   </ion-toolbar>
-</ion-header>
+</ion-header> 
 
 <ion-content [fullscreen]="true" fullscreen class="body-section">
   <div class="ion-container">
+
+    <section class="card-searchbar">
+      <ion-searchbar></ion-searchbar>
+    </section>
+
+
+
     <ng-container *ngIf="loaded">
       <ion-list class="card-section" *ngFor="let beat of beatList">
         <ion-row

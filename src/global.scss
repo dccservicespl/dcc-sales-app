@@ -44,6 +44,25 @@ body {
     font-size: 14px;
     opacity: 0.5;
   }
+
+.header-section-bg .buttons-first-slot .title-default{
+  line-height: 19px;
+}
+
+
+
+  .header-section-bg span {
+    display: block;
+  }
+  .header-section-bg font {
+    font-size: 14px;
+    font-weight: 400;
+    color: #274700;
+  }
+
+
+
+  
   .body-section {
     --background: #ecedff;
     width: 100%;
@@ -235,11 +254,11 @@ body {
   }
 
   .color_box6{
-    background:#fed06e !important;
+    background:#f6782c  !important;
   }
 
   .color-out-line6{
-    border: 1px solid #fed06e !important;
+    border: 1px solid #f6782c  !important;
   }
 
   .color_box7{
@@ -249,6 +268,18 @@ body {
   .color-out-line7{
     border: 1px solid #ff8a69 !important;
   }
+
+  .color_box8{
+    background:#00759c !important;
+  }
+
+  .color-out-line8{
+    border: 1px solid #00759c !important;
+  }
+
+
+
+  
 
   .date-section {
     padding: 0;
@@ -333,4 +364,18 @@ body {
   .LastOrder .Beat-section {
     border-bottom: 1px solid #e6e5e5;
     padding: 5px;
+  }
+  .Beat-section ion-thumbnail {
+    --size: 100%;
+    --border-radius: 5px;
+    margin: 10px 0 0 10px;
+    position: relative;
+    border: 5px solid #dbdbdb  ;
+  }
+  .expand_icon{
+    position: absolute;
+    background: #dbdbdb  ;
+    right: 0;
+    bottom: 0;
+    color: #080021;
   }
