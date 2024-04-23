@@ -51,31 +51,26 @@
 
    
 
-    <section style="padding: 0; margin: 18px 0 0 0;">
+    <section style="padding: 0; margin: 18px auto;">
  
       <ion-row>      
-        <ion-col size="6" >
+        <!-- <ion-col size="6" >
           <ion-button fill="clear" class="button4 color_box1" (click)="gotoAttendance()"> <ion-icon name="finger-print-outline"></ion-icon>&nbsp;Attendance</ion-button>
         </ion-col>        
         <ion-col size="6" >
           <ion-button fill="clear" class="button4 color_box6"><ion-icon name="cloud-offline-outline"></ion-icon>&nbsp;No Order</ion-button>
-        </ion-col> 
+        </ion-col>  -->
 
         <ion-col size="6" >
           <ion-button [routerLink]="['/main/retailing/outlet-dashboard/begin-visit-map']" fill="clear" class="button4 color_box5"><ion-icon name="location-outline"></ion-icon>&nbsp;Begin Visit</ion-button>
         </ion-col>        
         <ion-col size="6" >
-          <ion-button fill="clear" class="button4 color_box4"><ion-icon name="call-outline"></ion-icon>&nbsp;By Call</ion-button>
-        </ion-col>         
-        
-        
+          <ion-button fill="clear" class="button4 color_box4" 
+          [routerLink]="['/main/retailing/outlet-dashboard/distributor-list']"><ion-icon name="call-outline"></ion-icon>&nbsp;By Call</ion-button>
+        </ion-col>    
       </ion-row>
 
     </section>
-
-
- 
-
 
     <section class="card-section LastOrder">
       <ion-row class="Beat-section">            
@@ -96,8 +91,6 @@
     
 
     </section>
-
-
 
 
     <section class="card-section LastOrder">
@@ -155,15 +148,20 @@
     </section>
 
 
-
-
-
-
-
-
-
-
-
-    
   </div>
 </ion-content>
+
+
+
+<footer class="footer-section">
+   
+  <section class="footer-box-button">
+  <ion-row>  
+    <ion-col size="12" >
+        <ion-button fill="clear" class="button5 color_box1" (click)="gotoAttendance()"> 
+        <ion-icon name="finger-print-outline"></ion-icon>&nbsp;Attendance Now</ion-button>
+    </ion-col>  
+  </ion-row>
+</section>
+
+</footer>

@@ -30,19 +30,19 @@ export class DashboardPageComponent {
   features: any[] = [
     {
       id:1, name: 'Retailing', src:'assets/images/retailing.png', page:'',
-      routing:'/main/retailing', color: '#8cc844' 
+      routing:'/main/retailing',  boxclass:"color_box8"
     },
     {
       id:2, name: 'Official Work', src:'assets/images/Official-Work.png', page:'',
-      routing:'' , color: '#f6782c'
+      routing:'' , boxclass:"color_box6"
     },
     {
       id:3, name: 'Joint Work', src:'assets/images/joint-work.png', page:'',
-      routing:'', color: '#8495c1'
+      routing:'', boxclass:"color_box5"
     },
     {
       id:4, name: 'Mark Leave', src:'assets/images/mark-leave.png', page:'',
-      routing:'', color:'#742a81'
+      routing:'', boxclass:"color_box4"
     }
   ]
 

@@ -15,8 +15,14 @@ export class RetailingService {
 
   addBeat(payload :any):Observable<Object> | undefined {
     return this.httpService.post(`/api/so/beats/save`,payload);
-
   }
+  savePurchase(payload:any): Observable<Object> | undefined {
+    return this.httpService.post('/stock/save', payload)
+  }
+  
+  fetchProductList(): Observable<Object> | undefined {
+      return this.httpService.get('/product/getproduct')
+    }
 
   fetchOutletList(id:any, compZone:any): Observable<Object> | undefined {
     return this.httpService.get(`/api/so/outlets/${id}/${compZone}`);

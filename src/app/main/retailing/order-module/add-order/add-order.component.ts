@@ -1,0 +1,642 @@
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { AlertController, IonModal, LoadingController, ModalController, ToastController } from '@ionic/angular';
+import { OverlayEventDetail } from '@ionic/core/components';
+import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { Router } from '@angular/router';
+import { DatePipe } from '@angular/common';
+import { RetailingService } from '../../service/retailing.service';
+
+@Component({
+  selector: 'app-add-order',
+  templateUrl: './add-order.component.html',
+  styleUrls: ['./add-order.component.scss'],
+  providers: [DatePipe]
+})
+export class AddOrderComponent  implements OnInit {
+  @ViewChild(IonModal)
+  modal: any;
+  
+  productForm :any = new FormGroup({});
+
+  segment:string = 'Skin Care';
+  productList: any = [];
+
+  categoryList:any = [];
+  subCategoryList:any = [];
+
+  grandTotal:any = 0;
+  totalQuantity:any = 0;
+  userDetails: any;
+  outlet: any;
+  currentDate: string | null;
+  currentMonth: number;
+
+  constructor(private retailService: RetailingService,
+    private fb: FormBuilder, private alertController: AlertController,
+    private toastController: ToastController,private loadingController: LoadingController,
+    private router: Router, private modalCtrl: ModalController, private datePipe: DatePipe) {
+      this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '') ;
+      // this.outlet = this.userDetails?.assotiateOutletList[0].outlet;
+      this.currentDate = this.datePipe.transform(new Date(), 'yyyy-MM-dd');
+
+      this.currentMonth = new Date().getMonth();
+     }
+  
+  message = '';
+  name: any;
+
+
+  cancel() {
+    this.modal.dismiss(null, 'cancel');
+  }
+
+  confirm() {
+    this.modal.dismiss(this.name, 'confirm');
+  }
+
+  onWillDismiss(event: Event) {
+    console.log(event);
+    
+    const ev = event as CustomEvent<OverlayEventDetail<string>>;
+    if (ev.detail.role === 'confirm') {
+      this.message = `Hello, ${ev.detail.data}!`;
+    }
+  }
+  ngOnInit() {
+    this.fetchProductList();
+    this.createProductForm();
+    this.addSubcategories();
+    this.addProduct();
+  }
+
+  ionViewDidEnter(){
+    const purchaseEntryResponse = JSON.parse(localStorage.getItem('purchaseEntryResponse') || '');
+    if(purchaseEntryResponse === undefined || purchaseEntryResponse === null || purchaseEntryResponse === ''){
+      this.router.navigate(['/users/purchase'])
+    }
+  }
+
+  createProductForm() {
+    this.productForm = this.fb.group({
+      // id: [''],
+      // name: [''],
+      categories : this.fb.array([]),
+      // subcategories : this.fb.array([]),
+      // products : this.fb.array([]),
+      totalPrice: ['']
+    });
+  }
+  
+  get categories() {
+    return this.productForm.controls["categories"] as FormArray;
+  }
+
+  subcategories(index:any) {
+    return this.categories.at(index).get("subcategories") as FormArray;
+  }
+
+  products(catIndex:any, subCatIndex:any) {
+    return this.subcategories(catIndex).at(subCatIndex).get("products") as FormArray;
+  }
+
+  // addcategories() {
+  //   return this.fb.group({
+  //       id: [''],
+  //       name: [''],
+  //       // subcategories : this.fb.array([]),
+  //       totalPriceCategories: ['']
+  //   });
+  // }
+
+  patchCategories(value:any, index:any) {
+    console.log(value);
+    // this.subcategories.push(this.loopSubCategoryData(value?.subcategories))
+    return this.fb.group({
+        id: [value.id],
+        name: [value.name],
+        subcategories : this.fb.array([]),
+        totalPriceCategories: [0],
+        totalQuantities: [0]
+
+    });
+  }
+
+  addSubcategories() {
+    return this.fb.group({
+        id: [''],
+        name: [''],
+        products : this.fb.array([]),
+        totalPriceSub: ['']
+    });
+  }
+
+  loopSubCategoryData(subcatValue:any, catIndex:any){
+    console.log(subcatValue);
+    for (let index = 0; index < subcatValue.length; index++) {
+      this.subcategories(catIndex).push(this.patchSubcategories(catIndex, index, subcatValue[index]));
+      
+      this.loopPatchProducts(catIndex, index, subcatValue[index]?.products)
+      
+    }
+    
+  }
+  patchSubcategories(catIndex:any, subCatIndex:any, value:any) {
+    return this.fb.group({
+      id: [value.id],
+      name: [value.name],
+      products : this.fb.array([]),
+      totalPriceSub: [0],
+      totalQuantitySub: [0]
+  });
+  }
+
+  
+
+  addProduct() {
+    return this.fb.group({
+        id: [''],
+        productName: [''],
+        productMRP: [''],
+        unit: [''],
+        size: [''],
+        productCode: [''],
+        isActive: [''],
+        categoryId: [''],
+
+        catIndex:[''],
+        subCatIndex:[''],
+        prodIndex: [''],
+
+        categoryName: [''],
+        subCategoryName: [''],
+
+        quantity: [''],
+        totalPriceProduct: ['']
+    });
+  }
+
+  loopPatchProducts(catIndex:any, subCatIndex:any, products:any){
+    // console.log(products.length);
+    for (let index = 0; index < products.length; index++) {
+      this.products(catIndex, subCatIndex).push(this.patchProduct(products[index], catIndex, subCatIndex, index));
+      this.allProductArr.push(this.patchProduct(products[index], catIndex, subCatIndex, index))
+    }
+  }
+
+  allProductArr:any = [];
+  patchProduct(value:any, catIndex:any, subCatIndex:any, prodIndex:any) {
+    // console.log('product-->> ', value);
+    // this.allProductArr.push(value)
+    return this.fb.group({
+        id: [value.id],
+        productName: [value.productName],
+        productMRP: [value.productMRP],
+        unit: [value.unit],
+        size: [value.size],
+        productCode: [value.productCode],
+        isActive: [value.isActive],
+        categoryId: [value.categoryId],
+
+        catIndex:[catIndex],
+        subCatIndex:[subCatIndex],
+        prodIndex: [prodIndex],
+
+        categoryName: [''],
+        subCategoryName: [''],
+
+        quantity: [0],
+        totalPriceProduct: [0],
+        isEdit: [true]
+    });
+  }
+
+   fetchProductList(){
+    // this.ionLoaderService.showLoader();
+    this.loadingController.create({
+      message: 'Loading...'
+    }).then((loading:any) => {
+      loading.present();
+      this.retailService.fetchProductList()?.subscribe({
+        next:(res:any)=>{
+          console.log(res);
+          this.productList = res.data;
+          this.prepareProductData(this.productList);
+          loading.dismiss();
+          // if(res.status === 200){
+            
+          // }
+        },
+        error: (err:any)=> {
+          // this.ionLoaderService.dismissLoader();
+          console.log(err);
+          loading.dismiss();
+        }})
+    })
+    
+  }
+
+  prepareProductData(productList: any) {
+    if(productList.length > 0){
+      for (let index = 0; index < productList.length; index++) {
+          this.categories.push(this.patchCategories(productList[index], index));
+          this.loopSubCategoryData(productList[index].subcategories, index);      
+      }
+    }
+  }
+
+  quantityCalculation(productIndex:any, subcatIndex:any, catIndex:any, buttonPress:any){
+    // console.log('index--> ', catIndex, subcatIndex);
+    if(buttonPress === 'plus'){
+      let product = this.products(catIndex, subcatIndex)?.value[productIndex];
+      // console.log('product--> ', product);
+      const quantity = +product.quantity + 1;
+      const price = +product.totalPriceProduct + +product.productMRP;
+      // console.log('pPrice:-> ', price);
+      ((this.products(catIndex, subcatIndex) as FormArray).at(productIndex) as FormGroup).patchValue({
+        totalPriceProduct: price,
+        quantity: +quantity
+      })
+    }else if(buttonPress === 'min'){
+      let product = this.products(catIndex, subcatIndex)?.value[productIndex];
+      // console.log('product--> ', product);
+      const quantity = +product.quantity - 1;
+      const price = +product.totalPriceProduct - +product.productMRP;
+     
+      if(+quantity >= 0)
+        ((this.products(catIndex, subcatIndex) as FormArray).at(productIndex) as FormGroup).patchValue({
+          totalPriceProduct: price,
+          quantity: +quantity
+        })
+    }else{
+      let product = this.products(catIndex, subcatIndex)?.value[productIndex];
+      console.log('Edit summary product block--> ');
+      const quantity = +product.quantity;
+      const price = +quantity * +product.productMRP;
+     
+      if(+quantity >= 0)
+        ((this.products(catIndex, subcatIndex) as FormArray).at(productIndex) as FormGroup).patchValue({
+          totalPriceProduct: price,
+          quantity: +quantity
+        })
+
+    }
+
+    setTimeout(() => {
+      this.calculateSubCatTotalPrice(catIndex, subcatIndex, productIndex);
+      
+      // let totalProductPrice = ((this.products(catIndex, subcatIndex) as FormArray).at(productIndex) as FormGroup).get('totalPriceProduct')?.value;
+      // let totalProductQty = ((this.products(catIndex, subcatIndex) as FormArray).at(productIndex) as FormGroup).get('quantity')?.value;
+      // console.log('totalProductPrice-> ', totalProductPrice, 'totalProductQty -> ', totalProductQty);
+      // this.grandTotal += totalProductPrice;
+      // this.totalQuantity += totalProductQty; 
+      // console.log('this.grandTotal-> ', this.grandTotal, 'this.totalQuantity -> ', this.totalQuantity);
+    }, 500);
+  }
+
+  
+  calculateSubCatTotalPrice(catIndex:any, subcatIndex:any, productIndex:any) {
+    const subCatObject = ((this.subcategories(catIndex) as FormArray).at(subcatIndex) as FormGroup).value;
+    const totalValue = subCatObject?.products.filter((item:any) => item.totalPriceProduct)
+                        .map((item:any)  => parseFloat(item?.totalPriceProduct))
+                        .reduce((sum:any, current:any) => sum + current, 0);
+
+    const totalQty = subCatObject.products.filter((item:any) => item.quantity)
+                        .map((item:any)  => parseFloat(item.quantity))
+                        .reduce((sum:any, current:any) => sum + current, 0);
+
+    // console.log('totalValue--> ', totalValue);
+    ((this.subcategories(catIndex) as FormArray).at(subcatIndex) as FormGroup).patchValue({
+      totalPriceSub: totalValue,
+      totalQuantitySub: totalQty
+    });
+
+    // this.grandTotal += totalProductPrice;
+    // this.totalQuantity += totalProductQty;
+
+    // this.grandTotal += totalValue;
+    // this.totalQuantity += totalQty;
+    // console.log('totalValue-> ', totalValue, 'totalQty-> ', totalQty);
+    // console.log('grandTotal-> ', this.grandTotal, 'totalQuantity-> ', this.totalQuantity);
+
+    setTimeout(() => {
+      this.calculateCatTotalPrice(catIndex, subcatIndex, productIndex);
+    }, 200);
+    
+  }
+
+  lcQty = 0;
+  calculateCatTotalPrice(catIndex:any, subcatIndex:any, productIndex:any) {
+       const catObject = this.categories.value;
+       this.grandTotal = 0;
+       this.totalQuantity = 0;
+       this.lcQty = 0;
+
+    for (let index = 0; index < catObject.length; index++) {
+      // let subCategories = ((this.subcategories(index) as FormArray).at(subcatIndex) as FormGroup)
+      // console.log(this.subcategories(index).length);
+      for (let indexSub = 0; indexSub < this.subcategories(index).length; indexSub++) {
+          // console.log(this.subcategories(index).at(indexSub).get('totalPriceSub')?.value);
+          this.grandTotal = this.grandTotal + this.subcategories(index).at(indexSub).get('totalPriceSub')?.value;
+          this.totalQuantity = this.totalQuantity + this.subcategories(index).at(indexSub).get('totalQuantitySub')?.value;
+          for (let indexProd = 0; indexProd < this.products(index, indexSub).length; indexProd++) {
+            if(this.products(index, indexSub).at(indexProd).get('quantity')?.value > 0){
+              this.lcQty +=1;
+            }
+          }
+      }
+    }
+
+    this.targetEvent = 'open-modal-assignment';
+
+  }
+
+  removeProduct(catIndex:any,subCatIndex:any,prodIndex:any){
+    console.log('product remove');
+    // ((this.products(catIndex, subCatIndex) as FormArray).at(prodIndex) as FormGroup).patchValue({
+    //   totalPriceProduct: 0,
+    //   quantity: 0
+    // })
+    this.presentAlert(catIndex, subCatIndex, prodIndex);
+  }
+
+
+  public alertButtons = [
+    {
+      text: 'Cancel',
+      role: 'cancel',
+      handler: () => {
+        // this.handlerMessage = 'Alert canceled';
+      },
+    },
+    {
+      text: 'OK',
+      role: 'confirm',
+      handler: () => {
+
+      },
+    },
+  ];
+
+  async presentAlert(catIndex:any,subCatIndex:any,prodIndex:any) {
+    const alert = await this.alertController.create({
+      header: 'Remove',
+        // subHeader: 'Important message',
+        message: 'Are you sure! you want to remove?',
+        // buttons: ['OK'],
+        buttons: [
+          {
+            text: 'Cancel',
+            role: 'cancel',
+            handler: () => {
+              // this.handlerMessage = 'Alert canceled';
+            },
+          },
+          {
+            text: 'OK',
+            role: 'confirm',
+            handler: () => {
+              ((this.products(catIndex, subCatIndex) as FormArray).at(prodIndex) as FormGroup).patchValue({
+                  totalPriceProduct: 0,
+                  quantity: 0,
+                  isEdit: true
+                })
+
+              this.reCalculatePriceQty(catIndex, subCatIndex, prodIndex);
+            },
+          },
+        ]
+
+    });
+    await alert.present();
+  }
+
+  reCalculatePriceQty(catIndex: any, subCatIndex: any, prodIndex: any) {
+    this.calculateSubCatTotalPrice(catIndex, subCatIndex, prodIndex);
+  }
+
+  makeEditable(catIndex: any, subCatIndex: any, prodIndex: any) {
+    ((this.products(catIndex, subCatIndex) as FormArray).at(prodIndex) as FormGroup).patchValue({
+      isEdit: false
+    })
+  }
+
+  showSubmitButton = true;
+  savePurchase(stockStatus:any){
+    // this.modal.dismiss();
+    // return
+
+    this.showSubmitButton = false;
+    const productFormData = this.productForm.value;
+    // console.log('Product Form Data-->> ', productFormData);
+    const purchaseEntryResponse = JSON.parse(localStorage.getItem('purchaseEntryResponse') || '') ;
+    
+    const poMonth = new Date(purchaseEntryResponse.poDate);
+
+    const payloadData = {
+      id: purchaseEntryResponse.id,
+      activityType : purchaseEntryResponse.activityType,
+      transactionType: purchaseEntryResponse.transactionType,
+      userId: {id: this.userDetails?.userId},
+      createdBy: this.userDetails?.userId,
+      updatedBy: this.userDetails?.userId,
+      outlet: {id: this.outlet.id},
+      totalNoOfItem: +this.currentMonth !== +poMonth.getMonth() ? 0 : this.totalQuantity ,
+      totalNoOfItemUpdated: +this.currentMonth !== +poMonth.getMonth() ? this.totalQuantity : 0,
+      totalAmountOfItem: +this.currentMonth !== +poMonth.getMonth() ? 0 : this.grandTotal,
+      totalAmountOfItemUpdated: +this.currentMonth !== +poMonth.getMonth() ? this.grandTotal : 0, 
+      invoiceNo: purchaseEntryResponse.invoiceNo,
+      poDate: purchaseEntryResponse.poDate,
+      transactionDate: purchaseEntryResponse.poDate,
+      isDamageReturn: purchaseEntryResponse.isDamageReturn,
+      stockStatus: stockStatus === 'Draft' ? stockStatus : (+this.currentMonth !== +poMonth.getMonth() ? 'Prev_Adj' : stockStatus),
+      stockEntryDtlVo: this.arrangeStockEntryDtlData()
+    }
+
+    if(payloadData.stockEntryDtlVo.length > 0){
+      
+      // console.log('Po Date Month-->> ', poMonth.getMonth());
+      // console.log('this.currentMonth-->> ', this.currentMonth);
+      // console.log('payloadData--> ', payloadData);
+      // this.ionLoaderService.showLoader();
+      // return;
+      this.loadingController.create({
+        message: 'Loading...'
+      }).then((loading:any) => {
+        loading.present();
+        this.retailService.savePurchase(payloadData)?.subscribe({
+          next:(res:any)=>{
+            loading.dismiss();
+            this.showSubmitButton = true;
+            if(res.status === 200){
+              this.modal.dismiss();
+              loading.dismiss();
+              this.presentToast( `Your purchase entry ${stockStatus} successfully.`);
+              // this.ionLoaderService.dismissLoader();
+              // localStorage.removeItem('purchaseEntryResponse');
+              localStorage.setItem('purchaseEntryResponse', JSON.stringify(null));
+              this.productForm.reset();
+              this.grandTotal = 0;
+              this.totalQuantity = 0;
+              this.router.navigate(['/users/dashboard'])
+            }
+  
+          },
+          error:(err:any)=> {
+            // this.ionLoaderService.dismissLoader();
+            this.showSubmitButton = true;
+            loading.dismiss();
+            console.log(err);
+            if(err.error.status === 406){
+              this.presentToast(err.error?.message)
+            }
+            
+          }
+        }
+          
+        )
+      })
+      
+    }
+
+
+  }
+
+  stockEntryDtlArr:any = [];
+  arrangeStockEntryDtlData() {
+    this.stockEntryDtlArr = [];
+    const categories = this.productForm.value.categories;
+    // console.log('categories--> ', categories);
+    const purchaseEntryResponse = JSON.parse(localStorage.getItem('purchaseEntryResponse') || '') ;
+
+
+    const poMonth = new Date(purchaseEntryResponse?.poDate);
+      
+    console.log('Po Date Month-->> ', poMonth.getMonth());
+    console.log('this.currentMonth-->> ', this.currentMonth);
+
+    for (let indexCat = 0; indexCat < categories.length; indexCat++) {
+      const subCategories = categories[indexCat].subcategories;
+      // console.log('subCategories--> ', subCategories);
+      for (let indexSubCat = 0; indexSubCat < subCategories.length; indexSubCat++) {
+        const product = subCategories[indexSubCat].products;
+        // console.log('product--> ', product);
+        for (let indexProd = 0; indexProd < product.length; indexProd++) {
+          // console.log('productIndex--> ', product[indexProd]);
+          if(+product[indexProd].quantity > 0){
+            // console.log("in if.....");
+            
+            const prodObject = {
+              productId : {id: product[indexProd].id},
+              noOfPcs : this.currentMonth !== +poMonth.getMonth() ? 0 : product[indexProd].quantity,
+              noOfPcsUpdated: this.currentMonth !== +poMonth.getMonth() ? product[indexProd].quantity : 0,
+              amount: this.currentMonth !== +poMonth.getMonth() ? 0 : product[indexProd].totalPriceProduct,
+              amountUpdated: this.currentMonth !== +poMonth.getMonth() ? product[indexProd].totalPriceProduct : 0,
+              categoryName: categories[indexCat].name,
+              subCategoryName: subCategories[indexSubCat].name
+            }
+            console.log('prodObject->', prodObject);
+            
+            this.stockEntryDtlArr.push(prodObject);
+            
+          }
+        }
+        
+      }
+    }
+
+    return this.stockEntryDtlArr;
+
+  }
+
+
+  ionViewDidLoad(){
+    this.setFilteredItems();
+  }
+
+  searchTerm : any="";
+  filteredProductArr:any = [];
+  setFilteredItems() {
+    this.filteredProductArr = [];
+    // console.log('searchTerm--> ', this.searchTerm, '-->', this.allProductArr?.length);
+    this.filteredProductArr = this.allProductArr.filter((item:any)=> {
+      // console.log(item);
+      return item.value.productName.toLowerCase().includes(this.searchTerm.toLowerCase())
+    })
+
+    // console.log('this.filteredProductArr ==> ', this.filteredProductArr );
+  }
+
+  addSearchProduct(catIndex:any, subcatIndex:any, productIndex:any){
+    // console.log(catIndex, subcatIndex, productIndex);
+    const prodCurrQuantity = +((this.products(catIndex, subcatIndex) as FormArray).at(productIndex) as FormGroup).get('quantity')?.value;
+    
+    if(prodCurrQuantity > 0){
+      ((this.products(catIndex, subcatIndex) as FormArray).at(productIndex) as FormGroup).patchValue({
+        quantity: prodCurrQuantity + +this.productQuantity
+      });
+    }else{
+      ((this.products(catIndex, subcatIndex) as FormArray).at(productIndex) as FormGroup).patchValue({
+        quantity: +this.productQuantity
+      });
+    }
+    setTimeout(() => {
+       this.quantityCalculation(productIndex, subcatIndex, catIndex, '');
+      // this.quantityCalculationBySearch(productIndex, subcatIndex, catIndex)
+    }, 700);
+    this.modalCtrl.dismiss();
+    this.searchTerm = '';
+    this.presentToast('Your product added successfully.');
+    // this.productQuantity = 0;
+  }
+
+  productQuantity:any = 0;
+  searchAddProduct(buttonPress:any){
+    if(buttonPress === '+'){
+      this.productQuantity += 1;
+    }else if(buttonPress === '-' && this.productQuantity>0){
+      this.productQuantity -= 1;
+    }
+    
+  }
+
+  setQuantityVal(){
+    this.productQuantity = 0;
+  }
+
+  async presentToast(smg:any) {
+    const toast = await this.toastController.create({
+      message: `${smg}`,
+      duration: 1500,
+      position: 'bottom',
+    });
+
+    await toast.present();
+  }
+
+  targetEvent:any = '';
+  noItemInSummary(){
+    if(+this.totalQuantity <= 0){
+      this.presentToast('No item present in summary details');
+    }else{
+      this.targetEvent = 'open-modal-assignment';
+    }
+  }
+
+  tabChange(event:any){
+    console.log(event);
+
+    this.loadingController.create({
+      message: 'Loading...'
+    }).then((loading:any) => {
+      loading.present();
+
+      setTimeout(() => {
+        loading.dismiss();
+      }, 100);
+    })
+    
+  }
+
+    
+
+}
