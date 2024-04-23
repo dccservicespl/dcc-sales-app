@@ -437,22 +437,42 @@ body {
     color: #080021;
   }
 
-.Dashboard_section{
+.dashboard_logo_section{
   padding: 0;
-  margin: 0 auto;
+  margin:10% auto 10%;
   width: 200px;
+  height: auto
 }
 
-.Dashboard_section img{
+.dashboard_logo_section img{
   padding: 0;
   margin: 0 auto;
   width: 100%;
 }
 
+.Dashboard_tex {
+	padding: 0;
+	margin: 15px auto;
+}
 
+.Dashboard_tex h1 {
+	padding: 0;
+	margin: 0 auto;
+	font-size: 21px;
+	text-align: center;
+  color: #999;
+  font-weight:400;
+}
 
+.Dashboard_tex h1 span{
+  color: #080622
+}
 
-
-
-
-
+.Dashboard_tex p {
+	padding:15px 0;
+	margin: 0 auto;
+	font-size:18px;
+	text-align: center;
+  color: #080622;
+  font-weight:400;
+}
