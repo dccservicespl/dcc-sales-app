@@ -14,10 +14,18 @@
 
 <ion-content [fullscreen]="true" fullscreen class="body-section">
   <div class="ion-container">
+
+
+
+    <div class="Dashboard_section">
+      <img src="assets/images/logo.png" alt="">
+    </div>  
+
+
     <section class="card-section">
       <ion-row >
         <ion-col size="6" *ngFor="let item of features">
-          <div class="box-section2 p-10 color-out-line1" 
+          <div class="box-section2 p-10 {{item?.boxclass}}" 
            (click)="navigateToRetailing()" 
            style="cursor: pointer;"
            [ngStyle]="{ 'background-color': item.color }">
@@ -30,7 +38,13 @@
       </ion-row>
     </section>
 
-    <section class="card-section">
+
+
+
+
+
+
+    <!-- <section class="card-section">
       <div class="date-section">
         <ion-row>
           <ion-col>
@@ -103,7 +117,7 @@
           </div>
         </div>
       </div>
-      <!-- <div class="Invoice-sale-box" >
+      <div class="Invoice-sale-box" >
       <ion-row>
         <ion-col>
           <ion-item>
@@ -113,7 +127,8 @@
           </ion-item>
         </ion-col>
       </ion-row>
-    </div> -->
-    </section>
+    </div>
+    </section> -->
+    
   </div>
 </ion-content>
