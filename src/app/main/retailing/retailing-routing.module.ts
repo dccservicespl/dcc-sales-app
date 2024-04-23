@@ -40,7 +40,12 @@ const routes: Routes = [
     path:'outlet-dashboard/begin-visit-map',
     component: BeginVisitMapComponent
 
+  },
+  {
+    path: 'order',
+    loadChildren:()=>import('./order-module/order.module').then(m=>m.OrderModuleModule)
   }
+
  
 
 ];
