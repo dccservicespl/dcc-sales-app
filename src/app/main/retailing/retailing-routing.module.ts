@@ -16,7 +16,7 @@ const routes: Routes = [
   },
   {
     
-    path: 'outlet-list',
+    path: 'outlet-list/:id',
     component: OutletListComponent,
 
   },

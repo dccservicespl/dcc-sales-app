@@ -46,12 +46,11 @@ export class BeatListComponent {
           this.loaded = true;
         } else {
           this.beatList = [];
-          this.loaded = true;
         }
       }),
       catchError((err: any) => {
         console.log(err);
-        this.loaded = false;
+        this.loaded = true;
         return throwError(() => err);
       })
     );

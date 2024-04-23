@@ -18,5 +18,9 @@ export class RetailingService {
 
   }
 
+  fetchOutletList(id:any, compZone:any): Observable<Object> | undefined {
+    return this.httpService.get(`/api/so/outlets/${id}/${compZone}`);
+  }
+
   
 }
