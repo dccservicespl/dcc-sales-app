@@ -8,20 +8,5 @@ capacitor-google-map {
  ion-content {
 --background: transparent;
 }
-ion-button.custombtn, .link-button-map ion-button{
-width: 100%;
-height: 48px;
---border-radius: 20px;
---background: #157f3d;
---background-hover: #157f3d;
---padding: 10px 14px;
-text-transform: initial;
-font-weight: 400;
-font-size: 18px;
-margin: 15px auto;
-position: relative;
-bottom: 10px;
-left: 0;
-right: 0;
-}
+
 
