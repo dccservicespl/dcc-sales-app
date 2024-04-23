@@ -168,11 +168,13 @@ body {
 
 .footer-section .footer-box-button .md.hydrated{
   margin: 0 auto;
-  padding:5px 0;
+  padding:0 0;
   position: relative;
 }
 
 .footer-section .footer-box-button .button5{
+  margin: 0 auto;
+  padding:5px 0 !important;
   width: 100%;
   border-radius: 0;
   color: #ffffff;
