@@ -14,6 +14,11 @@ export class OutletListComponent   {
     this.route.navigate(['main/retailing/outlet-dashboard']);
   }
 
- 
+//  ionViewDidEnter(){
+//   this.calloutletLit().subscribe({})
+
+//  calloutletLit(){
+//    return this.route.navigate(['main/retailing/outlet-list']);
+//  }
 
 }
