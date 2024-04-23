@@ -80,7 +80,7 @@
               ></ion-input>
             </ion-row>
             <ion-row class="ion-justify-content-end">
-              <ion-button shape="round" class="ion-margin-top" (click)="callAddBeat()">Add</ion-button>
+              <ion-button shape="round" class="ion-margin-top" (click)="callAddBeat()" [disabled]="beatName.trim() === ''">Add</ion-button>
             </ion-row>
           <!-- <ion-label>Create New Beat</ion-label>
           <ion-input fill="outline" placeholder="Enter Beat Name"></ion-input>

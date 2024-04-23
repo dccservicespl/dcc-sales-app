@@ -14,7 +14,7 @@ export class BeatListComponent {
     private route: Router,
     private activateRoute: ActivatedRoute,
     private retailingService: RetailingService,
-    private modalControll : ModalController,
+    private modalControll: ModalController,
     private toastController: ToastController
   ) {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
@@ -24,7 +24,7 @@ export class BeatListComponent {
   beatList: any = [];
   userDetails: any;
   beatListArr = new Array(10);
-  beatName: any;
+  beatName: string = '';
   toastMsg: any;
   // gotoOutlet(){
   //   this.route.navigate(['main/retailing/outlet-list']);
@@ -59,38 +59,50 @@ export class BeatListComponent {
   }
 
   callAddBeat() {
+    // if (this.beatName.trim() === '') {
+    //   this.modalControll.dismiss();
+    //   this.presentToast('Please enter a beat name.');
+    //   return; 
+    // }
     const payload = {
-     beatName:this.beatName,
-     user:this.userDetails?.userId,
-     companyZone: this.userDetails?.zoneId
+      beatName: this.beatName,
+      user: this.userDetails?.userId,
+      companyZone: this.userDetails?.zoneId,
     };
-  
+
     this.retailingService.addBeat(payload)?.subscribe({
       next: (res: any) => {
-        if(res.status === 200){
+        console.log("check res:",res);
+        
+        if (res.status === 200) {
           console.log('Beat added successfully:', res);
           this.presentToast(res.message);
-          this.callBeatList()?.subscribe({});
-          this.modalControll.dismiss();
-          this.beatName = '';
-        }else{
+        } else {
           console.error('Failed to add beat. Unexpected status:', res.status);
         }
+        this.callBeatList()?.subscribe({});
+        this.modalControll.dismiss();
+        this.beatName = '';
       },
       error: (error: any) => {
         this.modalControll.dismiss();
-        console.error(error); 
-      }
+        console.error(error);
+        if(error.status === 406){
+          this.presentToast(error.error.message);
+          this.beatName = '';
+        }
+        
+      },
     });
   }
 
-  async presentToast(msg:any) {
+  async presentToast(msg: any) {
     const toast = await this.toastController.create({
       message: `${msg}`,
-      duration: 1500,
+      duration: 2500,
       position: 'top',
     });
-  
+
     await toast.present();
   }
 }
