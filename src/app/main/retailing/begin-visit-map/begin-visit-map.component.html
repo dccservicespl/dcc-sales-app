@@ -1,8 +1,18 @@
 <ion-header class="header-section">
   <ion-toolbar class="header-section-bg">
-    <ion-title>Begin Visit</ion-title>
+    <ion-buttons slot="start">
+      <ion-title>Location Check</ion-title>
+    </ion-buttons>
+    <ion-text slot="end">
+      <ion-button class="button3">
+        <ion-icon name="refresh-circle-outline"></ion-icon>&nbsp;
+        Refresh Location
+        </ion-button>
+    </ion-text>
   </ion-toolbar>
-</ion-header>
+</ion-header> 
+
+
 
 <ion-content fullscreen class="body-section">
 
@@ -10,26 +20,36 @@
         <capacitor-google-map #map></capacitor-google-map>
       </ion-row>
 
-      <section class="card-section" style="margin: 15px auto;">
-        <ion-row class="Beat-section">            
-          <ion-col size="12" >
-            <h3><b><strong>Distance from Outlets 1370.36 Km mtrs Your Gps is Stable. </strong></b></h3>
-          </ion-col> 
-          <ion-col size="12" >
-            <h3>Location accuracy : 13.847 mtrs. </h3>
-          </ion-col>           
-        </ion-row>
-      </section>
-
-
-      
-
-      <!-- <ion-row>
-        <ion-col class="link-button-map">
-          <ion-button [disabled]="disableNextButt" type="submit" (click)="nextButtonEvent()">Next</ion-button>
-        </ion-col>
-      </ion-row> -->
-
-
-
 </ion-content>
+
+
+
+<footer class="footer-section">
+  <section class="card-box">
+    <ion-row>            
+      <ion-col size="12" >
+        <h3>Distance from Outlets 1370.36 Km mtrs Your Gps is Stable.</h3>
+      </ion-col> 
+
+      <ion-col size="12" >
+        <h4>Location accuracy : 13.847 mtrs. </h4>
+      </ion-col>  
+      
+    </ion-row>
+
+  </section>
+
+  <section class="footer-box-button">
+  <ion-row>  
+    <ion-col size="12" >
+        <ion-button expand="full" fill="clear" class="button5 color_box1"> Proceed </ion-button>
+        <ion-button expand="full" fill="clear" class="button5 color_box9"> Proceed </ion-button>
+        
+    </ion-col>  
+  </ion-row>
+</section>
+
+
+
+
+</footer>
