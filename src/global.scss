@@ -130,6 +130,47 @@ body {
   }
 
 
+  .card-box {
+    background: #ffffff;
+    margin: 0 auto;
+    padding: 10px;
+    position: relative;
+  }
+
+  .card-box h3 {
+    margin: 0;
+    padding: 0;
+    font-size: 12px;
+    color: #606060;
+  }
+
+  .card-box h4 {
+    margin: 0;
+    padding: 0;
+    font-size: 12px;
+    color: #606060;
+  }
+
+.footer-section .footer-box-button{
+  background: #ffffff;
+  margin: 0 auto;
+  padding: 0;
+  position: relative;
+}
+
+.footer-section .footer-box-button .md.hydrated{
+  margin: 0 auto;
+  padding:5px 0;
+  position: relative;
+}
+
+.footer-section .footer-box-button .button5{
+  width: 100%;
+  border-radius: 0;
+  color: #ffffff;
+  text-transform: unset;
+  font-weight: 400;
+}
 
 
   
@@ -277,7 +318,13 @@ body {
     border: 1px solid #00759c !important;
   }
 
+  .color_box9{
+    background:#ffbd31 !important;
+  }
 
+  .color-out-line9{
+    border: 1px solid #ffbd31 !important;
+  }
 
   
 
