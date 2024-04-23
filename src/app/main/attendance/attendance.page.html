@@ -1,81 +1,67 @@
 <ion-header class="header-section">
   <ion-toolbar class="header-section-bg">
     <ion-buttons slot="start">
-      <ion-menu-button></ion-menu-button>
-      <!-- <ion-back-button> </ion-back-button> -->
+      <ion-back-button> </ion-back-button>
+      <ion-title>Store Check In </ion-title>
     </ion-buttons>
-    <ion-title>Store Check-In 
-      <!-- <br> <p>Kolkata Head Office 5</p> -->
-    </ion-title>
+    <ion-text slot="end">
+      <ion-button class="button3">
+        <ion-icon name="refresh-circle-outline"></ion-icon>&nbsp;
+        Refresh Location
+        </ion-button>
+    </ion-text>
   </ion-toolbar>
-</ion-header>
+</ion-header> 
+
+
 
 <ion-content fullscreen class="body-section">
-<!-- <capacitor-google-map id="map"></capacitor-google-map> -->
-  <div class="ion-container">
-    <ion-grid>
-      <ion-row>
+  <section class="card-box">
+    <ion-row>            
 
-        <ion-col size="10">
-        <div class="outlet_box">
-            <ion-select label="Store" 
-            interface="action-sheet"  
-            placeholder="Select one"
-            [interfaceOptions]="customActionSheetOptions"
-            [(ngModel)]="outletName">
-              <ion-select-option *ngFor="let outletData of outletsArr" [value]="outletData.outlet">
-                <p><strong>{{outletData.outlet?.outletName}}, {{outletData.outlet?.city}}</strong></p>
-              </ion-select-option>
-              <!-- <ion-select-option value="banana">Banana</ion-select-option>
-              <ion-select-option value="orange">Orange</ion-select-option> -->
-            </ion-select>
-          </div>
-          </ion-col>
-          <ion-col size="2">
-            <div style="padding: 15px 0 0 10px;">
-              <ion-icon (click)="callCurrentLoc()" name="sync-circle-outline" color="primary" size="large"></ion-icon>
-            </div>
-            <!-- <ion-button  type="submit" (click)="callCurrentLoc()" >Current Location</ion-button> -->
-          </ion-col>
-        
-      </ion-row>
-
+      <ion-col size="12" >
+        <h2> <ion-icon name="location-outline"></ion-icon>  Anukul Ladies Corner </h2>
+      </ion-col>  
       
+    </ion-row>
 
-      <!-- <ion-row>
-        <ion-col class="link-button">
-          
-          <ion-button [disabled]="disableNextButt"  type="submit" (click)="nextButtonEvent()" >Next</ion-button>
-        </ion-col>
-      </ion-row> -->
+  </section>
 
       <ion-row>
-        <!-- <div class="Draft_box">
-          <ion-col>
-              <p><strong>Latitude </strong></p>
-              <p> {{coordinates?.coords?.latitude}}</p><br>
-
-              <p><strong>Longitude </strong></p>
-              <p> {{coordinates?.coords?.longitude}}</p>
-          </ion-col>
-        </div> -->
-       
-        <!-- <div class="mapClass"> -->
-          <capacitor-google-map  #map></capacitor-google-map>
-        <!-- </div> -->
-        
+        <capacitor-google-map #map></capacitor-google-map>
       </ion-row>
 
-      <ion-row>
-        <ion-col class="link-button-map">
-          <ion-button [disabled]="disableNextButt"  type="submit" (click)="nextButtonEvent()" >Next</ion-button>
-        </ion-col>
-      </ion-row>
-
-    </ion-grid>
-  </div>
 </ion-content>
 
 
 
+<footer class="footer-section">
+  <section class="card-box">
+    <ion-row>            
+      <ion-col size="12" >
+        <h3>Distance from Outlets 1370.36 Km mtrs Your Gps is Stable.</h3>
+      </ion-col> 
+
+      <ion-col size="12" >
+        <h4>Location accuracy : 13.847 mtrs. </h4>
+      </ion-col>  
+      
+    </ion-row>
+
+  </section>
+
+  <section class="footer-box-button">
+  <ion-row>  
+    <ion-col size="12" >
+        <ion-button expand="full" fill="clear" class="button5 color_box1"> Proceed </ion-button>
+        <ion-button expand="full" fill="clear" class="button5 color_box9"> Proceed </ion-button>
+        
+    </ion-col>  
+  </ion-row>
+</section>
+
+
+
+
+</footer>
 
