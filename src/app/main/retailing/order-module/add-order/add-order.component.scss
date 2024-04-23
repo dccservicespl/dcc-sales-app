@@ -1,0 +1,15 @@
+.assignment_box{
+    position: relative;
+}
+
+.assignment_box .assignment_no{
+    position: absolute;
+  background: #390044;
+  width: 30px;
+  height: 30px;
+  text-align: center;
+  left: -20px;
+  border-radius: 50%;
+  line-height: 28px;
+  color: #fff;
+}
