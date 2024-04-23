@@ -23,13 +23,21 @@
 
 
 
-<ion-content fullscreen class="body-section">
+<ion-content [fullscreen]="true" fullscreen class="body-section">
   <div class="ion-container">  
+
+    <section class="card-searchbar">
+      <ion-searchbar placeholder="search" [(ngModel)]="searchTerm" animated="true" 
+      (ionInput)="setFilteredItems()"></ion-searchbar>
+    </section>
+
+
     <ion-row>
       <ion-col>
         <div class="ion-Search-Products">
-          <ion-searchbar placeholder="search" [(ngModel)]="searchTerm" animated="true" 
-          (ionInput)="setFilteredItems()"></ion-searchbar>
+          <!-- <ion-searchbar placeholder="search" [(ngModel)]="searchTerm" animated="true" 
+          (ionInput)="setFilteredItems()"></ion-searchbar> -->
+
           <ion-list *ngIf="searchTerm !== ''">
             <ion-item *ngFor="let data of filteredProductArr">
 
@@ -119,30 +127,33 @@
                       <div *ngFor="let subcategory of subcategories(i).controls; let j=index"  [formGroupName]="j">
                         <ion-accordion value="{{subcategory.value.id}}">
                           <ion-item slot="header" >
-                            <div class="product-icon-box"><img src="assets/images/product-icon2.png" alt="" width="20"></div>
-                            <p style="color: #8a231c;"> {{subcategory.value.name}} <br> <span> {{category.value.name}}</span></p>
+                            <!-- <div class="product-icon-box"><img src="assets/images/product-icon2.png" alt="" width="20"></div> -->
+                            <p style="color: #2c2b2b;"> {{subcategory.value.name}}
+                               <br> 
+                               <!-- <span> {{category.value.name}}</span> -->
+                              </p>
                           </ion-item>
                           <div class="ion-padding" slot="content">
                             <ng-container formArrayName="products">
                               <div *ngFor="let product of products(i,j).controls; let k=index"  [formGroupName]="k">
                                 <div class="accordion-product-box"> 
-                                <div class="product-icon-box"><img src="assets/images/product-icon.png" alt="" width="20"></div> 
+                                <!-- <div class="product-icon-box"><img src="assets/images/product-icon.png" alt="" width="20"></div>  -->
                                 <h6> {{product.value.productName + '-' + product.value.size + product.value.unit}} </h6>
                                 <ion-row>
                                   <ion-col style="padding: 0;">
                                     <div class="example-button-box">
-                                      <div class="example-button-container1">
+                                      <!-- <div class="example-button-container1">
                                         <button mat-mini-fab color="" (click)="quantityCalculation(k, j, i, 'min')">
                                         </button>
-                                      </div>
+                                      </div> -->
                                       <div class="example-button-box3"> 
                                       <ion-input class="custom" formControlName="quantity" (keyup)="quantityCalculation(k, j, i, '')"
                                       inputmode="numeric" maxlength="3"></ion-input>
                                       </div>
-                                      <div class="example-button-container2">
+                                      <!-- <div class="example-button-container2">
                                         <button mat-mini-fab color="" (click)="quantityCalculation(k, j, i, 'plus')">
                                         </button>
-                                      </div>
+                                      </div> -->
                                       <div class="clear"></div>
                                     </div>
                                   </ion-col>

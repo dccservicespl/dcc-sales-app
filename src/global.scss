@@ -1,478 +1,479 @@
-
 @import "@ionic/angular/css/core.css";
-
 /* Basic CSS for apps built with Ionic */
 @import "@ionic/angular/css/normalize.css";
 @import "@ionic/angular/css/structure.css";
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
-
 /* Optional CSS utils that can be commented out */
 @import "@ionic/angular/css/padding.css";
 @import "@ionic/angular/css/float-elements.css";
 @import "@ionic/angular/css/text-alignment.css";
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
-
 body {
-    font-family: "Inter", sans-serif;
-    font-size: 17px;
-    background: transparent;
-  }
-
-  ion-content {
-    --background: #ffffff;
-
-  }
-  
-  .error {
-    font-size: 0.75rem;
-  }
-  .header-section {
-    position: relative;
-    box-shadow: none;
-    padding: 0 0;
-    margin: 0 auto;
-    background: #8cc844;
-  }
-  .header-section-bg {
-    --background: none;
-    color: #ffffff;
-  }
-  .header-section p {
-    padding: 0 15px;
-    font-size: 14px;
-    opacity: 0.5;
-  }
-
-.header-section-bg .buttons-first-slot .title-default{
+  font-family: "Inter", sans-serif;
+  font-size: 17px;
+  background: transparent;
+}
+ion-content {
+  --background: #ffffff;
+}
+.error {
+  font-size: 0.75rem;
+}
+.header-section {
+  position: relative;
+  box-shadow: none;
+  padding: 0 0;
+  margin: 0 auto;
+  background: #8cc844;
+}
+.header-section-bg {
+  --background: none;
+  color: #ffffff;
+}
+.header-section p {
+  padding: 0 15px;
+  font-size: 14px;
+  opacity: 0.5;
+}
+.header-section-bg .buttons-first-slot .title-default {
   line-height: 19px;
 }
-
-
-
-  .header-section-bg span {
-    display: block;
-  }
-  .header-section-bg font {
-    font-size: 14px;
-    font-weight: 400;
-    color: #274700;
-  }
-
-
-
-  
-  .body-section {
-    --background: #ecedff;
-    width: 100%;
-    height: auto;
-  }
-  .ion-container {
-    padding: 15px;
-    margin: 0 auto;
-  }
-  .ion-container {
-    padding: 15px;
-    margin: 0 auto;
-  }
-  .box-section {
-    background: #f8f9fe;
-    margin: 10px;
-    padding: 5px;
-    border-radius: 10px;
-    position: relative;
-    border: 1px solid #ececec;
-    box-shadow: 0 0.46875rem 2.1875rem rgba(4, 9, 20, 0.03),
-      0 0.9375rem 1.40625rem rgba(4, 9, 20, 0.03),
-      0 0.25rem 0.53125rem rgba(4, 9, 20, 0.05),
-      0 0.125rem 0.1875rem rgba(4, 9, 20, 0.03);
-  }
-
-  .box-section2 {
-    margin: 10px;
-    padding: 5px;
-    border-radius: 10px;
-    position: relative;
-  }
-
-
-  
-  .card-section {
-    background: #ffffff;
-    margin: 10px auto !important;
-    padding: 0 !important;
-    border-radius: 10px !important;
-    position: relative;
-    box-shadow: 0 0.46875rem 2.1875rem rgba(4, 9, 20, 0.03),
-      0 0.9375rem 1.40625rem rgba(4, 9, 20, 0.03),
-      0 0.25rem 0.53125rem rgba(4, 9, 20, 0.05),
-      0 0.125rem 0.1875rem rgba(4, 9, 20, 0.03);
-  }
-
-  .card-searchbar {
-
-    margin: 0 auto 15px ;
-    padding: 0 ;
-    border: 1px solid #cacaca;
-    border-radius: 15px !important;
-    position: relative;
-
-  }
-
-  .card-searchbar .sc-ion-searchbar-md-h {
-    --background: #ffffff;
-    margin: 0 auto !important;
-    padding: 0 !important;
-    position: relative;
-    --border-radius: 15px !important;
-    --box-shadow: none;
-  }
-
-
-  .card-box {
-    background: #ffffff;
-    margin: 0 auto;
-    padding: 10px;
-    position: relative;
-  }
-
-
-  .card-box h2 {
-    margin: 0;
-    padding: 0;
-    font-size: 15px;
-    color: #606060;
-  }  
-
-  .card-box h3 {
-    margin: 0;
-    padding: 0;
-    font-size: 12px;
-    color: #606060;
-  }
-
-  .card-box h4 {
-    margin: 0;
-    padding: 0;
-    font-size: 12px;
-    color: #606060;
-  }
-
-.footer-section .footer-box-button{
+.header-section-bg span {
+  display: block;
+}
+.header-section-bg font {
+  font-size: 14px;
+  font-weight: 400;
+  color: #274700;
+}
+.body-section {
+  --background: #ecedff;
+  width: 100%;
+  height: auto;
+}
+.ion-container {
+  padding: 15px;
+  margin: 0 auto;
+}
+.ion-container {
+  padding: 15px;
+  margin: 0 auto;
+}
+.box-section {
+  background: #f8f9fe;
+  margin: 10px;
+  padding: 5px;
+  border-radius: 10px;
+  position: relative;
+  border: 1px solid #ececec;
+  box-shadow: 0 0.46875rem 2.1875rem rgba(4, 9, 20, 0.03), 0 0.9375rem 1.40625rem rgba(4, 9, 20, 0.03), 0 0.25rem 0.53125rem rgba(4, 9, 20, 0.05), 0 0.125rem 0.1875rem rgba(4, 9, 20, 0.03);
+}
+.box-section2 {
+  margin: 10px;
+  padding: 5px;
+  border-radius: 10px;
+  position: relative;
+}
+.card-section {
+  background: #ffffff;
+  margin: 10px auto !important;
+  padding: 0 !important;
+  border-radius: 10px !important;
+  position: relative;
+  box-shadow: 0 0.46875rem 2.1875rem rgba(4, 9, 20, 0.03), 0 0.9375rem 1.40625rem rgba(4, 9, 20, 0.03), 0 0.25rem 0.53125rem rgba(4, 9, 20, 0.05), 0 0.125rem 0.1875rem rgba(4, 9, 20, 0.03);
+}
+.card-searchbar {
+  margin: 0 auto 15px;
+  padding: 0;
+  border: 1px solid #cacaca;
+  border-radius: 15px !important;
+  position: relative;
+}
+.card-searchbar .sc-ion-searchbar-md-h {
+  --background: #ffffff;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  position: relative;
+  --border-radius: 15px !important;
+  --box-shadow: none;
+}
+.card-box {
+  background: #ffffff;
+  margin: 0 auto;
+  padding: 10px;
+  position: relative;
+}
+.card-box h2 {
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  color: #606060;
+}
+.card-box h3 {
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  color: #606060;
+}
+.card-box h4 {
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  color: #606060;
+}
+.footer-section .footer-box-button {
   background: #ffffff;
   margin: 0 auto;
   padding: 0;
   position: relative;
 }
-
-.footer-section .footer-box-button .md.hydrated{
-  margin: 0 auto;
-  padding:0 0;
+.footer-section .footer-box-button .md.hydrated {
+  // margin: 0 auto;
+  padding: 0 0;
   position: relative;
 }
-
-.footer-section .footer-box-button .button5{
+.footer-section .footer-box-button .button5 {
   margin: 0 auto;
-  padding:5px 0 !important;
+  padding: 5px 0 !important;
   width: 100%;
   border-radius: 0;
   color: #ffffff;
   text-transform: unset;
   font-weight: 400;
 }
-
-
-  
-  .p-10 {
-    padding: 10px;
-  }
-
-  .box-section2 h6 {
-    padding: 5px 0;
-    margin: 0 auto;
-    text-align: center;
-    font-size: 14px;
-    color: #ffffff;
-    font-weight: 300;
-  }
-
-
-  .card_icon{
-    width: 30px;
-    height: 30px;
-    padding: 0;
-    margin: 0 auto;
-  }  
-  .card_icon img{
-    width: 100%;
-    height: auto;
-    padding: 0;
-    margin: 0 auto;
-  }
-
-
-  
-  .button1 {
-    width: 100%;
-    background: #5a66f2;
-    border-radius: 10px;
-    color: #ffffff;
-    padding: 5px;
-    margin: 0 auto;
-    text-transform: unset;
-    font-size: 17px;
-    font-weight: 400;
-  }
-
-  .button2 {
-    width: 100%;
-    background: transparent;
-    border: 1px solid #5a66f2;
-    border-radius: 10px;
-    color: #5a66f2;
-    padding: 5px;
-    margin: 0 auto;
-    text-transform: unset;
-    font-size: 17px;
-    font-weight: 400;
-  }
-
-  .header-section .button3 {
-    width: 100%;
-    --background: transparent;
-    color: #ffffff;
-    --box-shadow: none;
-    padding: 0;
-    margin: 0 auto;
-    text-transform: unset;
-    font-size: 14px;
-    font-weight: 300;
-  }
-
-
-  .button4 {
-    width: 100%;
-    border-radius: 10px;
-    color: #ffffff;
-    padding: 5px;
-    margin: 0 auto;
-    text-transform: unset;
-    font-weight: 400;
-  }
-
-
-
-  .color_box1{
-    background:#8cc844 !important;
-  }
-
-  .color-out-line1{
-    border: 1px solid #8cc844 !important;
-  }
-
-  .color_box2{
-    background:#c5e4a1 !important;
-  }
-
-
-  .color-out-line2{
-    border: 1px solid #c5e4a1 !important;
-  }
-
-  .color_box3{
-    background:#f2f2f2 !important;
-  }
-
-  .color-out-line3{
-    border: 1px solid #f2f2f2 !important;
-  }
-
-  .color_box4{
-    background:#742a81 !important;
-  }
-
-  .color-out-line4{
-    border: 1px solid #742a81 !important;
-  }
-
-  .color_box5{
-    background:#8495c1 !important;
-  }
-
-  .color-out-line5{
-    border: 1px solid #8495c1 !important;
-  }
-
-  .color_box6{
-    background:#f6782c  !important;
-  }
-
-  .color-out-line6{
-    border: 1px solid #f6782c  !important;
-  }
-
-  .color_box7{
-    background:#ff8a69 !important;
-  }
-
-  .color-out-line7{
-    border: 1px solid #ff8a69 !important;
-  }
-
-  .color_box8{
-    background:#00759c !important;
-  }
-
-  .color-out-line8{
-    border: 1px solid #00759c !important;
-  }
-
-  .color_box9{
-    background:#ffbd31 !important;
-  }
-
-  .color-out-line9{
-    border: 1px solid #ffbd31 !important;
-  }
-
-  
-
-  .date-section {
-    padding: 0;
-    margin: 0 auto;
-  }
-  
-  .date-section p {
-    padding: 0 15px;
-    margin: 0;
-    font-size: 15px;
-    color: #05092f;
-    font-weight: 300;
-  }
-
-  .card_icon_circle {
-    width: 50px;
-    height: 50px;
-    text-align: center;
-    line-height: 50px;
-    border-radius: 50%;
-    padding: 0;
-    margin: 0 auto;
-  }
-  
-  .Beat-section{
-    position: relative;
-    cursor: pointer;
-  }
-
-  .Beat-section .chevron-section {
-    position: absolute;
-    top: 32%;
-    right: 20%;
-  }
-  .Beat-section h1 {
-    padding: 10px 5px 0px 10px;
-    margin: 0;
-    font-size: 15px;
-    font-weight: 400;
-  }
-
-  .Beat-section h1 b {
-    font-weight: 300;
-    color: #080622;    
-    font-size: 12px;
-  } 
-
-
-  .Beat-section h2 {
-    padding: 10px 10px;
-    margin: 0;
-    font-size: 15px;
-    font-weight: 300;
-    color: #270046;
-  }
-
-  .Beat-section h3 {
-    padding: 0 0 5px 10px;
-    margin: 0;
-    font-size: 12px;
-    font-weight: 300;
-    color: #999;
-  }
-
-  .Beat-section h3 b {
-    font-weight: 300;
-    color: #080622;
-  }  
-
-  .Beat-section h3 span {
-    background: #e8e5e5;
-    color: #18311c;
-    width: 35px;
-    height: 35px;
-    display: inline-block;
-    text-align: center;
-    border-radius: 50%;
-    line-height: 35px;
-    font-size: 15px;
-  }
-
-  .LastOrder .Beat-section {
-    border-bottom: 1px solid #e6e5e5;
-    padding: 5px;
-  }
-  .Beat-section ion-thumbnail {
-    --size: 100%;
-    --border-radius: 5px;
-    margin: 10px 0 0 10px;
-    position: relative;
-    border: 5px solid #dbdbdb  ;
-  }
-  .expand_icon{
-    position: absolute;
-    background: #dbdbdb  ;
-    right: 0;
-    bottom: 0;
-    color: #080021;
-  }
-
-.dashboard_logo_section{
-  padding: 0;
-  margin:10% auto 10%;
-  width: 200px;
-  height: auto
+.p-10 {
+  padding: 10px;
 }
-
-.dashboard_logo_section img{
+.box-section2 h6 {
+  padding: 5px 0;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 14px;
+  color: #ffffff;
+  font-weight: 300;
+}
+.card_icon {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  margin: 0 auto;
+}
+.card_icon img {
+  width: 100%;
+  height: auto;
+  padding: 0;
+  margin: 0 auto;
+}
+.button1 {
+  width: 100%;
+  background: #5a66f2;
+  border-radius: 10px;
+  color: #ffffff;
+  padding: 5px;
+  margin: 0 auto;
+  text-transform: unset;
+  font-size: 17px;
+  font-weight: 400;
+}
+.button2 {
+  width: 100%;
+  background: transparent;
+  border: 1px solid #5a66f2;
+  border-radius: 10px;
+  color: #5a66f2;
+  padding: 5px;
+  margin: 0 auto;
+  text-transform: unset;
+  font-size: 17px;
+  font-weight: 400;
+}
+.header-section .button3 {
+  width: 100%;
+  --background: transparent;
+  color: #ffffff;
+  --box-shadow: none;
+  padding: 0;
+  margin: 0 auto;
+  text-transform: unset;
+  font-size: 14px;
+  font-weight: 300;
+}
+.button4 {
+  width: 100%;
+  border-radius: 10px;
+  color: #ffffff;
+  padding: 5px;
+  margin: 0 auto;
+  text-transform: unset;
+  font-weight: 400;
+}
+.color_box1 {
+  background: #8cc844 !important;
+}
+.color-out-line1 {
+  border: 1px solid #8cc844 !important;
+}
+.color_box2 {
+  background: #c5e4a1 !important;
+}
+.color-out-line2 {
+  border: 1px solid #c5e4a1 !important;
+}
+.color_box3 {
+  background: #f2f2f2 !important;
+}
+.color-out-line3 {
+  border: 1px solid #f2f2f2 !important;
+}
+.color_box4 {
+  background: #742a81 !important;
+}
+.color-out-line4 {
+  border: 1px solid #742a81 !important;
+}
+.color_box5 {
+  background: #8495c1 !important;
+}
+.color-out-line5 {
+  border: 1px solid #8495c1 !important;
+}
+.color_box6 {
+  background: #f6782c !important;
+}
+.color-out-line6 {
+  border: 1px solid #f6782c !important;
+}
+.color_box7 {
+  background: #ff8a69 !important;
+}
+.color-out-line7 {
+  border: 1px solid #ff8a69 !important;
+}
+.color_box8 {
+  background: #00759c !important;
+}
+.color-out-line8 {
+  border: 1px solid #00759c !important;
+}
+.color_box9 {
+  background: #ffbd31 !important;
+}
+.color-out-line9 {
+  border: 1px solid #ffbd31 !important;
+}
+.date-section {
+  padding: 0;
+  margin: 0 auto;
+}
+.date-section p {
+  padding: 0 15px;
+  margin: 0;
+  font-size: 15px;
+  color: #05092f;
+  font-weight: 300;
+}
+.card_icon_circle {
+  width: 50px;
+  height: 50px;
+  text-align: center;
+  line-height: 50px;
+  border-radius: 50%;
+  padding: 0;
+  margin: 0 auto;
+}
+.Beat-section {
+  position: relative;
+  cursor: pointer;
+}
+.Beat-section .chevron-section {
+  position: absolute;
+  top: 32%;
+  right: 20%;
+}
+.Beat-section h1 {
+  padding: 10px 5px 0px 10px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 400;
+}
+.Beat-section h1 b {
+  font-weight: 300;
+  color: #080622;
+  font-size: 12px;
+}
+.Beat-section h2 {
+  padding: 10px 10px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 300;
+  color: #270046;
+}
+.Beat-section h3 {
+  padding: 0 0 5px 10px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 300;
+  color: #999;
+}
+.Beat-section h3 b {
+  font-weight: 300;
+  color: #080622;
+}
+.Beat-section h3 span {
+  background: #e8e5e5;
+  color: #18311c;
+  width: 35px;
+  height: 35px;
+  display: inline-block;
+  text-align: center;
+  border-radius: 50%;
+  line-height: 35px;
+  font-size: 15px;
+}
+.LastOrder .Beat-section {
+  border-bottom: 1px solid #e6e5e5;
+  padding: 5px;
+}
+.Beat-section ion-thumbnail {
+  --size: 100%;
+  --border-radius: 5px;
+  margin: 10px 0 0 10px;
+  position: relative;
+  border: 5px solid #dbdbdb;
+}
+.expand_icon {
+  position: absolute;
+  background: #dbdbdb;
+  right: 0;
+  bottom: 0;
+  color: #080021;
+}
+.dashboard_logo_section {
+  padding: 0;
+  margin: 10% auto 10%;
+  width: 200px;
+  height: auto;
+}
+.dashboard_logo_section img {
   padding: 0;
   margin: 0 auto;
   width: 100%;
 }
-
 .Dashboard_tex {
-	padding: 0;
-	margin: 15px auto;
+  padding: 0;
+  margin: 15px auto;
 }
-
 .Dashboard_tex h1 {
-	padding: 0;
-	margin: 0 auto;
-	font-size: 21px;
-	text-align: center;
+  padding: 0;
+  margin: 0 auto;
+  font-size: 21px;
+  text-align: center;
   color: #999;
-  font-weight:400;
+  font-weight: 400;
 }
-
-.Dashboard_tex h1 span{
-  color: #080622
-}
-
-.Dashboard_tex p {
-	padding:15px 0;
-	margin: 0 auto;
-	font-size:18px;
-	text-align: center;
+.Dashboard_tex h1 span {
   color: #080622;
-  font-weight:400;
+}
+.Dashboard_tex p {
+  padding: 15px 0;
+  margin: 0 auto;
+  font-size: 18px;
+  text-align: center;
+  color: #080622;
+  font-weight: 400;
+}
+.assignment_box {
+  position: relative;
+}
+.assignment_box .assignment_no {
+  position: absolute;
+  background: #390044;
+  width: 30px;
+  height: 30px;
+  text-align: center;
+  left: -20px;
+  border-radius: 50%;
+  line-height: 28px;
+  color: #fff;
+  z-index: 9;
+}
+.accordion-group-expand-compact .ng-untouched .ion-padding .ng-untouched {
+  padding: 5px;
+  margin: 0 auto;
+}
+.accordion-animated .ion-padding {
+  padding: 5px;
+  margin: 0 auto;
+}
+.accordion-product-box {
+  padding: 10px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 10px;
+  position: relative;
+  box-shadow: 0 0.46875rem 2.1875rem rgba(4, 9, 20, 0.03), 0 0.9375rem 1.40625rem rgba(4, 9, 20, 0.03), 0 0.25rem 0.53125rem rgba(4, 9, 20, 0.05), 0 0.125rem 0.1875rem rgba(4, 9, 20, 0.03);
+}
+.accordion-product-box h5 {
+  font-size: 17px;
+  padding: 10px 5px;
+  margin: 0;
+  color: #605f5f;
+  font-weight: 500;
+  text-align: center;
+}
+.accordion-product-box h5 span {
+  color: #206701;
+}
+.accordion-product-box h4 {
+  font-size: 17px;
+  padding: 10px 5px;
+  margin: 0;
+  color: #605f5f;
+  font-weight: 500;
+  text-align: center;
+}
+.accordion-product-box h4 span {
+  font-size: 17px;
+  padding: 10px 5px;
+  margin: 0;
+  color: #605f5f;
+}
+.accordion-product-box h6 {
+  padding: 10px 10px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 300;
+  color: #270046;
+}
+.ion-tab .example-button-box {
+  position: relative;
+  padding: 0;
+  margin: 0 auto;
+  width: 55px;
+  right: 0;
+  left: 0;
+  border: 1px solid #cac8c8;
+  height: 42px;
+  border-radius: 6px;
+  text-align: center;
+}
+.example-button-box .custom .input-wrapper {
+  padding: 0;
+  margin: 0;
+  text-align: center;
+  background: none;
+  border-radius: 0;
+}
+.example-button-box3 {
+  // float: left;
+  padding: 0;
+  margin: 0 auto;
+}
+.example-button-box3 .input-wrapper.sc-ion-input-ios input.sc-ion-input-ios, .example-button-box3 .input-wrapper.sc-ion-input-md input.sc-ion-input-md {
+  width: 45px;
+}
+.example-button-box3 .sc-ion-input-md-h:not(.legacy-input) {
+  min-height: 40px;
 }
