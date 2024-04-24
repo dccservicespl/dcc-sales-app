@@ -1,3 +1,121 @@
-<p>
-  create-outlet works!
-</p>
+<ion-header class="header-section">
+  <ion-toolbar class="header-section-bg">
+    <ion-buttons slot="start">
+      <ion-back-button> </ion-back-button>
+      <ion-title>New Outlet Step 1 of 4</ion-title>
+    </ion-buttons>
+    <ion-text slot="end">
+      <!-- <ion-button class="button3" id="open-modal" expand="block">
+        <ion-icon name="add-circle-outline"></ion-icon>&nbsp;
+        Create Beat
+        </ion-button> -->
+    </ion-text>
+  </ion-toolbar>
+</ion-header> 
+
+<ion-content [fullscreen]="true" fullscreen class="body-section">
+  <div class="ion-container">
+
+
+<div class="form-section">
+
+  <ion-row>
+    <ion-col><h1 style="padding: 11px 0; margin: 0">Adding to Beat</h1></ion-col>
+    <ion-col style="text-align: right;">
+      <ion-chip color="success" class="chip-section" >DEMO BEAT-1</ion-chip>
+    </ion-col>
+  </ion-row>
+
+      <ion-item>
+        <ion-input labelPlacement="floating" value="">
+          <div slot="label">Outlets Name <ion-text color="danger">*</ion-text></div>
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input labelPlacement="floating" value="">
+          <div slot="label">Address <ion-text color="danger">*</ion-text></div>
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input labelPlacement="floating" value="">
+          <div slot="label">Market Name <ion-text color="danger">*</ion-text></div>
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input labelPlacement="floating" value="">
+          <div slot="label">State<ion-text color="danger">*</ion-text></div>
+        </ion-input>
+      </ion-item> 
+
+      <ion-item>
+        <ion-input labelPlacement="floating" value="">
+          <div slot="label">Pin Code </div>
+        </ion-input>
+      </ion-item>
+
+      <h1>Contact Information</h1>
+
+      <ion-item>
+        <ion-input labelPlacement="floating" value="">
+          <div slot="label">Name <ion-text color="danger">*</ion-text></div>
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input labelPlacement="floating" value="">
+          <div slot="label">Phone No.<ion-text color="danger">*</ion-text></div>
+        </ion-input>
+      </ion-item> 
+
+      <ion-item>
+        <ion-input labelPlacement="floating" value="">
+          <div slot="label">Email </div>
+        </ion-input>
+      </ion-item>
+
+      <h1>Tax Details</h1>
+
+      <ion-checkbox class="checkbox" labelPlacement="end">GSTIN Registered</ion-checkbox>
+
+      
+       <ion-item>
+        <ion-input labelPlacement="floating" value="">
+          <div slot="label">GSTIN Number </div>
+        </ion-input>
+      </ion-item> 
+
+
+
+
+
+</div>
+
+  </div>
+</ion-content>
+
+<footer class="footer-section">
+   
+  <section class="footer-box-button">
+  <ion-row>  
+    <ion-col size="12" >
+        <ion-button fill="clear" class="button5 color_box10" > 
+          Fill Required Fields First</ion-button>
+    </ion-col>  
+  </ion-row>
+</section>
+
+</footer>
+
+
+
+
+
+
+
+
+
+
+
