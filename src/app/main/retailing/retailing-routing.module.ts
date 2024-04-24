@@ -44,6 +44,10 @@ const routes: Routes = [
   {
     path: 'order',
     loadChildren:()=>import('./order-module/order.module').then(m=>m.OrderModuleModule)
+  },
+  {
+    path: 'outlet',
+    loadChildren:()=>import('./outlet-module/outlet.module').then(m=>m.OutletModuleModule)
   }
 
  
