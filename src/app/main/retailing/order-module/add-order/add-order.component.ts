@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { AlertController, IonModal, LoadingController, ModalController, ToastController } from '@ionic/angular';
+import { AlertController, IonBackButton, IonModal, LoadingController, ModalController, ToastController } from '@ionic/angular';
 import { OverlayEventDetail } from '@ionic/core/components';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -34,12 +34,17 @@ export class AddOrderComponent  implements OnInit {
   constructor(private retailService: RetailingService,
     private fb: FormBuilder, private alertController: AlertController,
     private toastController: ToastController,private loadingController: LoadingController,
-    private router: Router, private modalCtrl: ModalController, private datePipe: DatePipe) {
+    private router: Router, private modalCtrl: ModalController, private datePipe: DatePipe,
+    private backButton: IonBackButton) {
       this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '') ;
       // this.outlet = this.userDetails?.assotiateOutletList[0].outlet;
       this.currentDate = this.datePipe.transform(new Date(), 'yyyy-MM-dd');
 
       this.currentMonth = new Date().getMonth();
+
+      // this.backButton.subscribe(() => {
+      //   // Handle the back button event here
+      // });
      }
   
   message = '';

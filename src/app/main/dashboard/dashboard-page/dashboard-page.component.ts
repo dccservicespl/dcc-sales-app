@@ -10,11 +10,15 @@ import { AlertController, LoadingController, ModalController, ToastController } 
   styleUrls: ['./dashboard-page.component.scss'],
 })
 export class DashboardPageComponent {
+  greeting !: string;
+  currDate !: Date;
+  // new: any;
 
   constructor(private router : Router, private loadingControler : LoadingController) { }
 
 
   ionViewDidEnter(){
+    this.getGreeting();
     this.loadingControler.create({
       message:'Please wait...',
       spinner:'crescent',
@@ -44,7 +48,20 @@ export class DashboardPageComponent {
       id:4, name: 'Mark Leave', src:'assets/images/mark-leave.png', page:'',
       routing:'', boxclass:"color_box4"
     }
-  ]
+  ];
+
+  getGreeting(): void {
+    this.currDate = new Date();
+    const hours = this.currDate.getHours();
+
+    if (hours < 12) {
+      this.greeting = 'Good Morning!';
+    } else if (hours < 18) {
+      this.greeting = 'Good Afternoon!';
+    } else {
+      this.greeting = 'Good Evening!';
+    }
+  }
 
   
   }
