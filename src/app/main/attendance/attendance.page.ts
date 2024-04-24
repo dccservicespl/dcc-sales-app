@@ -5,7 +5,7 @@ import { AttendanceService } from './service/attendance.service';
 import { GOOGLE_API_KEY } from 'src/app/shared/constants/constants';
 import { RefreshService } from 'src/app/shared/service/refresh.service';
 import { AlertController, LoadingController } from '@ionic/angular';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions/ngx';
 
 
@@ -26,12 +26,16 @@ export class AttendancePage {
 
   mapReady = false;
 
+  outletId = this.activatedRoute.snapshot.params['id'];
+  outletName1 = this.activatedRoute.snapshot.params['outletName'];
+
   constructor(private attendanceService: AttendanceService,
     private refreshService: RefreshService,
     private loadingController: LoadingController,
     private router: Router,
     private alertController: AlertController,
     private androidPermissions: AndroidPermissions,
+    private activatedRoute : ActivatedRoute,
   ) { this.fetchOutlets()}
 
   outletsArr: any;
@@ -55,9 +59,11 @@ export class AttendancePage {
   fetchOutlets() {
     this.attendanceService.fetchuserDetails()?.subscribe({
       next: (res: any) => {
-        console.log(res);
+        console.log("fetch outlet detaild",res);
+        
         this.outletsArr = res.data?.assotiateOutletList;
-        this.handleChange(this.outletsArr[0].outlet);
+        // this.handleChange(this.outletsArr[0].outlet);
+        this.handleChange(this.outletId);
       },
       error: (err: any) => {},
     });

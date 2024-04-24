@@ -27,7 +27,7 @@ const routes: Routes = [
 
   },
   {
-    path:'outlet-dashboard',
+    path:'outlet-dashboard/:id/:outletName',
     component: OutletDashboardComponent
 
   },

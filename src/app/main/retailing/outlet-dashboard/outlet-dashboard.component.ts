@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-outlet-dashboard',
@@ -8,10 +8,15 @@ import { Router } from '@angular/router';
 })
 export class OutletDashboardComponent  {
 
-  constructor(private route : Router) { }
+  constructor(private route : Router,
+    private activatedRoute : ActivatedRoute
+  ) { }
+
+  outletId = this.activatedRoute.snapshot.params['id'];
+  outletName = this.activatedRoute.snapshot.params['outletName'];
 
   gotoAttendance(){
-    this.route.navigate(['/main/attendance'])
+    this.route.navigate(['/main/attendance',this.outletId,this.outletName])
 
   }
 
