@@ -2,7 +2,7 @@
   <ion-toolbar class="header-section-bg">
     <ion-buttons slot="start">
       <ion-back-button> </ion-back-button>
-      <ion-title><span>Beat</span> <font>ALIPURDUAR </font> </ion-title>
+      <ion-title><span>Beat</span> <font>{{beatName}}</font> </ion-title>
     </ion-buttons>
     <ion-text slot="end">
       <ion-button class="button3" [routerLink]="['/main/retailing/outlet/add-outlet']"> <ion-icon name="add-circle-outline"></ion-icon>&nbsp;Create Outlet</ion-button>
@@ -15,7 +15,7 @@
 
 
     <section class="card-searchbar">
-        <ion-searchbar  [(ngModel)]="searchText" id="form1" class="form-control" placeholder="Search Beats" (ionChange)="onSearchChange($event)"></ion-searchbar>
+        <ion-searchbar  [(ngModel)]="searchText" id="form1" class="form-control" placeholder="Search Beats"></ion-searchbar>
     </section> 
 
     <!-- <h1 style="padding: 0 5px 10px 5px;
@@ -40,7 +40,7 @@
         <ion-row  class="Beat-section"[routerLink]="['/main/retailing/outlet-dashboard']">
           <ion-col size="10">
             <h2>{{outlet.outletName}}</h2>
-            <h3>{{outlet.address}}  {{outlet.city}} {{outlet.pin}}</h3>
+            <h3>{{outlet.address}},{{outlet.city}},{{outlet.pin}}</h3>
           </ion-col>
 
         </ion-row>
