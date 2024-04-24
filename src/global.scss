@@ -39,22 +39,18 @@ ion-content {
 }
 .header-section-bg .buttons-first-slot .title-default {
   line-height: 19px;
+  font-size: 15px;
 }
 .header-section-bg span {
   display: block;
 }
 .header-section-bg font {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 400;
   color: #274700;
 }
 .body-section {
   --background: #ecedff;
-  width: 100%;
-  height: auto;
-}
-.Dashboard-body {
-   --background: linear-gradient(to bottom, #ecedff 0%,#ecedff 52%,#ffffff 55%); 
   width: 100%;
   height: auto;
 }
@@ -630,10 +626,10 @@ ion-content {
   color: #080021;
 }
 .dashboard_logo_section {
-  padding: 0;
-  margin: 0% auto 10%;
-  width: 200px;
-  height: auto;
+	padding: 0;
+	margin: 0% auto 5%;
+	width: 200px;
+	height: auto;
 }
 .dashboard_logo_section img {
   padding: 0;
@@ -645,24 +641,39 @@ ion-content {
   margin: 15px auto;
 }
 .Dashboard_tex h1 {
-  padding: 0;
-  margin: 0 auto;
-  font-size: 21px;
-  text-align: center;
-  color: #999;
-  font-weight: 400;
+	padding: 0;
+	margin: 0 auto;
+	font-size: 21px;
+	text-align: center;
+	color: #999;
+	font-weight: 400;
+	line-height: 25px;
 }
 .Dashboard_tex h1 span {
   color: #080622;
 }
 .Dashboard_tex p {
-  padding: 15px 0;
-  margin: 0 auto;
-  font-size: 18px;
-  text-align: center;
-  color: #080622;
-  font-weight: 400;
+	padding: 10px 0;
+	margin: 0 auto;
+	font-size: 18px;
+	text-align: center;
+	color: #16475a;
+	font-weight: 400;
 }
+
+.dashboard_footer{
+  padding: 0;
+  margin: 0 auto;
+  width: 70%;
+}
+.dashboard_footer img{
+  padding: 0;
+  margin: 0 auto;
+  width: 100%;
+}
+
+
+
 .assignment_box {
   position: relative;
 }
@@ -759,6 +770,41 @@ ion-content {
 .Dashboard_section{
   background: #ffffff; 
 }
+
+.Dashboard-body {
+  --background: linear-gradient(to bottom, #ecedff 0%,#ecedff 52%,#ffffff 55%); 
+ width: 100%;
+ height: auto;
+
+// height: calc(100vh - 100px);
+
+// margin: 0 auto;
+// padding: 0;
+// width: 100%;
+// height: auto;
+// --background-attachment: fixed;
+// --background-image: url(assets/images/dashboard_section2.png);
+// --background-position: center bottom;
+// --background-size: cover;
+// --background-color: #ffffff;
+// position: relative;
+
+
+
+}
+// margin: 0 auto;
+// height: calc(100vh - 100px);
+// padding: 0;
+// width: 100%;
+// height: auto;
+// background-attachment: fixed;
+// background-image: url(assets/images/dashboard_section2.png);
+// background-position: center bottom;
+// background-size: cover;
+// position: relative;
+// background-color: #ffffff;
+
+
 
 .form-section{
   padding: 0;
