@@ -53,6 +53,11 @@ ion-content {
   width: 100%;
   height: auto;
 }
+.Dashboard-body {
+   --background: linear-gradient(to bottom, #ecedff 0%,#ecedff 52%,#ffffff 55%); 
+  width: 100%;
+  height: auto;
+}
 .ion-container {
   padding: 15px;
   margin: 0 auto;
@@ -298,6 +303,13 @@ ion-content {
     border: 1px solid #ffbd31 !important;
   }
 
+  .color_box10{
+    background:#0054e9 !important;
+  }
+
+  .color-out-line10{
+    border: 1px solid #0054e9 !important;
+  }
   
 
   .date-section {
@@ -619,7 +631,7 @@ ion-content {
 }
 .dashboard_logo_section {
   padding: 0;
-  margin: 10% auto 10%;
+  margin: 0% auto 10%;
   width: 200px;
   height: auto;
 }
@@ -744,3 +756,48 @@ ion-content {
 .example-button-box3 .sc-ion-input-md-h:not(.legacy-input) {
   min-height: 40px;
 }
+.Dashboard_section{
+  background: #ffffff; 
+}
+
+.form-section{
+  padding: 0;
+  margin: 0 auto;
+}
+.form-section h1 {
+	padding: 15px 0;
+	margin: 0;
+	font-size: 15px;
+	font-weight: 400;
+	color: #0054e9 ;
+}
+.form-section h2 {
+	padding: 5px;
+	margin: 0 0 10px 0;
+	font-size: 14px;
+	font-weight: 400;
+	color: #ffffff;
+	background: #3b6d00;
+	text-align: center;
+	border-radius: 15px;
+}
+
+.form-section .checkbox {
+	padding: 0 0;
+	margin: 0 0 20px 10px;
+	font-size: 15px;
+	font-weight: 300;
+	color: #000000;
+}
+
+.form-section .label-text-wrapper{
+  font-weight: 300;
+}
+
+
+
+
+
+
+
+
