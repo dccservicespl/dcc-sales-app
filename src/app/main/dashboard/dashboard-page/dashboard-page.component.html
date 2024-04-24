@@ -17,7 +17,7 @@
 
     <div class="Dashboard_tex">
         <h1>Welcome! <span> Rupayan, {{greeting}}</span></h1>
-        <p>{{ currDate | date: 'dd-MMM, yyyy hh:mm:ss'}}</p>
+        <p>{{ time | async | date: 'dd, MMM-yy hh:mm:ss a'}}</p>
     </div>  
 
     <div class="dashboard_logo_section">

@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AlertController, LoadingController, ModalController, ToastController } from '@ionic/angular';
+import { Observable, map, shareReplay, timer } from 'rxjs';
 
 @Component({
   selector: 'app-dashboard-page',
@@ -61,6 +62,15 @@ export class DashboardPageComponent {
     } else {
       this.greeting = 'Good Evening!';
     }
+  }
+
+  private _time$: Observable<Date> = timer(0, 1000).pipe(
+    map(tick => new Date()),
+    shareReplay(1)
+  );
+  
+  get time() {
+    return this._time$;
   }
 
   
