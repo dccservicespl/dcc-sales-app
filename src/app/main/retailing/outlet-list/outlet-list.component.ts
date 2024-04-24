@@ -28,16 +28,13 @@ export class OutletListComponent {
   loaded = false;
   // beatName = this.activateRoute.snapshot.params['beatName'];
 
-  ngOnInit() {
-    this.calloutletLit()?.subscribe({});
-  }
 
   ionViewDidEnter() {
-    this.calloutletLit()?.subscribe({});
+    this.calloutletList()?.subscribe({});
   }
 
-  calloutletLit() {
-    this.beatId = this.activateRoute.snapshot.params['id'];
+  calloutletList() {
+    this.beatId = this.activateRoute.snapshot.params['beatId'];
     console.log("beatid and xone id--->",this.beatId, this.userDetails?.zoneId);
     this.loaded = false;
     const response = this.retailingService
