@@ -17,13 +17,13 @@
   <div class="ion-container">
 
     <section class="card-searchbar">
-      <ion-searchbar></ion-searchbar>
+      <ion-searchbar  [(ngModel)]="searchText" id="form1" class="form-control" placeholder="Search Beat"></ion-searchbar>
     </section>
 
 
 
     <ng-container *ngIf="loaded">
-      <ion-list class="card-section" *ngFor="let beat of beatList">
+      <ion-list class="card-section" *ngFor="let beat of beatList | filter:searchText">
         <ion-row
           class="Beat-section"
           [routerLink]="['/main/retailing/outlet-list/',beat.beatId]"

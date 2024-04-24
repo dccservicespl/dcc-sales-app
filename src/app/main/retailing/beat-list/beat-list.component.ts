@@ -26,6 +26,7 @@ export class BeatListComponent {
   beatListArr = new Array(10);
   beatName: string = '';
   toastMsg: any;
+  searchText:any
   // gotoOutlet(){
   //   this.route.navigate(['main/retailing/outlet-list']);
   // }

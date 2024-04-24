@@ -10,23 +10,25 @@ import { OutletDashboardComponent } from './outlet-dashboard/outlet-dashboard.co
 import { FormsModule } from '@angular/forms';
 import { DistributorListComponent } from './distributor-list/distributor-list.component';
 import { BeginVisitMapComponent } from './begin-visit-map/begin-visit-map.component';
+import { FilterPipe } from "../../filter.pipe";
 
 
 @NgModule({
-  declarations: [
-    RetailingDashboardComponent,
-    BeatListComponent,
-    OutletListComponent,
-    OutletDashboardComponent,
-    DistributorListComponent,
-    BeginVisitMapComponent
-  ],
-  imports: [
-    CommonModule,
-    RetailingRoutingModule,
-    IonicModule,
-    FormsModule
-  ],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA]
+    declarations: [
+        RetailingDashboardComponent,
+        BeatListComponent,
+        OutletListComponent,
+        OutletDashboardComponent,
+        DistributorListComponent,
+        BeginVisitMapComponent
+    ],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA],
+    imports: [
+        CommonModule,
+        RetailingRoutingModule,
+        IonicModule,
+        FormsModule,
+        FilterPipe
+    ]
 })
 export class RetailingModule { }
