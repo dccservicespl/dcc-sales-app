@@ -39,11 +39,10 @@
   <section class="card-box">
     <ion-row>            
       <ion-col size="12" >
-        <h3>Distance from Outlets 1370.36 Km mtrs Your Gps is Stable.</h3>
+        <h3>Distance from Outlets {{(distance*1000).toFixed(2)}} metre Your Gps is Stable.</h3>
       </ion-col> 
-
       <ion-col size="12" >
-        <h4>Location accuracy : 13.847 mtrs. </h4>
+        <h4>Location accuracy {{coordinates?.coords}}</h4>
       </ion-col>  
       
     </ion-row>
@@ -53,8 +52,8 @@
   <section class="footer-box-button">
   <ion-row>  
     <ion-col size="12" >
-        <ion-button  *ngIf="!showOnlyOVCButton"  expand="full" fill="clear" class="button5 color_box1"> Proceed Next </ion-button>
-        <ion-button  *ngIf="showOnlyOVCButton" expand="full" fill="clear" class="button5 color_box9"> Proceed as OVC </ion-button>
+        <ion-button   expand="full" fill="clear" class="button5 color_box1"> Proceed Next </ion-button>
+        
         
     </ion-col>  
   </ion-row>
