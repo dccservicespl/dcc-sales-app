@@ -28,7 +28,6 @@ export class AttendancePage {
   markerId!: string;
   circleMapId!: string[];
   disableNextButt: boolean = true;
-  showOnlyOVCButton: boolean = false;
   distance: any;
   locationAccuracy: any;
 
@@ -182,6 +181,8 @@ export class AttendancePage {
   }
 
   refresh() {
+    console.log("click refresh");
+    
     this.refreshService.setRefresh(true);
   }
 
@@ -383,6 +384,7 @@ export class AttendancePage {
     //   this.ngAfterViewInit()
     // }
     // );
+    console.log("Button clicked");
     this.printCurrentPosition().then((res) => {
       this.createMap();
     });
@@ -485,5 +487,13 @@ export class AttendancePage {
     );
 
     console.log("distance in meters", this.distance*1000);
+    if(this.distance*1000>200){
+      this.disableNextButt = true;
+    }
+    else{
+      this. disableNextButt = false;
+    }
   }
+    
+  
 }

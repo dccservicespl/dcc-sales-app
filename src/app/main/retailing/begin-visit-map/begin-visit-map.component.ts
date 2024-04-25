@@ -1,11 +1,17 @@
 /* eslint-disable @angular-eslint/use-lifecycle-interface */
-import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  OnDestroy,
+  ViewChild,
+} from '@angular/core';
 import { Geolocation } from '@capacitor/geolocation';
 import { GoogleMap } from '@capacitor/google-maps';
 import { GOOGLE_API_KEY } from 'src/app/shared/constants/constants';
 import { RefreshService } from 'src/app/shared/service/refresh.service';
 import { AlertController, LoadingController } from '@ionic/angular';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions/ngx';
 import { AttendanceService } from '../../attendance/service/attendance.service';
 
@@ -14,7 +20,7 @@ import { AttendanceService } from '../../attendance/service/attendance.service';
   templateUrl: './begin-visit-map.component.html',
   styleUrls: ['./begin-visit-map.component.scss'],
 })
-export class BeginVisitMapComponent   {
+export class BeginVisitMapComponent {
   coordinates: any;
   outletLatitude: any;
   outletLongitude: any;
@@ -23,20 +29,28 @@ export class BeginVisitMapComponent   {
   markerId!: string;
   circleMapId!: string[];
   disableNextButt: boolean = true;
-
+  outletLatitude1 = this.activatedRoute.snapshot.params['latitude'];
+  outletLongitude1 = this.activatedRoute.snapshot.params['longitude'];
+  outletId = this.activatedRoute.snapshot.params['id'];
+  distance: any;
   mapReady = false;
+  procceedButton: boolean = false;
 
-  constructor(private attendanceService: AttendanceService,
+  constructor(
+    private attendanceService: AttendanceService,
     private refreshService: RefreshService,
     private loadingController: LoadingController,
     private router: Router,
     private alertController: AlertController,
     private androidPermissions: AndroidPermissions,
-  ) { this.fetchOutlets()}
+    private activatedRoute: ActivatedRoute
+  ) {
+    this.fetchOutlets();
+  }
 
   outletsArr: any;
   customActionSheetOptions = {
-    header: 'Outlets', 
+    header: 'Outlets',
     subHeader: 'Select your outlet',
   };
 
@@ -57,7 +71,7 @@ export class BeginVisitMapComponent   {
       next: (res: any) => {
         console.log(res);
         this.outletsArr = res.data?.assotiateOutletList;
-        this.handleChange(this.outletsArr[0].outlet);
+        this.handleChange(this.outletId);
       },
       error: (err: any) => {},
     });
@@ -68,7 +82,7 @@ export class BeginVisitMapComponent   {
 
   async handleChange(event: any) {
     console.log(event);
-    this.outletName = "DCC";
+    this.outletName = 'DCC';
     this.outletLatitude = 22.5708942;
     this.outletLongitude = 88.4325026;
 
@@ -95,10 +109,10 @@ export class BeginVisitMapComponent   {
     // this.center.lat = 22.362547
     // this.center.lng = 87.504532
 
-  //   // setTimeout(() => {
-  //   // await this.createMap();
-  //   // }, 1000);
-  };
+    //   // setTimeout(() => {
+    //   // await this.createMap();
+    //   // }, 1000);
+  }
 
   async createMap() {
     // this.center
@@ -388,7 +402,8 @@ export class BeginVisitMapComponent   {
   }
 
   ionViewDidEnter() {
-    this.fetchOutlets();
+    // this.fetchOutlets();
+    this.checkCurrentLocation();
   }
   async requestGeoPermissions() {
     return await Geolocation.requestPermissions()
@@ -430,5 +445,25 @@ export class BeginVisitMapComponent   {
   ionViewWillLeave() {
     this.destroyMap();
     this.mapReady = false;
+  }
+
+  async checkCurrentLocation() {
+    console.log('outlet latitude', this.outletLatitude1);
+    console.log('outlet longitude', this.outletLongitude1);
+
+    await this.printCurrentPosition();
+    this.distance = this.checkDistance(
+      this.currLocLatitude,
+      this.currLocLongitude,
+      this.outletLatitude1,
+      this.outletLongitude1
+    );
+
+    console.log('distance in meters', this.distance * 1000);
+    if (this.distance * 1000 > 200) {
+      this.procceedButton = true;
+    } else {
+      this.procceedButton = false;
+    }
   }
 }

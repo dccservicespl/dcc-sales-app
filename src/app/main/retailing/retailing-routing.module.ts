@@ -37,7 +37,7 @@ const routes: Routes = [
 
   },
   {
-    path:'outlet-dashboard/begin-visit-map',
+    path:'outlet-dashboard/begin-visit-map/:id/:outletName/:latitude/:longitude',
     component: BeginVisitMapComponent
 
   },

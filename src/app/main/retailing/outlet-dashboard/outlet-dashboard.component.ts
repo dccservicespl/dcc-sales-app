@@ -28,6 +28,8 @@ export class OutletDashboardComponent  {
 
   }
 
-
+  gotoBeginVisit(){
+    this.route.navigate(['/main/retailing/outlet-dashboard/begin-visit-map',this.outletId,this.outletName,this.latitude,this.longitude]);
+  }
 
 }
