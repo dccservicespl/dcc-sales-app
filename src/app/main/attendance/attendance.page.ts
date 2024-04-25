@@ -14,7 +14,9 @@ import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions
   templateUrl: './attendance.page.html',
   styleUrls: ['./attendance.page.scss'],
 })
-export class AttendancePage {
+
+
+export class AttendancePage  {
   coordinates: any;
   outletLatitude: any;
   outletLongitude: any;
@@ -23,11 +25,13 @@ export class AttendancePage {
   markerId!: string;
   circleMapId!: string[];
   disableNextButt: boolean = true;
+  showOnlyOVCButton : boolean = false;
 
   mapReady = false;
-
-  outletId = this.activatedRoute.snapshot.params['id'];
   outletName1 = this.activatedRoute.snapshot.params['outletName'];
+  outletId = this.activatedRoute.snapshot.params['id'];
+  outletLatitude1 = this.activatedRoute.snapshot.params['latitude'];
+  outletLongitude1 = this.activatedRoute.snapshot.params['longitude'];
 
   constructor(private attendanceService: AttendanceService,
     private refreshService: RefreshService,
@@ -59,10 +63,8 @@ export class AttendancePage {
   fetchOutlets() {
     this.attendanceService.fetchuserDetails()?.subscribe({
       next: (res: any) => {
-        console.log("fetch outlet detaild",res);
-        
+        console.log(res);
         this.outletsArr = res.data?.assotiateOutletList;
-        // this.handleChange(this.outletsArr[0].outlet);
         this.handleChange(this.outletId);
       },
       error: (err: any) => {},
@@ -75,11 +77,9 @@ export class AttendancePage {
   async handleChange(event: any) {
     console.log(event);
     this.outletName = "DCC";
-    this.outletLatitude = 22.5708942;
-    this.outletLongitude = 88.4325026;
+    this.outletLatitude = this.activatedRoute.snapshot.params['latitude'];
+    this.outletLongitude = this.activatedRoute.snapshot.params['longitude'];
 
-    // this.outletLatitude = null;
-    // this.outletLongitude = null;
   }
 
   async printCurrentPosition() {
@@ -266,7 +266,7 @@ export class AttendancePage {
         Math.cos(lat2 * p) *
         (1 - Math.cos((lon2 - lon1) * p))) /
         2;
-    console.log(a);
+    console.log("distance result:",a);
 
     return 2 * r * Math.asin(Math.sqrt(a));
   }
@@ -395,6 +395,7 @@ export class AttendancePage {
 
   ionViewDidEnter() {
     this.fetchOutlets();
+    this.checkCurrentLocation();
   }
   async requestGeoPermissions() {
     return await Geolocation.requestPermissions()
@@ -436,5 +437,38 @@ export class AttendancePage {
   ionViewWillLeave() {
     this.destroyMap();
     this.mapReady = false;
+  }
+
+
+  calculateDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
+    const R = 6371; // Radius of the earth in kilometers
+    const dLat = this.deg2rad(lat2 - lat1);
+    const dLon = this.deg2rad(lon2 - lon1);
+    const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(this.deg2rad(lat1)) * Math.cos(this.deg2rad(lat2)) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    const d = R * c; // Distance in km
+    const dMeters = d * 1000; // Convert to meters
+    return dMeters;
+}
+
+deg2rad(deg: number): number {
+    return deg * (Math.PI / 180);
+}
+
+  async checkCurrentLocation(){
+   await this.printCurrentPosition();
+   const distance = this.calculateDistance(this.currLocLatitude, this.currLocLongitude, this.outletLatitude1, this.outletLongitude1);
+
+   console.log("distance calculation", distance);
+   
+ if(distance > 200){
+  this.showOnlyOVCButton = true;
+    
+  }else {
+    this.showOnlyOVCButton = false;
+  }
   }
 }

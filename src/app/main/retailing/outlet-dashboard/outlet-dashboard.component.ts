@@ -14,9 +14,17 @@ export class OutletDashboardComponent  {
 
   outletId = this.activatedRoute.snapshot.params['id'];
   outletName = this.activatedRoute.snapshot.params['outletName'];
+  latitude = this.activatedRoute.snapshot.params['latitude'];
+  longitude = this.activatedRoute.snapshot.params['longitude'];
 
   gotoAttendance(){
-    this.route.navigate(['/main/attendance',this.outletId,this.outletName])
+    console.log("latitude ", this.latitude);
+    console.log("longitude ", this.longitude);
+    console.log("outletId ", this.outletId);
+    console.log("outletName ", this.outletName);
+    
+    
+    this.route.navigate(['/main/attendance',this.outletId,this.outletName,this.latitude,this.longitude]);
 
   }
 

@@ -37,7 +37,7 @@
 
     <ng-container *ngIf="loaded">
       <ion-list  class="card-section" *ngFor="let outlet of outletList | filter:searchText">
-        <ion-row  class="Beat-section"[routerLink]="['/main/retailing/outlet-dashboard',outlet.id,outlet.outletName]">
+        <ion-row  class="Beat-section"[routerLink]="['/main/retailing/outlet-dashboard',outlet.id,outlet.outletName,outlet.latitude,outlet.longitude]">
           <ion-col size="10">
             <h2>{{outlet.outletName}}</h2>
             <h3>{{outlet.address}},{{outlet.city}},{{outlet.pin}}</h3>

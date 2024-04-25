@@ -15,7 +15,10 @@ const routes: Routes = [
         path:'retailing', loadChildren:()=>import('./retailing/retailing.module').then(m=>m.RetailingModule)
       },
       {
-        path:'attendance/:id/:outletName', loadChildren:()=>import('./attendance/attendance.module').then(m=>m.AttendanceModule)
+        path:'attendance/:id/:outletName/:latitude/:longitude', loadChildren:()=>import('./attendance/attendance.module').then(m=>m.AttendanceModule)
+      },
+      {
+        path:'tourplan',loadChildren:()=>import('./tourplan/tourplan.module').then(m=>m.TourplanModule)
       }
     ]
   }
