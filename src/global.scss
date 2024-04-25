@@ -53,6 +53,7 @@ ion-content {
   --background: #ecedff;
   width: 100%;
   height: auto;
+  position: relative;
 }
 .ion-container {
   padding: 15px;
@@ -832,6 +833,47 @@ ion-content {
 
 .form-section .label-text-wrapper{
   font-weight: 300;
+}
+
+.Tour-Plan {
+	padding: 0;
+	margin: 0 auto;
+	width: 100%;
+}
+
+.Tour-Plan h1{
+  padding: 0;
+  margin: 0 auto;
+  font-size: 21px;
+  text-align: center;
+  color: #999;
+  font-weight: 400;
+  line-height: 25px;
+}
+
+.Tour-Plan h2{
+	padding: 10px 0;
+	margin: 0 auto;
+	font-size: 18px;
+	text-align: center;
+	color: #16475a;
+	font-weight: 400;
+}
+
+.Tour-Plan-img {
+	padding: 0;
+	margin: 0 auto;
+	width: 100%;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom:10%;
+}
+
+.Tour-Plan-img img{
+  padding:0 0;
+  margin: 0 auto;
+  width: 100%;
 }
 
 
