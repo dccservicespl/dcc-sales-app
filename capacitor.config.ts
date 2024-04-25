@@ -2,8 +2,10 @@ import { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.dcc.osheasales',
-  appName: 'sales-app',
+  appName: 'Ojb Sales App',
   webDir: 'www',
+  
+  bundledWebRuntime: false,
   server: {
     androidScheme: 'http',
     cleartext: true,
