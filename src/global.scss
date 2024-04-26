@@ -931,37 +931,28 @@ font-weight: 400;
 }
 
 
-.action-sheet-button.sc-ion-action-sheet-md.Plan-Details  {
- color: #fff;
+.Plan-Details-box span.Plan-Details {
+	position: relative;
+	top: 2px;
+}
+
+.Plan-Details-box .Plan1  {
+  color: #4ba328;
+}
+.Plan-Details-box .Plan2  {
+  color: #f9c345;
+}
+.Plan-Details-box .Plan3  {
+  color: #307146;
+}
+
+.Plan-Details-box .item .sc-ion-label-md-h{
+  font-weight: 300;
 }
 
 
-.action-sheet-button.sc-ion-action-sheet-md.Plan1  {
-  background: #4ba328 ;
-}
-.action-sheet-button.sc-ion-action-sheet-md.Plan2  {
-  background: #f9c345 ;
-}
-.action-sheet-button.sc-ion-action-sheet-md.Plan3  {
-  background: #307146 ;
-}
 
 
-.action-sheet-button.sc-ion-action-sheet-md .Plan4  {
-  background: #307146 ;
-}
-
-.block {
-  width: 100%;
-  height: 300px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-ion-modal {
-  --height: auto;
-}
 
 
 
