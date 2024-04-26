@@ -5,10 +5,10 @@ import { Component, OnInit } from '@angular/core';
   templateUrl: './view-tourplan.component.html',
   styleUrls: ['./view-tourplan.component.scss'],
 })
-export class ViewTourplanComponent  implements OnInit {
+export class ViewTourplanComponent {
 
   constructor() { }
 
-  ngOnInit() {}
+
 
 }

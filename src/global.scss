@@ -465,16 +465,16 @@ ion-content {
   font-size: 17px;
   font-weight: 400;
 }
-.header-section .button3 {
+.Plan-Details-section .button3 {
   width: 100%;
   --background: transparent;
-  color: #ffffff;
+  color: #0d0233;
   --box-shadow: none;
-  padding: 0;
+  padding: 7px !important;
   margin: 0 auto;
   text-transform: unset;
   font-size: 14px;
-  font-weight: 300;
+  font-weight: 400;
 }
 .button4 {
   width: 100%;
@@ -875,6 +875,95 @@ ion-content {
   margin: 0 auto;
   width: 100%;
 }
+
+.calendar_box {
+	position: relative;
+	border-bottom: 1px solid #dedede;
+	padding: 0;
+	margin: 0 0 10px 0;
+}
+
+.calendar_box label{
+font-size: 15px;
+font-weight: 400;
+}
+
+
+.calendar_box .card-searchbar {
+	font-size: 13px;
+	font-weight: 300;
+	background: #e8e7ea;
+	padding: 8px 5px;
+	border-radius: 5px !important;
+	margin: 5px 0 0 0;
+	color: #10082e;
+	border: 1px solid #cdcdcf;
+}
+
+.Plan-Details-section {
+	position: relative;
+	padding: 0;
+	margin: 0 0 20px 0;
+}
+
+.Plan-Details-section h2 {
+	padding: 0;
+	margin: 0;
+	font-size: 12px;
+	font-weight: 400;
+	color: #0054e9;
+}
+
+.Plan-Details-section p {
+	padding: 10px 10px;
+	margin: 0;
+	font-size: 12px;
+	font-weight: 300;
+	color: #270046;
+}
+.Beat-section .md{
+  padding: 0;
+  margin: 0;
+}
+
+#ion-overlay-3 .action-sheet-wrapper .action-sheet-button{
+  --border-bottom: 1px solid #030629;
+}
+
+
+.action-sheet-button.sc-ion-action-sheet-md.Plan-Details  {
+ color: #fff;
+}
+
+
+.action-sheet-button.sc-ion-action-sheet-md.Plan1  {
+  background: #4ba328 ;
+}
+.action-sheet-button.sc-ion-action-sheet-md.Plan2  {
+  background: #f9c345 ;
+}
+.action-sheet-button.sc-ion-action-sheet-md.Plan3  {
+  background: #307146 ;
+}
+
+
+.action-sheet-button.sc-ion-action-sheet-md .Plan4  {
+  background: #307146 ;
+}
+
+.block {
+  width: 100%;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+ion-modal {
+  --height: auto;
+}
+
+
 
 
 
