@@ -1,0 +1,107 @@
+<ion-header class="header-section">
+  <ion-toolbar class="header-section-bg">
+    <ion-buttons slot="start">
+      <ion-back-button> </ion-back-button>
+      <ion-title>Edit Tour Plan Details</ion-title>
+    </ion-buttons>
+    <ion-text slot="end">
+      <ion-button class="button3" expand="block">
+        <ion-icon name="create-outline"></ion-icon>&nbsp;Edit</ion-button>
+    </ion-text>
+  </ion-toolbar>
+</ion-header> 
+
+
+<ion-content [fullscreen]="true" fullscreen class="body-section">
+  <div class="ion-container">
+
+  <section class="calendar_box">
+    <ion-row>
+      <ion-col size="5">
+      <label style="color: #8cc844;">Start Date</label>
+      <div class="card-searchbar">Wed, 01-May-2024</div>  
+      </ion-col>
+      <ion-col size="2" style="text-align: center; margin: 30px auto 0; padding: 0; font-size: 25px;"><ion-icon name="repeat-outline"></ion-icon></ion-col>
+      <ion-col size="5">
+      <label style="color: #742a81;">End Date</label>
+      <div class="card-searchbar">Fri, 31-May-2024</div>         
+      </ion-col>
+    </ion-row>
+  </section>
+
+  <section class="Plan-Details-section">
+    <h2>Wed, 01-May-2023</h2>
+    <section  class="card-section" >
+      <ion-row  class="Beat-section">
+        <ion-col size="4">
+            <ion-button id="open-modal" expand="block" class="button3">Activity</ion-button>
+        </ion-col>
+        <ion-col size="8">
+          <p>Details - Beat / Route / Schedule / Comments</p>
+        </ion-col>      
+      </ion-row>
+    </section>
+  </section>
+  
+  <section class="Plan-Details-section">
+    <h2>Wed, 01-May-2023</h2>
+    <section  class="card-section" >
+      <ion-row  class="Beat-section">
+        <ion-col size="4">
+            <ion-button id="open-modal" expand="block" class="button3">Activity</ion-button>
+        </ion-col>
+        <ion-col size="8">
+          <p>Details - Beat / Route / Schedule / Comments</p>
+        </ion-col>      
+      </ion-row>
+    </section>
+  </section>
+
+  <section class="Plan-Details-section">
+    <h2>Wed, 01-May-2023</h2>
+    <section  class="card-section" >
+      <ion-row  class="Beat-section">
+        <ion-col size="4">
+            <ion-button id="open-modal" expand="block" class="button3">Activity</ion-button>
+        </ion-col>
+        <ion-col size="8">
+          <p>Details - Beat / Route / Schedule / Comments</p>
+        </ion-col>      
+      </ion-row>
+    </section>
+  </section>
+
+  </div>
+</ion-content>
+
+<footer class="footer-section">
+  <section class="footer-box-button">
+  <ion-row>  
+    <ion-col size="12" >
+        <ion-button fill="clear" class="button5 color_box10" > 
+          Fill For All Days</ion-button>
+    </ion-col>  
+  </ion-row>
+</section>
+</footer>
+
+
+
+
+<ion-modal trigger="open-modal" [initialBreakpoint]="1" [breakpoints]="[0, 1]">
+  <ng-template>
+    <div class="Plan-Details-box">
+
+      <ion-list>
+        <ion-item><ion-label> <span class="Plan-Details Plan1"><ion-icon name="ellipse"></ion-icon></span> Retailing </ion-label></ion-item>
+        <ion-item><ion-label> <span class="Plan-Details Plan2"><ion-icon name="ellipse"></ion-icon></span> Leave</ion-label></ion-item>
+        <ion-item><ion-label> <span class="Plan-Details Plan2"><ion-icon name="ellipse"></ion-icon></span> Holiday</ion-label></ion-item>
+        <ion-item><ion-label> <span class="Plan-Details Plan2"><ion-icon name="ellipse"></ion-icon></span> Weekly Off</ion-label></ion-item>
+        <ion-item><ion-label> <span class="Plan-Details Plan3"><ion-icon name="ellipse"></ion-icon></span> Distributor Search</ion-label></ion-item>
+        <ion-item><ion-label> <span class="Plan-Details Plan3"><ion-icon name="ellipse"></ion-icon></span> Head Office Visit</ion-label></ion-item>
+        <ion-item><ion-label> <span class="Plan-Details Plan3"><ion-icon name="ellipse"></ion-icon></span> Meeting</ion-label></ion-item>
+        <ion-item><ion-label> <span class="Plan-Details Plan1"><ion-icon name="ellipse"></ion-icon></span> Joint Working</ion-label></ion-item> 
+      </ion-list>
+    </div>
+  </ng-template>
+</ion-modal>

@@ -16,6 +16,9 @@ const routes: Routes = [
       },
       {
         path:'attendance', loadChildren:()=>import('./attendance/attendance.module').then(m=>m.AttendanceModule)
+      },
+      {
+        path:'tourplan',loadChildren:()=>import('./tourplan/tourplan.module').then(m=>m.TourplanModule)
       }
     ]
   }

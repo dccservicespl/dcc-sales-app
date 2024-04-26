@@ -16,7 +16,7 @@ const routes: Routes = [
   },
   {
     
-    path: 'outlet-list/:beatId',
+    path: 'outlet-list/:beatId/:beatName',
     component: OutletListComponent,
 
   },
@@ -27,7 +27,7 @@ const routes: Routes = [
 
   },
   {
-    path:'outlet-dashboard',
+    path:'outlet-dashboard/:id/:outletName/:latitude/:longitude',
     component: OutletDashboardComponent
 
   },
@@ -37,7 +37,7 @@ const routes: Routes = [
 
   },
   {
-    path:'outlet-dashboard/begin-visit-map',
+    path:'outlet-dashboard/begin-visit-map/:id/:outletName/:latitude/:longitude',
     component: BeginVisitMapComponent
 
   },

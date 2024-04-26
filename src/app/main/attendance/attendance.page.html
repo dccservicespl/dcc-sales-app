@@ -1,11 +1,11 @@
 <ion-header class="header-section">
   <ion-toolbar class="header-section-bg">
     <ion-buttons slot="start">
-      <ion-back-button> </ion-back-button>
+      <ion-back-button></ion-back-button>
       <ion-title>Location Check</ion-title>
     </ion-buttons>
     <ion-text slot="end">
-      <ion-button class="button3">
+      <ion-button class="button3" (click)="callCurrentLoc()">
         <ion-icon name="refresh-circle-outline"></ion-icon>&nbsp;
         Refresh
         </ion-button>
@@ -20,7 +20,7 @@
     <ion-row>            
 
       <ion-col size="12" >
-        <h2> <ion-icon name="location-outline"></ion-icon>  Anukul Ladies Corner </h2>
+        <h2> <ion-icon name="location-outline"></ion-icon> {{outletName1}} </h2>
       </ion-col>  
       
     </ion-row>
@@ -39,12 +39,11 @@
   <section class="card-box">
     <ion-row>            
       <ion-col size="12" >
-        <h3>Distance from Outlets 1370.36 Km mtrs Your Gps is Stable.</h3>
+        <h3>Distance from Outlets {{(distance*1000).toFixed(2)}} metre Your Gps is Stable.</h3>
       </ion-col> 
-
-      <ion-col size="12" >
-        <h4>Location accuracy : 13.847 mtrs. </h4>
-      </ion-col>  
+      <!-- <ion-col size="12" >
+        <h4>Location accuracy {{coordinates?.coords}}</h4>
+      </ion-col>   -->
       
     </ion-row>
 
@@ -53,8 +52,8 @@
   <section class="footer-box-button">
   <ion-row>  
     <ion-col size="12" >
-        <ion-button expand="full" fill="clear" class="button5 color_box1"> Proceed Next </ion-button>
-        <ion-button expand="full" fill="clear" class="button5 color_box9"> Proceed as OVC </ion-button>
+        <ion-button  *ngIf="!disableNextButt" expand="full" fill="clear" class="button5 color_box1"> Proceed Next </ion-button>
+        <ion-button  *ngIf="disableNextButt" expand="full" fill="clear" class="button5 color_box2" [disabled]="true"> Proceed Next </ion-button>
         
     </ion-col>  
   </ion-row>

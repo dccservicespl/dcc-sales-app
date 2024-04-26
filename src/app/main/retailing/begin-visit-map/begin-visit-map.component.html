@@ -5,7 +5,7 @@
     </ion-buttons>
     <ion-text slot="end">
       <ion-button class="button3">
-        <ion-icon name="refresh-circle-outline"></ion-icon>&nbsp;
+        <ion-icon name="refresh-circle-outline" (click)="callCurrentLoc()"></ion-icon>&nbsp;
         Refresh
         </ion-button>
     </ion-text>
@@ -28,12 +28,12 @@
   <section class="card-box">
     <ion-row>            
       <ion-col size="12" >
-        <h3>Distance from Outlets 1370.36 Km mtrs Your Gps is Stable.</h3>
+        <h3>Distance from Outlets {{(distance*1000).toFixed(2)}} metre Your Gps is Stable.</h3>
       </ion-col> 
 
-      <ion-col size="12" >
+      <!-- <ion-col size="12" >
         <h4>Location accuracy : 13.847 mtrs. </h4>
-      </ion-col>  
+      </ion-col>   -->
       
     </ion-row>
 
@@ -42,10 +42,11 @@
   <section class="footer-box-button">
   <ion-row>  
     <ion-col size="12" >
-        <ion-button expand="full" fill="clear" class="button5 color_box1"
+        <ion-button *ngIf="!procceedButton" expand="full" fill="clear" class="button5 color_box1"
         [routerLink]="['/main/retailing/outlet-dashboard/distributor-list']"> Proceed </ion-button>
         <!-- <ion-button expand="full" fill="clear" class="button5 color_box9"> Proceed </ion-button> -->
-        
+        <ion-button  *ngIf="procceedButton" expand="full" fill="clear" class="button5 color_box9"
+        [routerLink]="['/main/retailing/outlet-dashboard/distributor-list']"> Proceed to OVC </ion-button>
     </ion-col>  
   </ion-row>
 </section>

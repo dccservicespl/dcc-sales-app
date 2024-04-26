@@ -26,7 +26,7 @@
       <ion-list class="card-section" *ngFor="let beat of beatList | filter:searchText">
         <ion-row
           class="Beat-section"
-          [routerLink]="['/main/retailing/outlet-list/',beat.beatId]"
+          [routerLink]="['/main/retailing/outlet-list/',beat.beatId,beat.beatName]"
         >
           <ion-col size="10">
             <h2>{{ beat?.beatName }}</h2>
