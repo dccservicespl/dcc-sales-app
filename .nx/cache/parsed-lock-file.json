@@ -1305,6 +1305,15 @@
         "hash": "sha512-pnoWs8DpKpjoJGVanJ/tRzplp5kZL6iEpKUsRUwyf5BUH77SutZaLo1kF32CaHUaMGawNzvx/rep5Wa5TnxScg=="
       }
     },
+    "npm:@capacitor-community/native-market": {
+      "type": "npm",
+      "name": "npm:@capacitor-community/native-market",
+      "data": {
+        "version": "5.0.0",
+        "packageName": "@capacitor-community/native-market",
+        "hash": "sha512-IWhOD/fao9V7jE9MO8wCjjmeGuzQ7EhUcW+QPT+tZTDWCn428ge+K3II18bSiLMaExNJ6oe5MTA0skhzanc0ZA=="
+      }
+    },
     "npm:@capacitor/cli": {
       "type": "npm",
       "name": "npm:@capacitor/cli",
@@ -12536,6 +12545,11 @@
     },
     {
       "source": "npm:@capacitor-community/camera-preview",
+      "target": "npm:@capacitor/core",
+      "type": "static"
+    },
+    {
+      "source": "npm:@capacitor-community/native-market",
       "target": "npm:@capacitor/core",
       "type": "static"
     },

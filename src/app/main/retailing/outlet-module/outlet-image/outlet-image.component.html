@@ -1,0 +1,73 @@
+<ion-header class="header-section">
+  <ion-toolbar class="header-section-bg">
+    <ion-buttons slot="start">
+      <ion-back-button> </ion-back-button>
+      <ion-title>Capture Image Step 3 of 4</ion-title>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header> 
+
+<ion-content id="content" [fullscreen]="true" fullscreen class="body-section">
+  <div class="ion-container">
+
+
+    <ion-row *ngIf="!cameraActive">
+      <ion-col >
+      <div class="camera_box" *ngIf="selectedImage.webPath === ''" style="margin-top: 15px;">
+        <div class="camera_text-box">
+          <p>Click the icon to upload your selfie.</p>
+        </div>
+        <br>
+        <!-- takePicture2 
+        getPicture()-->
+        <!-- <ion-fab-button (click)="takePicture3()"  class="camera_icon"> <ion-icon name="camera"></ion-icon> </ion-fab-button> -->
+        <ion-fab-button (click)="openCamera()"  class="camera_icon"> <ion-icon name="camera"></ion-icon> </ion-fab-button>
+        <!-- <ion-fab-button (click)="takeSnap()"  class="camera_icon"> <ion-icon name="camera"></ion-icon> </ion-fab-button> -->
+      </div>
+      <!-- style="transform: rotate(-90deg);"  -->
+      <div class="imgbox1" *ngIf="selectedImage.webPath !== ''">
+        <ion-img  [src]="selectedImage.webPath"/>
+      </div>
+      
+      </ion-col>
+    </ion-row>
+    <!--  *ngIf="!cameraActive" -->
+    <div *ngIf="selectedImage.webPath === ''"  class="cameraPreview" >
+      <div *ngIf="cameraActive">
+        
+        <ion-button (click)="captureImage()" expand="full" id="capture">
+          <ion-icon name="camera" slot="icon-only"></ion-icon>
+        </ion-button>
+        <!-- <ion-button (click)="flipCamera()" expand="full" id="flip">
+          <ion-icon name="repeat" slot="icon-only"></ion-icon>
+        </ion-button> -->
+      </div>
+    </div>
+
+  </div>
+</ion-content>
+
+<footer class="footer-section">
+   
+  <section class="footer-box-button">
+  <ion-row>  
+    <ion-col size="12" >
+        <ion-button fill="clear" class="button5 color_box10" 
+        > 
+          Go to Next</ion-button>
+    </ion-col>  
+  </ion-row>
+</section>
+
+</footer>
+
+
+
+
+
+
+
+
+
+
+

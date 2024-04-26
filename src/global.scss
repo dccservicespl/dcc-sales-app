@@ -788,6 +788,33 @@ ion-content {
   font-weight: 300;
 }
 
+.camera_box {
+  border-radius: 20px;
+  border: 1px solid #948aa2;
+  position: relative;
+  padding: 5px;
+  margin: 1px;
+  background: #ffffff;
+  position: relative;
+ }
+ .camera_text-box {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 20px;
+}
+
+.camera_text-box p {
+  text-align: center;
+  padding: 15px;
+  margin: 0;
+  font-size: 17px;
+}
+ .camera_icon {
+   margin: 20% auto;
+   text-align: center;
+ }
+
 
 
 
