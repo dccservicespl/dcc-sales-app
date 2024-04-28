@@ -1,11 +1,11 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, IMAGE_LOADER } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import {
   CameraPreview,
   CameraPreviewOptions,
   CameraSampleOptions,
-  CameraPreviewPictureOptions
+  CameraPreviewPictureOptions,
 } from '@capacitor-community/camera-preview';
 import { Capacitor } from '@capacitor/core';
 import { LoadingController, ToastController } from '@ionic/angular';
@@ -19,144 +19,45 @@ import { RefreshService } from 'src/app/shared/service/refresh.service';
   templateUrl: './add-attendance.component.html',
   styleUrls: ['./add-attendance.component.scss'],
 })
-export class AddAttendanceComponent implements OnInit {
-  outlet: any;
-  formData!: FormData;
-
-  constructor(
-    private loadingController: LoadingController,
-    private httpService: HttpService,
-    private datePipe: DatePipe,
-    private router: Router,
+export class AddAttendanceComponent implements OnInit{
+  constructor(private activatedRoute : ActivatedRoute,
     private toastController: ToastController,
     private refreshService: RefreshService,
     private imageService: ImageService
   ) {}
 
-  userDetails: any;
+  outlet: any
+  formData!: FormData;
+  userDetails:any;
+  image = '';
+  cameraActive = false;
+  capturedSnapURL!: string;
+
   ngOnInit() {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
-    this.outlet = this.userDetails?.assotiateOutletList[0].outlet;
+    this.outlet = this.activatedRoute.snapshot.params['id'];
+    console.log(this.outlet);
+    
   }
 
   selectedImage: any = {
-    dataUrl: '',
-    format: '',
+    dataUrl: "",
+    format: "",
     saved: false,
-    webPath: '',
+    webPath: ""
   };
 
   checkPlatformForWeb() {
-    if (Capacitor.getPlatform() == 'web' || Capacitor.getPlatform() == 'ios')
-      return true;
+    if(Capacitor.getPlatform() == 'web' || Capacitor.getPlatform() == 'ios') return true;
     return false;
   }
 
-  //  options: CameraOptions = {
-  //   quality: 100,
-  //   destinationType: this.camera.DestinationType.DATA_URL,
-  //   encodingType: this.camera.EncodingType.JPEG,
-  //   mediaType: this.camera.MediaType.PICTURE,
-  //   cameraDirection: this.camera.Direction.FRONT
-  // }
-
   async getPicture() {
-    //cap camera
-    // const image =
-    // await Camera.getPhoto({
-    // quality: 50,
-    // source: CameraSource.Camera,
-    // // source: CameraSource.Prompt,
-    // direction: CameraDirection.Front,
-    // width: 600,
-    // allowEditing: false,
-    // // resultType:  this.checkPlatformForWeb() ? CameraResultType.DataUrl : CameraResultType.Base64
-    // resultType: CameraResultType.Base64
-    // }).then((res:any)=> {
-    // console.log('In camera clicked res...', JSON.stringify(res));
-    // this.selectedImage = res;
-    // if(this.checkPlatformForWeb()){
-    //   this.selectedImage.webPath = res.dataUrl;
-    //   this.onUpload(res);
-    //   console.log('In DataUri....>>>>>>>>>>');
-    // }else{
-    //   this.selectedImage.webPath = "data:image/jpeg;base64, " +res.base64String;
-    //   console.log('In Base64String....>>>>>>>>>>');
-    //   this.onUpload(res);
-    // }
-    // this.selectedImage.webPath = "data:image/jpeg;base64, " +res.base64String;
-    // console.log('In Base64String....>>>>>>>>>>');
-    // this.onUpload(res);
-    // });
-    //cap camera
-    // console.log('image: ', image);
-    // this.selectedImage = image;
-    // if(this.checkPlatformForWeb()){
-    //   this.selectedImage.webPath = image.dataUrl;
-    // }else{
-    //   this.selectedImage.webPath = "data:image/jpeg;base64, " +image.base64String
-    // }
-    // const image = await this.camera.getPicture(this.options);
-    // this.selectedImage = 'data:image/jpeg;base64,' + image;
-    // .then((imageData) => {
-    //   let base64Image = 'data:image/jpeg;base64,' + imageData;
-    //   this.selectedImage = base64Image;
-    //   console.log('this.selectedImage--> ', this.selectedImage);
-    // }, (err) => {
-    //   console.log(err);
-    // });
-    // const options: CameraOptions = {
-    //   quality: 50,
-    //   destinationType: this.camera.DestinationType.FILE_URI,
-    //   encodingType: this.camera.EncodingType.JPEG,
-    //   mediaType: this.camera.MediaType.PICTURE,
-    //   correctOrientation: true,
-    //   sourceType: 1,
-    // };
-    // const image = await this.camera.getPicture(options);
-    // setTimeout(() => {
-    //   this.onUpload(this.selectedImage);
-    // }, 500);
+
   }
 
-  //New camera get pic method
-  //  takePicture = async () => {
-  //   const image = await Camera.getPhoto({
-  //     quality: 90,
-  //     allowEditing: true,
-  //     direction: CameraDirection.Front,
-  //     resultType: CameraResultType.Uri
-  //   });
-
-  //   // image.webPath will contain a path that can be set as an image src.
-  //   // You can access the original file using image.path, which can be
-  //   // passed to the Filesystem API to read the raw data of the image,
-  //   // if desired (or pass resultType: CameraResultType.Base64 to getPhoto)
-  //   var imageUrl = image.webPath;
-
-  //   // Can be set to the src of an image now
-  //   // imageElement.src = imageUrl;
-  // };
-
-  onUpload(event: any) {
-    //   const myFile = new File([this.selectedImage], `attendanceimg.${event.format}`, {
-    //     type: this.selectedImage.format,
-    // });
-
-    // const imageBlob = this.dataURItoBlob(this.checkPlatformForWeb() ? this.selectedImage.dataUrl.toString() : this.selectedImage.base64String,
-    // `attandanceimg.${event.format}`);
-    //
-    // const imageBlob = this.checkPlatformForWeb() ? this.dataURItoBlob(this.selectedImage.dataUrl.toString(), `attandanceimg.${event.format}`) : this.base64toBlob(event.base64String);
-
-    // const imageBlob =  this.base64toBlob("data:image/jpeg;base64, " +event.base64String);
+  onUpload(event:any){
     const imageBlob = this.base64toBlob(event);
-
-    // const imageFile = new File([imageBlob], `attandanceimg.${event.format}` , { type: event.format });
-    // const imageFile = new File([imageBlob], `attandanceimg.png` , { type: 'png' });
-
-    // console.log(myFile);
-
-    // setTimeout(() => {
     const imageFile = new File([imageBlob], `attandanceimg.png`, {
       type: 'png',
     });
@@ -166,7 +67,7 @@ export class AddAttendanceComponent implements OnInit {
     this.formData.append('activityType', 'store_login');
     this.formData.append('outlet', this.outlet.id);
     this.formData.append('createdBy', this.userDetails?.userId);
-    // console.log(!localStorage.getItem('outletLat'));
+
     try {
       if (
         localStorage.getItem('outletLat') != '' &&
@@ -188,134 +89,132 @@ export class AddAttendanceComponent implements OnInit {
     } catch (error) {
       console.log(error);
     }
-
-    // console.log(this.formData);
-    // }, 1500);
   }
+
   saveStoreCheckIn() {
-    console.log('saveStoreCheckIn----->>>>>>', this.formData);
+    // console.log('saveStoreCheckIn----->>>>>>', this.formData);
 
-    if (this.formData != undefined) {
-      this.loadingController
-        .create({
-          message: 'Loading...',
-        })
-        .then((loading: any) => {
-          loading.present();
-          // return
-          // this.onUpload(this.selectedImage.webPath);
-          // console.log(this.formData);
-          // return
-          const response$ = this.httpService
-            .fileUploadRequest('/api/user/storeCheckin', this.formData)
-            .pipe(
-              map((res: any) => {
-                console.log(res);
-                loading.dismiss();
-                if (res.status === 200) {
-                  this.presentToast('Your attendance saved successfull.');
-                  // loading.dismiss();
-                  localStorage.setItem('store_checkin', JSON.stringify(true));
-                  localStorage.setItem(
-                    'day_store_checkin',
-                    JSON.stringify(true)
-                  );
-                  localStorage.setItem(
-                    'store_checkin_date',
-                    JSON.stringify(
-                      this.datePipe.transform(new Date(), 'dd-MM-yyyy')
-                    )
-                  );
-                  localStorage.setItem(
-                    'profile_pic_name',
-                    JSON.stringify(res.data?.selfieImagePath)
-                  );
-                  localStorage.setItem('outletLat', '');
-                  localStorage.setItem('outletLong', '');
-                  this.refresh();
+    // if (this.formData != undefined) {
+    //   this.loadingController
+    //     .create({
+    //       message: 'Loading...',
+    //     })
+    //     .then((loading: any) => {
+    //       loading.present();
+    //       // return
+    //       // this.onUpload(this.selectedImage.webPath);
+    //       // console.log(this.formData);
+    //       // return
+    //       const response$ = this.httpService
+    //         .fileUploadRequest('/api/user/storeCheckin', this.formData)
+    //         .pipe(
+    //           map((res: any) => {
+    //             console.log(res);
+    //             loading.dismiss();
+    //             if (res.status === 200) {
+    //               this.presentToast('Your attendance saved successfull.');
+    //               // loading.dismiss();
+    //               localStorage.setItem('store_checkin', JSON.stringify(true));
+    //               localStorage.setItem(
+    //                 'day_store_checkin',
+    //                 JSON.stringify(true)
+    //               );
+    //               localStorage.setItem(
+    //                 'store_checkin_date',
+    //                 JSON.stringify(
+    //                   this.datePipe.transform(new Date(), 'dd-MM-yyyy')
+    //                 )
+    //               );
+    //               localStorage.setItem(
+    //                 'profile_pic_name',
+    //                 JSON.stringify(res.data?.selfieImagePath)
+    //               );
+    //               localStorage.setItem('outletLat', '');
+    //               localStorage.setItem('outletLong', '');
+    //               this.refresh();
 
-                  // setTimeout(() => {
-                  //   this.router.navigate(['/users/dashboard'])
-                  // }, 100);
-                  // .then(()=>{
-                  //   window.location.reload();
-                  // })
-                }
-              }),
-              map((res: any) => {
-                this.router.navigate(['/users/dashboard']);
-              }),
-              catchError((err) => {
-                // console.log('err cauth: ', err);
-                // loading.dismiss();
-                console.log(err);
-                loading.dismiss();
-                if (
-                  err.error.status === 406 &&
-                  err.error.message !== 'You are already Logged in '
-                ) {
-                  this.presentToast(err.error?.message);
-                } else if (
-                  err.error.status === 406 &&
-                  err.error.message === 'You are already Logged in '
-                ) {
-                  // this.presentToast(err.error?.message)
-                  localStorage.setItem('store_checkin', JSON.stringify(true));
-                  localStorage.setItem(
-                    'day_store_checkin',
-                    JSON.stringify(true)
-                  );
-                  localStorage.setItem(
-                    'store_checkin_date',
-                    JSON.stringify(
-                      this.datePipe.transform(new Date(), 'dd-MM-yyyy')
-                    )
-                  );
-                  this.refresh();
+    //               // setTimeout(() => {
+    //               //   this.router.navigate(['/users/dashboard'])
+    //               // }, 100);
+    //               // .then(()=>{
+    //               //   window.location.reload();
+    //               // })
+    //             }
+    //           }),
+    //           map((res: any) => {
+    //             this.router.navigate(['/users/dashboard']);
+    //           }),
+    //           catchError((err) => {
+    //             // console.log('err cauth: ', err);
+    //             // loading.dismiss();
+    //             console.log(err);
+    //             loading.dismiss();
+    //             if (
+    //               err.error.status === 406 &&
+    //               err.error.message !== 'You are already Logged in '
+    //             ) {
+    //               this.presentToast(err.error?.message);
+    //             } else if (
+    //               err.error.status === 406 &&
+    //               err.error.message === 'You are already Logged in '
+    //             ) {
+    //               // this.presentToast(err.error?.message)
+    //               localStorage.setItem('store_checkin', JSON.stringify(true));
+    //               localStorage.setItem(
+    //                 'day_store_checkin',
+    //                 JSON.stringify(true)
+    //               );
+    //               localStorage.setItem(
+    //                 'store_checkin_date',
+    //                 JSON.stringify(
+    //                   this.datePipe.transform(new Date(), 'dd-MM-yyyy')
+    //                 )
+    //               );
+    //               this.refresh();
 
-                  setTimeout(() => {
-                    this.router.navigate(['/users/dashboard']);
-                  }, 200);
-                }
-                return throwError(() => err);
-              })
-            );
-          response$.subscribe();
+    //               setTimeout(() => {
+    //                 this.router.navigate(['/users/dashboard']);
+    //               }, 200);
+    //             }
+    //             return throwError(() => err);
+    //           })
+    //         );
+    //       response$.subscribe();
 
-          //   .subscribe({
-          //     next:(res:any)=>{
-          //       console.log(res);
-          //       loading.dismiss();
-          //       if(res.status === 200){
-          //         this.presentToast('Your attendance saved successfull.');
-          //         // loading.dismiss();
-          //         localStorage.setItem('store_checkin', JSON.stringify(true));
-          //         localStorage.setItem('day_store_checkin', JSON.stringify(true));
-          //         localStorage.setItem('store_checkin_date', JSON.stringify(this.datePipe.transform(new Date(), 'dd-MM-yyyy')));
-          //         localStorage.setItem('profile_pic_name', JSON.stringify(res.data?.selfieImagePath));
-          //         localStorage.setItem('outletLat', '');
-          //         localStorage.setItem('outletLong', '');
-          //         this.refresh();
-          //         this.router.navigate(['/users/dashboard']);
-          //         // setTimeout(() => {
-          //         //   this.router.navigate(['/users/dashboard'])
-          //         // }, 100);
-          //         // .then(()=>{
-          //         //   window.location.reload();
-          //         // })
-          //       }
-          //     },
+    //       //   .subscribe({
+    //       //     next:(res:any)=>{
+    //       //       console.log(res);
+    //       //       loading.dismiss();
+    //       //       if(res.status === 200){
+    //       //         this.presentToast('Your attendance saved successfull.');
+    //       //         // loading.dismiss();
+    //       //         localStorage.setItem('store_checkin', JSON.stringify(true));
+    //       //         localStorage.setItem('day_store_checkin', JSON.stringify(true));
+    //       //         localStorage.setItem('store_checkin_date', JSON.stringify(this.datePipe.transform(new Date(), 'dd-MM-yyyy')));
+    //       //         localStorage.setItem('profile_pic_name', JSON.stringify(res.data?.selfieImagePath));
+    //       //         localStorage.setItem('outletLat', '');
+    //       //         localStorage.setItem('outletLong', '');
+    //       //         this.refresh();
+    //       //         this.router.navigate(['/users/dashboard']);
+    //       //         // setTimeout(() => {
+    //       //         //   this.router.navigate(['/users/dashboard'])
+    //       //         // }, 100);
+    //       //         // .then(()=>{
+    //       //         //   window.location.reload();
+    //       //         // })
+    //       //       }
+    //       //     },
 
-          //     error: (err:any)=> {
-          //       console.log(err);
-          //       loading.dismiss();
-          //       if(err.error.status === 406){
-          //         this.presentToast(err.error?.message)
-          //       }
-          //     }
-          // })
-        });
-    }
+    //       //     error: (err:any)=> {
+    //       //       console.log(err);
+    //       //       loading.dismiss();
+    //       //       if(err.error.status === 406){
+    //       //         this.presentToast(err.error?.message)
+    //       //       }
+    //       //     }
+    //       // })
+    //     });
+    // }
   }
 
   dataURItoBlob(dataURI: any, type: any) {
@@ -344,20 +243,7 @@ export class AddAttendanceComponent implements OnInit {
     return blob;
   }
 
-  // base64toBlob1(base64String: string): Blob {
-  //   // Convert the Base64 string to a Uint8Array
-  //   const binaryString = atob(base64String);
-  //   const len = binaryString.length;
-  //   const bytes = new Uint8Array(len);
-  //   for (let i = 0; i < len; i++) {
-  //     bytes[i] = binaryString.charCodeAt(i);
-  //   }
-
-  //   // Create a Blob from the Uint8Array
-  //   return new Blob([bytes], {type: 'image/png'});
-  // }
-  //
-
+  
   async presentToast(msg: any) {
     const toast = await this.toastController.create({
       message: `${msg}`,
@@ -372,7 +258,6 @@ export class AddAttendanceComponent implements OnInit {
     this.refreshService.setRefresh(true);
   }
 
-  //New cam-prev plugin
   async takePicture3() {
     const cameraPreviewOptions: CameraPreviewOptions = {
       position: 'front',
@@ -397,9 +282,6 @@ export class AddAttendanceComponent implements OnInit {
     console.log('In Base64String....>>>>>>>>>>');
     this.onUpload(result);
   }
-
-  image = '';
-  cameraActive = false;
 
   openCamera() {
     const cameraPreviewOptions: CameraPreviewOptions = {
@@ -427,6 +309,7 @@ export class AddAttendanceComponent implements OnInit {
     await CameraPreview.stop();
     this.cameraActive = false;
   }
+
 
   async captureImage() {
     const CameraPreviewPictureOptions: CameraPreviewPictureOptions = {
@@ -460,33 +343,9 @@ export class AddAttendanceComponent implements OnInit {
     CameraPreview.flip();
   }
 
-  // Native Camera plugin
-
-  capturedSnapURL!: string;
-
-  // cameraOptions: CameraOptions = {
-  //   quality: 20,
-  //   cameraDirection: 1,
-  //   destinationType: this.camera.DestinationType.DATA_URL,
-  //   encodingType: this.camera.EncodingType.JPEG,
-  //   mediaType: this.camera.MediaType.PICTURE,
-  //   correctOrientation: true,
-  //   allowEdit: false
-  // };
-
-  // takeSnap() {
-  //   this.camera.getPicture(this.cameraOptions).then((imageData:any) => {
-  //     this.selectedImage.webPath = "data:image/jpeg;base64, " + imageData;
-  //     console.log('In Base64String....>>>>>>>>>>');
-  //     this.onUpload("data:image/jpeg;base64, " + imageData);
-  //   }, (err) => {
-
-  //     console.log(err);
-  //     // Handle error
-  //   });
-  // }
-
+  
   ionViewDidLeave() {
     this.stopCamera();
   }
+
 }

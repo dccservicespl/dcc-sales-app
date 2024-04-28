@@ -1,8 +1,6 @@
 <!-- <p>
   add-attendance works!
 </p> -->
-
-
 <ion-header class="header-section">
   <ion-toolbar class="header-section-bg">
     <ion-buttons slot="start">
@@ -13,44 +11,57 @@
 </ion-header>
 
 <ion-content id="content" fullscreen class="body-section">
-  <div class="ion-container" >
+  <div class="ion-container">
     <!-- <ion-spinner name="circles"></ion-spinner> -->
-  
-  <ion-row *ngIf="!cameraActive">
-    <ion-col >
-    <div class="Draft_box">
-      <p style="font-weight: 500;color: #ce3127;">{{this.outlet.outletName+", "+this.outlet.city}} </p>
-      <p>{{this.outlet.address}}</p>
-    </div>
-    <div class="camera_box" *ngIf="selectedImage.webPath === ''" style="margin-top: 15px;">
-      <div class="camera_text-box">
-        <p>Click the icon to upload your selfie.</p>
-      </div>
-      <br>
-      <!-- takePicture2 
+
+    <ion-row *ngIf="!cameraActive">
+      <ion-col>
+        <div class="Draft_box">
+          <p style="font-weight: 500; color: #ce3127">{{this.outlet.outletName+", "+this.outlet.city}} </p>
+          <p>{{this.outlet.address}}</p>
+        </div>
+        <div
+          class="camera_box"
+          *ngIf="selectedImage.webPath === ''"
+          style="margin-top: 15px"
+        >
+          <div class="camera_text-box">
+            <p>Click the icon to upload your selfie.</p>
+          </div>
+          <br />
+          <!-- takePicture2 
       getPicture()-->
-      <!-- <ion-fab-button (click)="takePicture3()"  class="camera_icon"> <ion-icon name="camera"></ion-icon> </ion-fab-button> -->
-      <ion-fab-button (click)="openCamera()"  class="camera_icon"> <ion-icon name="camera"></ion-icon> </ion-fab-button>
-      <!-- <ion-fab-button (click)="takeSnap()"  class="camera_icon"> <ion-icon name="camera"></ion-icon> </ion-fab-button> -->
-    </div>
-    <!-- style="transform: rotate(-90deg);"  -->
-    <div class="imgbox1" *ngIf="selectedImage.webPath !== ''">
-      <ion-img  [src]="selectedImage.webPath"/>
-    </div>
-    
-    </ion-col>
-  </ion-row>
-  <!--  *ngIf="!cameraActive" -->
-  <ion-grid *ngIf="!cameraActive">
-    <ion-row>
-      <ion-col class="link-button">
-        <ion-button  type="submit" [disabled]="selectedImage.webPath === ''" (click)="saveStoreCheckIn()">Confirm</ion-button>
+          <!-- <ion-fab-button (click)="takePicture3()"  class="camera_icon"> <ion-icon name="camera"></ion-icon> </ion-fab-button> -->
+          <ion-fab-button (click)="openCamera()" class="camera_icon">
+            <ion-icon name="camera"></ion-icon>
+          </ion-fab-button>
+          <!-- <ion-fab-button (click)="takeSnap()"  class="camera_icon"> <ion-icon name="camera"></ion-icon> </ion-fab-button> -->
+        </div>
+        <!-- style="transform: rotate(-90deg);"  -->
+        <div class="imgbox1" *ngIf="selectedImage.webPath !== ''">
+          <ion-img [src]="selectedImage.webPath" />
+        </div>
       </ion-col>
     </ion-row>
-  </ion-grid>
-    <div *ngIf="selectedImage.webPath === ''" id="cameraPreview" class="cameraPreview" >
+    <!--  *ngIf="!cameraActive" -->
+    <ion-grid *ngIf="!cameraActive">
+      <ion-row>
+        <ion-col class="link-button">
+          <ion-button
+            type="submit"
+            [disabled]="selectedImage.webPath === ''"
+            (click)="saveStoreCheckIn()"
+            >Confirm</ion-button
+          >
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+    <div
+      *ngIf="selectedImage.webPath === ''"
+      id="cameraPreview"
+      class="cameraPreview"
+    >
       <div *ngIf="cameraActive">
-       
         <ion-button (click)="captureImage()" expand="full" id="capture">
           <ion-icon name="camera" slot="icon-only"></ion-icon>
         </ion-button>
@@ -59,18 +70,5 @@
         </ion-button> -->
       </div>
     </div>
-   
-</div>
-
-
+  </div>
 </ion-content>
-
- <!-- <img src="assets/icon/guide.png" class="image-overlay"> -->
-        <!-- <ion-button (click)="stopCamera()" expand="full" id="close">
-          <ion-icon name="close-circle" slot="icon-only"></ion-icon>
-        </ion-button> -->
-
- <!-- <ion-img [src]="image" *ngIf="image && !cameraActive"></ion-img> -->
-    <!-- <ion-button (click)="openCamera()" expand="full" *ngIf="!cameraActive">Open Camera</ion-button>
-    <ion-button (click)="stopCamera()" expand="full" *ngIf="cameraActive">Open Camera</ion-button> -->
-  
