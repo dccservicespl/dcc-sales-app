@@ -12,6 +12,7 @@ import { LoadingController, ToastController } from '@ionic/angular';
 import { catchError, map, throwError } from 'rxjs';
 import { HttpService } from 'src/app/shared/service/http.service';
 import { ImageService } from 'src/app/shared/service/image.service';
+import { OutletDetailService } from 'src/app/shared/service/outlet-detail.service';
 import { RefreshService } from 'src/app/shared/service/refresh.service';
 
 @Component({
@@ -19,44 +20,51 @@ import { RefreshService } from 'src/app/shared/service/refresh.service';
   templateUrl: './add-attendance.component.html',
   styleUrls: ['./add-attendance.component.scss'],
 })
-export class AddAttendanceComponent implements OnInit{
-  constructor(private activatedRoute : ActivatedRoute,
+export class AddAttendanceComponent implements OnInit {
+  constructor(
+    private activatedRoute: ActivatedRoute,
     private toastController: ToastController,
     private refreshService: RefreshService,
-    private imageService: ImageService
+    private imageService: ImageService,
+    private outletDetailService: OutletDetailService
   ) {}
 
-  outlet: any
+  outlet: any;
   formData!: FormData;
-  userDetails:any;
+  userDetails: any;
   image = '';
   cameraActive = false;
   capturedSnapURL!: string;
+  outletList!: any[];
 
   ngOnInit() {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
     this.outlet = this.activatedRoute.snapshot.params['id'];
     console.log(this.outlet);
+    this.outletDetailService.getDataList().subscribe((res) => {
+      this.outletList = res;
+    });
+
+    console.log("OUtlet list--->",this.outletList);
     
   }
 
   selectedImage: any = {
-    dataUrl: "",
-    format: "",
+    dataUrl: '',
+    format: '',
     saved: false,
-    webPath: ""
+    webPath: '',
   };
 
   checkPlatformForWeb() {
-    if(Capacitor.getPlatform() == 'web' || Capacitor.getPlatform() == 'ios') return true;
+    if (Capacitor.getPlatform() == 'web' || Capacitor.getPlatform() == 'ios')
+      return true;
     return false;
   }
 
-  async getPicture() {
+  async getPicture() {}
 
-  }
-
-  onUpload(event:any){
+  onUpload(event: any) {
     const imageBlob = this.base64toBlob(event);
     const imageFile = new File([imageBlob], `attandanceimg.png`, {
       type: 'png',
@@ -93,7 +101,6 @@ export class AddAttendanceComponent implements OnInit{
 
   saveStoreCheckIn() {
     // console.log('saveStoreCheckIn----->>>>>>', this.formData);
-
     // if (this.formData != undefined) {
     //   this.loadingController
     //     .create({
@@ -132,7 +139,6 @@ export class AddAttendanceComponent implements OnInit{
     //               localStorage.setItem('outletLat', '');
     //               localStorage.setItem('outletLong', '');
     //               this.refresh();
-
     //               // setTimeout(() => {
     //               //   this.router.navigate(['/users/dashboard'])
     //               // }, 100);
@@ -171,7 +177,6 @@ export class AddAttendanceComponent implements OnInit{
     //                 )
     //               );
     //               this.refresh();
-
     //               setTimeout(() => {
     //                 this.router.navigate(['/users/dashboard']);
     //               }, 200);
@@ -180,7 +185,6 @@ export class AddAttendanceComponent implements OnInit{
     //           })
     //         );
     //       response$.subscribe();
-
     //       //   .subscribe({
     //       //     next:(res:any)=>{
     //       //       console.log(res);
@@ -204,7 +208,6 @@ export class AddAttendanceComponent implements OnInit{
     //       //         // })
     //       //       }
     //       //     },
-
     //       //     error: (err:any)=> {
     //       //       console.log(err);
     //       //       loading.dismiss();
@@ -243,7 +246,6 @@ export class AddAttendanceComponent implements OnInit{
     return blob;
   }
 
-  
   async presentToast(msg: any) {
     const toast = await this.toastController.create({
       message: `${msg}`,
@@ -310,7 +312,6 @@ export class AddAttendanceComponent implements OnInit{
     this.cameraActive = false;
   }
 
-
   async captureImage() {
     const CameraPreviewPictureOptions: CameraPreviewPictureOptions = {
       quality: 50,
@@ -343,9 +344,7 @@ export class AddAttendanceComponent implements OnInit{
     CameraPreview.flip();
   }
 
-  
   ionViewDidLeave() {
     this.stopCamera();
   }
-
 }

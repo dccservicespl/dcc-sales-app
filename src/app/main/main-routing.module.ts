@@ -19,6 +19,9 @@ const routes: Routes = [
       },
       {
         path:'tourplan',loadChildren:()=>import('./tourplan/tourplan.module').then(m=>m.TourplanModule)
+      },
+      {
+        path:'officialWork', loadChildren:()=>import('./official-work/official-work.module').then(m=>m.OfficialWorkModule)
       }
     ]
   }

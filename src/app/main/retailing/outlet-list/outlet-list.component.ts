@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { RetailingService } from '../service/retailing.service';
 import { catchError, map, throwError } from 'rxjs';
+import { OutletDetailService } from 'src/app/shared/service/outlet-detail.service';
 
 @Component({
   selector: 'app-outlet-list',
@@ -12,7 +13,8 @@ export class OutletListComponent {
   constructor(
     private route: Router,
     private activateRoute: ActivatedRoute,
-    private retailingService: RetailingService
+    private retailingService: RetailingService,
+    private outletDetailService: OutletDetailService
   ) {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
   }
@@ -32,6 +34,7 @@ export class OutletListComponent {
 
   ionViewDidEnter() {
     this.calloutletList()?.subscribe({});
+    this. outletDetailService.updateDataList(this.outletList);
   }
 
   calloutletList() {

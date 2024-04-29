@@ -35,7 +35,8 @@
       <section class="">
         <ion-row>
           <ion-col size="6" *ngFor="let item of features">
-            <div class="box-section2 p-10 {{item?.boxclass}}" (click)="navigateToRetailing()" style="cursor: pointer;"
+            <div class="box-section2 p-10 {{item?.boxclass}}" style="cursor: pointer;"
+            [routerLink] = [item.routing]
               [ngStyle]="{ 'background-color': item.color }">
               <div class="card_icon">
                 <img src="{{item.src}}" alt="" />
