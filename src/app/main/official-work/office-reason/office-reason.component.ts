@@ -5,10 +5,10 @@ import { Component, OnInit } from '@angular/core';
   templateUrl: './office-reason.component.html',
   styleUrls: ['./office-reason.component.scss'],
 })
-export class OfficeReasonComponent  implements OnInit {
+export class OfficeReasonComponent {
 
   constructor() { }
 
-  ngOnInit() {}
+
 
 }

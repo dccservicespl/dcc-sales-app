@@ -307,6 +307,16 @@ ion-content {
   .color-out-line10{
     border: 1px solid #0054e9 !important;
   }
+
+  .color_box11{
+    background:#b8c5cb !important;
+  }
+
+  .color-out-line11{
+    border: 1px solid #b8c5cb !important;
+  }
+
+  
   
 
   .date-section {
@@ -949,14 +959,43 @@ font-weight: 400;
 .Plan-Details-box .item .sc-ion-label-md-h{
   font-weight: 300;
 }
+.textarea_box h2 {
+	font-weight: 400;
+	font-size: 18px;
+	color: #000d8b;
+	padding: 10px 10px 0;
+	margin: 0;
+	line-height: 20px;
+}
+.textarea_box p {
+	font-weight: 300;
+	font-size: 14px;
+	color: #05092f;
+	padding: 10px;
+	margin: 0;
+	line-height: 20px;
+}
+
+.textarea_box .textarea-fill-outline.sc-ion-textarea-md-h {
+	min-height: 150px;
+  background: #fff; 
+  font-weight: 300;
+}
 
 
+.watch_img_box{
+  padding: 10px;
+  margin: 20px auto 10px;
+  width: 100px;
+  height: auto;  
+}
 
-
-
-
-
-
+.watch_img_box img{
+  padding: 0;
+  margin: 0 auto 0;
+  width: 100%;
+  height: auto;
+}
 
 
 
