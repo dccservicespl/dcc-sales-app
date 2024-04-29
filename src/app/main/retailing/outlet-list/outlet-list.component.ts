@@ -34,8 +34,15 @@ export class OutletListComponent {
 
   ionViewDidEnter() {
     this.calloutletList()?.subscribe({});
-    this. outletDetailService.updateDataList(this.outletList);
+    // this. outletDetailService.updateDataList(this.outletList);
   }
+
+  gotoOutletDetail(outlet: any) {
+    this.outletDetailService.updateDataList(outlet);
+    console.log("outlet id--->",outlet.id);
+    this.route.navigate(['/main/retailing/outlet-dashboard', outlet.id, outlet.outletName, outlet.latitude, outlet.longitude]);
+  }
+  
 
   calloutletList() {
     this.beatId = this.activateRoute.snapshot.params['beatId'];
