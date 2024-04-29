@@ -1,16 +1,16 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class OutletDetailService {
 
-  private outletList = new BehaviorSubject<any>([]);
+  private outletList = new BehaviorSubject<any>(null);
 
   constructor() { } 
 
-  getDataList(){
+  getDataList():Observable<any>{
     return this.outletList.asObservable();
   }
 
