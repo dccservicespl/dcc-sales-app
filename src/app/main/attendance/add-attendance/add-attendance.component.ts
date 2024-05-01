@@ -98,124 +98,125 @@ export class AddAttendanceComponent implements OnInit {
   }
 
   saveStoreCheckIn() {
-    console.log('saveStoreCheckIn----->>>>>>', this.formData);
-    if (this.formData != undefined) {
-      this.loadingController
-        .create({
-          message: 'Loading...',
-        })
-        .then((loading: any) => {
-          loading.present();
-          // return
-          // this.onUpload(this.selectedImage.webPath);
-          // console.log(this.formData);
-          // return
-          const response$ = this.httpService
-            .fileUploadRequest('/api/user/storeCheckin', this.formData)
-            .pipe(
-              map((res: any) => {
-                console.log(res);
-                loading.dismiss();
-                if (res.status === 200) {
-                  this.presentToast('Your attendance saved successfull.');
-                  // loading.dismiss();
-                  localStorage.setItem('store_checkin', JSON.stringify(true));
-                  localStorage.setItem(
-                    'day_store_checkin',
-                    JSON.stringify(true)
-                  );
-                  localStorage.setItem(
-                    'store_checkin_date',
-                    JSON.stringify(
-                      this.datePipe.transform(new Date(), 'dd-MM-yyyy')
-                    )
-                  );
-                  localStorage.setItem(
-                    'profile_pic_name',
-                    JSON.stringify(res.data?.selfieImagePath)
-                  );
-                  localStorage.setItem('outletLat', '');
-                  localStorage.setItem('outletLong', '');
-                  this.refresh();
-                  // setTimeout(() => {
-                  //   this.router.navigate(['/users/dashboard'])
-                  // }, 100);
-                  // .then(()=>{
-                  //   window.location.reload();
-                  // })
-                }
-              }),
-              map((res: any) => {
-                this.router.navigate(['/users/dashboard']);
-              }),
-              catchError((err) => {
-                // console.log('err cauth: ', err);
-                // loading.dismiss();
-                console.log(err);
-                loading.dismiss();
-                if (
-                  err.error.status === 406 &&
-                  err.error.message !== 'You are already Logged in '
-                ) {
-                  this.presentToast(err.error?.message);
-                } else if (
-                  err.error.status === 406 &&
-                  err.error.message === 'You are already Logged in '
-                ) {
-                  // this.presentToast(err.error?.message)
-                  localStorage.setItem('store_checkin', JSON.stringify(true));
-                  localStorage.setItem(
-                    'day_store_checkin',
-                    JSON.stringify(true)
-                  );
-                  localStorage.setItem(
-                    'store_checkin_date',
-                    JSON.stringify(
-                      this.datePipe.transform(new Date(), 'dd-MM-yyyy')
-                    )
-                  );
-                  this.refresh();
-                  setTimeout(() => {
-                    this.router.navigate(['/users/dashboard']);
-                  }, 200);
-                }
-                return throwError(() => err);
-              })
-            );
-          response$.subscribe();
-          //   .subscribe({
-          //     next:(res:any)=>{
-          //       console.log(res);
-          //       loading.dismiss();
-          //       if(res.status === 200){
-          //         this.presentToast('Your attendance saved successfull.');
-          //         // loading.dismiss();
-          //         localStorage.setItem('store_checkin', JSON.stringify(true));
-          //         localStorage.setItem('day_store_checkin', JSON.stringify(true));
-          //         localStorage.setItem('store_checkin_date', JSON.stringify(this.datePipe.transform(new Date(), 'dd-MM-yyyy')));
-          //         localStorage.setItem('profile_pic_name', JSON.stringify(res.data?.selfieImagePath));
-          //         localStorage.setItem('outletLat', '');
-          //         localStorage.setItem('outletLong', '');
-          //         this.refresh();
-          //         this.router.navigate(['/users/dashboard']);
-          //         // setTimeout(() => {
-          //         //   this.router.navigate(['/users/dashboard'])
-          //         // }, 100);
-          //         // .then(()=>{
-          //         //   window.location.reload();
-          //         // })
-          //       }
-          //     },
-          //     error: (err:any)=> {
-          //       console.log(err);
-          //       loading.dismiss();
-          //       if(err.error.status === 406){
-          //         this.presentToast(err.error?.message)
-          //       }
-          //     }
-          // })
-        });
-    }
+    // console.log('saveStoreCheckIn----->>>>>>', this.formData);
+    // if (this.formData != undefined) {
+    //   this.loadingController
+    //     .create({
+    //       message: 'Loading...',
+    //     })
+    //     .then((loading: any) => {
+    //       loading.present();
+    //       // return
+    //       // this.onUpload(this.selectedImage.webPath);
+    //       // console.log(this.formData);
+    //       // return
+    //       const response$ = this.httpService
+    //         .fileUploadRequest('/api/user/storeCheckin', this.formData)
+    //         .pipe(
+    //           map((res: any) => {
+    //             console.log(res);
+    //             loading.dismiss();
+    //             if (res.status === 200) {
+    //               this.presentToast('Your attendance saved successfull.');
+    //               // loading.dismiss();
+    //               localStorage.setItem('store_checkin', JSON.stringify(true));
+    //               localStorage.setItem(
+    //                 'day_store_checkin',
+    //                 JSON.stringify(true)
+    //               );
+    //               localStorage.setItem(
+    //                 'store_checkin_date',
+    //                 JSON.stringify(
+    //                   this.datePipe.transform(new Date(), 'dd-MM-yyyy')
+    //                 )
+    //               );
+    //               localStorage.setItem(
+    //                 'profile_pic_name',
+    //                 JSON.stringify(res.data?.selfieImagePath)
+    //               );
+    //               localStorage.setItem('outletLat', '');
+    //               localStorage.setItem('outletLong', '');
+    //               this.refresh();
+    //               // setTimeout(() => {
+    //               //   this.router.navigate(['/users/dashboard'])
+    //               // }, 100);
+    //               // .then(()=>{
+    //               //   window.location.reload();
+    //               // })
+    //             }
+    //           }),
+    //           map((res: any) => {
+    //             this.router.navigate(['/users/dashboard']);
+    //           }),
+    //           catchError((err) => {
+    //             // console.log('err cauth: ', err);
+    //             // loading.dismiss();
+    //             console.log(err);
+    //             loading.dismiss();
+    //             if (
+    //               err.error.status === 406 &&
+    //               err.error.message !== 'You are already Logged in '
+    //             ) {
+    //               this.presentToast(err.error?.message);
+    //             } else if (
+    //               err.error.status === 406 &&
+    //               err.error.message === 'You are already Logged in '
+    //             ) {
+    //               // this.presentToast(err.error?.message)
+    //               localStorage.setItem('store_checkin', JSON.stringify(true));
+    //               localStorage.setItem(
+    //                 'day_store_checkin',
+    //                 JSON.stringify(true)
+    //               );
+    //               localStorage.setItem(
+    //                 'store_checkin_date',
+    //                 JSON.stringify(
+    //                   this.datePipe.transform(new Date(), 'dd-MM-yyyy')
+    //                 )
+    //               );
+    //               this.refresh();
+    //               setTimeout(() => {
+    //                 this.router.navigate(['/main/retailing/outlet-dashboard/',this.outletList.id,this.outletList.outletName
+    //                 ,this.outletList.latitude,this.outletList.longitude]);
+    //               }, 200);
+    //             }
+    //             return throwError(() => err);
+    //           })
+    //         );
+    //       response$.subscribe();
+    //       //   .subscribe({
+    //       //     next:(res:any)=>{
+    //       //       console.log(res);
+    //       //       loading.dismiss();
+    //       //       if(res.status === 200){
+    //       //         this.presentToast('Your attendance saved successfull.');
+    //       //         // loading.dismiss();
+    //       //         localStorage.setItem('store_checkin', JSON.stringify(true));
+    //       //         localStorage.setItem('day_store_checkin', JSON.stringify(true));
+    //       //         localStorage.setItem('store_checkin_date', JSON.stringify(this.datePipe.transform(new Date(), 'dd-MM-yyyy')));
+    //       //         localStorage.setItem('profile_pic_name', JSON.stringify(res.data?.selfieImagePath));
+    //       //         localStorage.setItem('outletLat', '');
+    //       //         localStorage.setItem('outletLong', '');
+    //       //         this.refresh();
+    //       //         this.router.navigate(['/users/dashboard']);
+    //       //         // setTimeout(() => {
+    //       //         //   this.router.navigate(['/users/dashboard'])
+    //       //         // }, 100);
+    //       //         // .then(()=>{
+    //       //         //   window.location.reload();
+    //       //         // })
+    //       //       }
+    //       //     },
+    //       //     error: (err:any)=> {
+    //       //       console.log(err);
+    //       //       loading.dismiss();
+    //       //       if(err.error.status === 406){
+    //       //         this.presentToast(err.error?.message)
+    //       //       }
+    //       //     }
+    //       // })
+    //     });
+    // }
   }
 
   dataURItoBlob(dataURI: any, type: any) {
