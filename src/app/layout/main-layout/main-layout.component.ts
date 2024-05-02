@@ -70,104 +70,105 @@ export class MainLayoutComponent {
     private datePipe: DatePipe,
     private updateService: UpdateService
   ) {
-    this.updateService.appCurrentVersion.subscribe(res => {
-      console.log('App version-->> ', res);
-      this.appVersion = res;
-    })
-    // this.userDetails = JSON.parse(localStorage?.getItem('userDetails') || '');
-    // this.currentDate = this.datePipe.transform(new Date(), 'yyyy-MM');
-    // this.outlet = this.userDetails?.assotiateOutletList[0].outlet;
-    this.refreshService.getRefresh().subscribe((value: boolean) => {
-      let storeCheckIn = localStorage.getItem('store_checkin') || '';
+  //   this.updateService.appCurrentVersion.subscribe(res => {
+  //     console.log('App version-->> ', res);
+  //     this.appVersion = res;
+  //   })
+  //   // this.userDetails = JSON.parse(localStorage?.getItem('userDetails') || '');
+  //   // this.currentDate = this.datePipe.transform(new Date(), 'yyyy-MM');
+  //   // this.outlet = this.userDetails?.assotiateOutletList[0].outlet;
+  //   this.refreshService.getRefresh().subscribe((value: boolean) => {
+  //     let storeCheckIn = localStorage.getItem('store_checkin') || '';
   
-      let storeCheckInSameDay = (localStorage.getItem('day_store_checkin') || '');
-      let storeCheckInDate = (localStorage.getItem('store_checkin_date') || '') ;
-      let currDate:any = this.datePipe.transform(new Date(), 'dd-MM-yyyy');
-      if (value) {
-        console.log('In Main Layout Menu');
-        if (storeCheckIn === 'true') {
-          // this.fetchProfileImg();
-          this.appPages = this.appPagesArr;
-        } else {
-        this.appPages = [];
-        this.imageToShow = '';
-      }
-    } else {
-      if((storeCheckInSameDay === 'true' && storeCheckIn === 'false' && JSON.parse(storeCheckInDate.toString()) === currDate?.toString() ))
-      {
-        console.log('storeCheckInSameDay--->>>');
-        this.appPages = this.appPagesArr;
-        // this.callProfileRankData();
-      }else{
-        this.appPages = [];
-        this.imageToShow = '';
-      }
-    }
-    });
+  //     let storeCheckInSameDay = (localStorage.getItem('day_store_checkin') || '');
+  //     let storeCheckInDate = (localStorage.getItem('store_checkin_date') || '') ;
+  //     let currDate:any = this.datePipe.transform(new Date(), 'dd-MM-yyyy');
+  //     if (value) {
+  //       console.log('In Main Layout Menu');
+  //       if (storeCheckIn === 'true') {
+  //         // this.fetchProfileImg();
+  //         this.appPages = this.appPagesArr;
+  //       } else {
+  //       this.appPages = [];
+  //       this.imageToShow = '';
+  //     }
+  //   } else {
+  //     if((storeCheckInSameDay === 'true' && storeCheckIn === 'false' && JSON.parse(storeCheckInDate.toString()) === currDate?.toString() ))
+  //     {
+  //       console.log('storeCheckInSameDay--->>>');
+  //       this.appPages = this.appPagesArr;
+  //       // this.callProfileRankData();
+  //     }else{
+  //       this.appPages = [];
+  //       this.imageToShow = '';
+  //     }
+  //   }
+  //   });
   
-    this.refreshService.getLocalDataCheck().subscribe((value: boolean) => {
-      console.log('In Main Layout Menu Local check value....', value);
-      if (value) {
-        // console.log('In Main Layout Menu Local check....');
-        try {
-          let storeCheckIn = localStorage.getItem('store_checkin') || '' || '';
-          this.userDetails = JSON.parse(
-            localStorage.getItem('userDetails') || ''
-          );
-          this.currentDate = this.datePipe.transform(new Date(), 'yyyy-MM');
-          this.outlet = this.userDetails?.assotiateOutletList[0].outlet;
-          if (storeCheckIn === 'true') {
-            this.appPages = this.appPagesArr;
-            // this.fetchProfileImg();
-          }else {
+  //   this.refreshService.getLocalDataCheck().subscribe((value: boolean) => {
+  //     console.log('In Main Layout Menu Local check value....', value);
+  //     if (value) {
+  //       // console.log('In Main Layout Menu Local check....');
+  //       try {
+  //         let storeCheckIn = localStorage.getItem('store_checkin') || '' || '';
+  //         this.userDetails = JSON.parse(
+  //           localStorage.getItem('userDetails') || ''
+  //         );
+  //         this.currentDate = this.datePipe.transform(new Date(), 'yyyy-MM');
+  //         this.outlet = this.userDetails?.assotiateOutletList[0].outlet;
+  //         if (storeCheckIn === 'true') {
+  //           this.appPages = this.appPagesArr;
+  //           // this.fetchProfileImg();
+  //         }else {
   
-          }
-          // if((storeCheckInSameDay === 'true' && storeCheckIn === 'false' && JSON.parse(storeCheckInDate.toString()) === currDate?.toString() )){
-          //   console.log('storeCheckInSameDay--->>>');
+  //         }
+  //         // if((storeCheckInSameDay === 'true' && storeCheckIn === 'false' && JSON.parse(storeCheckInDate.toString()) === currDate?.toString() )){
+  //         //   console.log('storeCheckInSameDay--->>>');
             
-          //   this.appPages = this.appPagesArr;
-          // }
-          // this.callProfileRankData();
-        } catch (error) {
-          console.log(error);
-        }
-      } else {
-        console.log('In Main Layout Menu Local check....');
-        try {
-          let storeCheckIn = localStorage.getItem('store_checkin') || '' || '';
-          // this.userDetails = JSON.parse(
-          //   localStorage.getItem('userDetails') || ''
-          // );
-          let storeCheckInSameDay = (localStorage.getItem('day_store_checkin') || '');
-          let storeCheckInDate = (localStorage.getItem('store_checkin_date') || '') ;
-          let currDate:any = this.datePipe.transform(new Date(), 'dd-MM-yyyy');
-          this.userDetails = localStorage.getItem('userDetails');
-          // console.log(this.userDetails);
+  //         //   this.appPages = this.appPagesArr;
+  //         // }
+  //         // this.callProfileRankData();
+  //       } catch (error) {
+  //         console.log(error);
+  //       }
+  //     } else {
+  //       console.log('In Main Layout Menu Local check....');
+  //       try {
+  //         let storeCheckIn = localStorage.getItem('store_checkin') || '' || '';
+  //         // this.userDetails = JSON.parse(
+  //         //   localStorage.getItem('userDetails') || ''
+  //         // );
+  //         let storeCheckInSameDay = (localStorage.getItem('day_store_checkin') || '');
+  //         let storeCheckInDate = (localStorage.getItem('store_checkin_date') || '') ;
+  //         let currDate:any = this.datePipe.transform(new Date(), 'dd-MM-yyyy');
+  //         this.userDetails = localStorage.getItem('userDetails');
+  //         // console.log(this.userDetails);
           
-          if(this.userDetails !== '' || this.userDetails !== undefined || this.userDetails !== null){
-            this.userDetails = JSON.parse(this.userDetails)
-            this.outlet = this.userDetails?.assotiateOutletList[0].outlet;
-          }
+  //         if(this.userDetails !== '' || this.userDetails !== undefined || this.userDetails !== null){
+  //           this.userDetails = JSON.parse(this.userDetails)
+  //           this.outlet = this.userDetails?.assotiateOutletList[0].outlet;
+  //         }
           
           
-          this.currentDate = this.datePipe.transform(new Date(), 'yyyy-MM');
-          if (storeCheckIn === 'true') {
-            this.appPages = this.appPagesArr;
-            // this.fetchProfileImg();
-          }else if((storeCheckInSameDay === 'true' && storeCheckIn === 'false' && JSON.parse(storeCheckInDate.toString()) === currDate?.toString() )){
-            console.log('storeCheckInSameDay--->>>');
+  //         this.currentDate = this.datePipe.transform(new Date(), 'yyyy-MM');
+  //         if (storeCheckIn === 'true') {
+  //           this.appPages = this.appPagesArr;
+  //           // this.fetchProfileImg();
+  //         }else if((storeCheckInSameDay === 'true' && storeCheckIn === 'false' && JSON.parse(storeCheckInDate.toString()) === currDate?.toString() )){
+  //           console.log('storeCheckInSameDay--->>>');
             
-            this.appPages = this.appPagesArr;
-          }
-          // this.callProfileRankData();
-        } catch (error) {
-          console.log(error);
-          // localStorage?.setItem('userDetails', '')
-        }
-      }
-    });
-  }
+  //           this.appPages = this.appPagesArr;
+  //         }
+  //         // this.callProfileRankData();
+  //       } catch (error) {
+  //         console.log(error);
+  //         // localStorage?.setItem('userDetails', '')
+  //       }
+  //     }
+  //   });
+  // }
    }
+  }
 
 
 // fetchProfileImg() {
@@ -244,4 +245,3 @@ export class MainLayoutComponent {
 //     });
 //   }
 // }
-
