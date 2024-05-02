@@ -14,8 +14,8 @@ export class MainLayoutComponent {
   appPages: any = [];
   public appPagesArr = [
     {
-      title: 'Activity',
-      url: '/users/profile/profile-activity',
+      title: 'Tour plan',
+      url: '/main/tourplan/my-tourplan',
       icon: 'mail',
       image: 'activity-icon.png',
     },
