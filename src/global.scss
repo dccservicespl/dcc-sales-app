@@ -15,9 +15,9 @@ body {
   font-size: 17px;
   background: transparent;
 }
-ion-content {
-  --background: #ffffff;
-}
+// ion-content {
+//   --background: #ffffff;
+// }
 .error {
   font-size: 0.75rem;
 }
@@ -849,6 +849,32 @@ ion-content {
   font-weight: 300;
 }
 
+.camera_box {
+  border-radius: 20px;
+  border: 1px solid #948aa2;
+  position: relative;
+  padding: 5px;
+  margin: 1px;
+  background: #ffffff;
+  position: relative;
+ }
+ .camera_text-box {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 20px;
+}
+
+.camera_text-box p {
+  text-align: center;
+  padding: 15px;
+  margin: 0;
+  font-size: 17px;
+}
+ .camera_icon {
+   margin: 20% auto;
+   text-align: center;
+ }
 .Tour-Plan {
 	padding: 0;
 	margin: 0 auto;
@@ -963,6 +989,21 @@ font-weight: 400;
 .Plan-Details-box .item .sc-ion-label-md-h{
   font-weight: 300;
 }
+
+capacitor-google-map {
+  display: inline-block;
+  width: 100%;
+  height: 500px;
+  // height: calc(100% - 8rem);
+}
+
+
+
+
+
+
+
+
 .textarea_box h2 {
 	font-weight: 400;
 	font-size: 18px;

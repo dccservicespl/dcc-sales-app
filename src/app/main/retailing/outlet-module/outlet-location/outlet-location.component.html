@@ -1,0 +1,62 @@
+<ion-header class="header-section">
+  <ion-toolbar class="header-section-bg">
+    <ion-buttons slot="start">
+      <ion-back-button> </ion-back-button>
+      <ion-title>New Outlet Step 2 of 4</ion-title>
+    </ion-buttons>
+    <ion-text slot="end">
+      <ion-button class="button3">
+        <ion-icon name="refresh-circle-outline" size="large"></ion-icon>
+        </ion-button>
+    </ion-text>
+  </ion-toolbar>
+</ion-header> 
+
+
+
+<ion-content fullscreen class="body-section">
+
+      <ion-row>
+        <capacitor-google-map #map></capacitor-google-map>
+      </ion-row>
+
+</ion-content>
+
+
+
+<footer class="footer-section">
+  <section class="card-box">
+    <ion-row>            
+      <ion-col size="12" >
+        <h3>Outlet Locations</h3>
+      </ion-col> 
+
+      <ion-col size="12" >
+        <h4>Outlet Latitude: {{this.coordinates?.coords?.latitude}} </h4>
+        <h4>Outlet Longitude : {{this.coordinates?.coords?.longitude}} </h4>
+      </ion-col> 
+      
+      <ion-col size="12" >
+        <h4>Location accuracy: {{(this.coordinates?.coords?.accuracy / 100).toFixed(2)}} mtrs. </h4>
+      </ion-col> 
+      
+    </ion-row>
+
+  </section>
+
+  <section class="footer-box-button">
+  <ion-row>  
+    <ion-col size="12" >
+      <!-- [routerLink]="['/main/retailing/outlet/add-outlet/outlet-location/outlet-image']" -->
+        <ion-button expand="full" fill="clear" class="button5 color_box1"
+        (click)="goToNextPage()"> Confirm Location </ion-button>
+        <!-- <ion-button expand="full" fill="clear" class="button5 color_box9"> Proceed </ion-button> -->
+        
+    </ion-col>  
+  </ion-row>
+</section>
+
+
+
+
+</footer>

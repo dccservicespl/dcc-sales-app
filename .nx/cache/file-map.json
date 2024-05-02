@@ -13,9 +13,11 @@
     "@awesome-cordova-plugins/android-permissions": "^6.6.0",
     "@awesome-cordova-plugins/location-accuracy": "^6.6.0",
     "@capacitor-community/camera-preview": "^5.0.0",
-    "@capacitor/core": "^5.0.0",
+    "@capacitor-community/native-market": "^5.0.0",
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/core": "6.0.0",
     "@capacitor/geolocation": "^5.0.0",
-    "@capacitor/google-maps": "^5.0.0",
+    "@capacitor/google-maps": "^5.4.1",
     "@capacitor/network": "^6.0.0",
     "@capacitor/preferences": "^6.0.0",
     "@ionic/angular": "^7.0.0",
@@ -69,7 +71,7 @@
       },
       {
         "file": ".gitignore",
-        "hash": "13924459389979241635"
+        "hash": "8030000533984113480"
       },
       {
         "file": ".vscode/extensions.json",
@@ -84,6 +86,10 @@
         "hash": "14215648430791989837"
       },
       {
+        "file": "capacitor.config.ts",
+        "hash": "12170450553405307973"
+      },
+      {
         "file": "ionic.config.json",
         "hash": "18089448441077437268"
       },
@@ -93,11 +99,11 @@
       },
       {
         "file": "package-lock.json",
-        "hash": "13519994384060009222"
+        "hash": "5846164650435691013"
       },
       {
         "file": "package.json",
-        "hash": "2039080539214829601"
+        "hash": "310697335530167203"
       },
       {
         "file": "src/app/app-routing.module.ts",
@@ -121,7 +127,7 @@
       },
       {
         "file": "src/app/app.module.ts",
-        "hash": "674635395389484139"
+        "hash": "10792913935507649799"
       },
       {
         "file": "src/app/auth/auth-routing.module.ts",
@@ -137,7 +143,7 @@
       },
       {
         "file": "src/app/auth/login-page/login-page.component.scss",
-        "hash": "15519472352198398741"
+        "hash": "2778771338906699715"
       },
       {
         "file": "src/app/auth/login-page/login-page.component.spec.ts",
@@ -192,6 +198,10 @@
         "hash": "17353255612531708487"
       },
       {
+        "file": "src/app/filter.pipe.ts",
+        "hash": "14565330318316709333"
+      },
+      {
         "file": "src/app/home/home-routing.module.ts",
         "hash": "7920919376139784282"
       },
@@ -237,7 +247,7 @@
       },
       {
         "file": "src/app/main/attendance/attendance-routing.module.ts",
-        "hash": "2480276895183983004"
+        "hash": "5393248989932010687"
       },
       {
         "file": "src/app/main/attendance/attendance.module.ts",
@@ -245,15 +255,15 @@
       },
       {
         "file": "src/app/main/attendance/attendance.page.html",
-        "hash": "658518133010534385"
+        "hash": "11718986713157063495"
       },
       {
         "file": "src/app/main/attendance/attendance.page.scss",
-        "hash": "6352156603531879819"
+        "hash": "11733219824418383301"
       },
       {
         "file": "src/app/main/attendance/attendance.page.ts",
-        "hash": "10004894477761601390"
+        "hash": "15962466065877979418"
       },
       {
         "file": "src/app/main/attendance/service/attendance.service.ts",
@@ -261,7 +271,7 @@
       },
       {
         "file": "src/app/main/dashboard/dashboard-page/dashboard-page.component.html",
-        "hash": "12951154643858537590"
+        "hash": "5247113287419831267"
       },
       {
         "file": "src/app/main/dashboard/dashboard-page/dashboard-page.component.scss",
@@ -273,7 +283,7 @@
       },
       {
         "file": "src/app/main/dashboard/dashboard-page/dashboard-page.component.ts",
-        "hash": "11983357485737995733"
+        "hash": "17602845484244938302"
       },
       {
         "file": "src/app/main/dashboard/dashboard-routing.module.ts",
@@ -285,11 +295,11 @@
       },
       {
         "file": "src/app/main/main-routing.module.ts",
-        "hash": "4257174033446719462"
+        "hash": "12452559709828071013"
       },
       {
         "file": "src/app/main/main.module.ts",
-        "hash": "10460348199041175720"
+        "hash": "12922605627917830387"
       },
       {
         "file": "src/app/main/main.page.html",
@@ -305,11 +315,11 @@
       },
       {
         "file": "src/app/main/retailing/beat-list/beat-list.component.html",
-        "hash": "653354213239217096"
+        "hash": "12995300404634864097"
       },
       {
         "file": "src/app/main/retailing/beat-list/beat-list.component.scss",
-        "hash": "12273711897134928576"
+        "hash": "5567393199254233534"
       },
       {
         "file": "src/app/main/retailing/beat-list/beat-list.component.spec.ts",
@@ -317,11 +327,11 @@
       },
       {
         "file": "src/app/main/retailing/beat-list/beat-list.component.ts",
-        "hash": "82355029414405575"
+        "hash": "18379653559699927889"
       },
       {
         "file": "src/app/main/retailing/begin-visit-map/begin-visit-map.component.html",
-        "hash": "17684586186264398392"
+        "hash": "18233964956954889921"
       },
       {
         "file": "src/app/main/retailing/begin-visit-map/begin-visit-map.component.scss",
@@ -333,7 +343,7 @@
       },
       {
         "file": "src/app/main/retailing/begin-visit-map/begin-visit-map.component.ts",
-        "hash": "8005259386921937358"
+        "hash": "9090339897871338686"
       },
       {
         "file": "src/app/main/retailing/distributor-list/distributor-list.component.html",
@@ -353,7 +363,7 @@
       },
       {
         "file": "src/app/main/retailing/order-module/add-order/add-order.component.html",
-        "hash": "7922060524548377283"
+        "hash": "5562492470715703453"
       },
       {
         "file": "src/app/main/retailing/order-module/add-order/add-order.component.scss",
@@ -365,7 +375,7 @@
       },
       {
         "file": "src/app/main/retailing/order-module/add-order/add-order.component.ts",
-        "hash": "16889239462981602581"
+        "hash": "15009811329795531935"
       },
       {
         "file": "src/app/main/retailing/order-module/order-routing.module.ts",
@@ -377,7 +387,7 @@
       },
       {
         "file": "src/app/main/retailing/outlet-dashboard/outlet-dashboard.component.html",
-        "hash": "4718019121323860389"
+        "hash": "358007023978282057"
       },
       {
         "file": "src/app/main/retailing/outlet-dashboard/outlet-dashboard.component.scss",
@@ -389,15 +399,15 @@
       },
       {
         "file": "src/app/main/retailing/outlet-dashboard/outlet-dashboard.component.ts",
-        "hash": "2609259229353827316"
+        "hash": "15911918649205277539"
       },
       {
         "file": "src/app/main/retailing/outlet-list/outlet-list.component.html",
-        "hash": "15249593139674811111"
+        "hash": "11297382210873982487"
       },
       {
         "file": "src/app/main/retailing/outlet-list/outlet-list.component.scss",
-        "hash": "3244421341483603138"
+        "hash": "6388598833206532165"
       },
       {
         "file": "src/app/main/retailing/outlet-list/outlet-list.component.spec.ts",
@@ -405,7 +415,63 @@
       },
       {
         "file": "src/app/main/retailing/outlet-list/outlet-list.component.ts",
-        "hash": "5735607634145730317"
+        "hash": "13884472953871778874"
+      },
+      {
+        "file": "src/app/main/retailing/outlet-module/create-outlet/create-outlet.component.html",
+        "hash": "1708530113288506204"
+      },
+      {
+        "file": "src/app/main/retailing/outlet-module/create-outlet/create-outlet.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/main/retailing/outlet-module/create-outlet/create-outlet.component.spec.ts",
+        "hash": "3913946722534564719"
+      },
+      {
+        "file": "src/app/main/retailing/outlet-module/create-outlet/create-outlet.component.ts",
+        "hash": "9482460805767123095"
+      },
+      {
+        "file": "src/app/main/retailing/outlet-module/outlet-image/outlet-image.component.html",
+        "hash": "10487127837702473033"
+      },
+      {
+        "file": "src/app/main/retailing/outlet-module/outlet-image/outlet-image.component.scss",
+        "hash": "9178560217022806277"
+      },
+      {
+        "file": "src/app/main/retailing/outlet-module/outlet-image/outlet-image.component.spec.ts",
+        "hash": "2583808988393122068"
+      },
+      {
+        "file": "src/app/main/retailing/outlet-module/outlet-image/outlet-image.component.ts",
+        "hash": "13287987042842537586"
+      },
+      {
+        "file": "src/app/main/retailing/outlet-module/outlet-location/outlet-location.component.html",
+        "hash": "823287973029678926"
+      },
+      {
+        "file": "src/app/main/retailing/outlet-module/outlet-location/outlet-location.component.scss",
+        "hash": "13868881123874905038"
+      },
+      {
+        "file": "src/app/main/retailing/outlet-module/outlet-location/outlet-location.component.spec.ts",
+        "hash": "12613792944900367987"
+      },
+      {
+        "file": "src/app/main/retailing/outlet-module/outlet-location/outlet-location.component.ts",
+        "hash": "3692743248708363372"
+      },
+      {
+        "file": "src/app/main/retailing/outlet-module/outlet-routing.module.ts",
+        "hash": "11657779893637721893"
+      },
+      {
+        "file": "src/app/main/retailing/outlet-module/outlet.module.ts",
+        "hash": "438155986650897467"
       },
       {
         "file": "src/app/main/retailing/retailing-dashboard/retailing-dashboard.component.html",
@@ -425,11 +491,11 @@
       },
       {
         "file": "src/app/main/retailing/retailing-routing.module.ts",
-        "hash": "10156778520855446093"
+        "hash": "9163812715323062808"
       },
       {
         "file": "src/app/main/retailing/retailing.module.ts",
-        "hash": "17257104071649365119"
+        "hash": "13558954352400453968"
       },
       {
         "file": "src/app/main/retailing/service/retailing.service.spec.ts",
@@ -437,7 +503,63 @@
       },
       {
         "file": "src/app/main/retailing/service/retailing.service.ts",
-        "hash": "3396680373477255327"
+        "hash": "9642889737415847812"
+      },
+      {
+        "file": "src/app/main/tourplan/create-tourplan/create-tourplan.component.html",
+        "hash": "3835434674185583559"
+      },
+      {
+        "file": "src/app/main/tourplan/create-tourplan/create-tourplan.component.scss",
+        "hash": "13938760232698728372"
+      },
+      {
+        "file": "src/app/main/tourplan/create-tourplan/create-tourplan.component.spec.ts",
+        "hash": "6452621483968408927"
+      },
+      {
+        "file": "src/app/main/tourplan/create-tourplan/create-tourplan.component.ts",
+        "hash": "14064286156773370542"
+      },
+      {
+        "file": "src/app/main/tourplan/my-tourplan/my-tourplan.component.html",
+        "hash": "5706443843190831398"
+      },
+      {
+        "file": "src/app/main/tourplan/my-tourplan/my-tourplan.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/main/tourplan/my-tourplan/my-tourplan.component.spec.ts",
+        "hash": "8469529365341709479"
+      },
+      {
+        "file": "src/app/main/tourplan/my-tourplan/my-tourplan.component.ts",
+        "hash": "2221808658348569828"
+      },
+      {
+        "file": "src/app/main/tourplan/tourplan-routing.module.ts",
+        "hash": "7264484948006492680"
+      },
+      {
+        "file": "src/app/main/tourplan/tourplan.module.ts",
+        "hash": "10201562704849421767"
+      },
+      {
+        "file": "src/app/main/tourplan/view-tourplan/view-tourplan.component.html",
+        "hash": "7944245988016147184"
+      },
+      {
+        "file": "src/app/main/tourplan/view-tourplan/view-tourplan.component.scss",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": "src/app/main/tourplan/view-tourplan/view-tourplan.component.spec.ts",
+        "hash": "7377085589207618102"
+      },
+      {
+        "file": "src/app/main/tourplan/view-tourplan/view-tourplan.component.ts",
+        "hash": "15874287717881530104"
       },
       {
         "file": "src/app/shared/constants/constants.ts",
@@ -473,11 +595,19 @@
       },
       {
         "file": "src/assets/images/Official-Work.png",
-        "hash": "6894658555808356339"
+        "hash": "10662918512603320682"
       },
       {
         "file": "src/assets/images/bg.jpg",
         "hash": "15053469924711385805"
+      },
+      {
+        "file": "src/assets/images/dashboard_section.png",
+        "hash": "10831933221756763090"
+      },
+      {
+        "file": "src/assets/images/dashboard_section3.png",
+        "hash": "3895199734194257655"
       },
       {
         "file": "src/assets/images/error.png",
@@ -485,19 +615,23 @@
       },
       {
         "file": "src/assets/images/joint-work.png",
-        "hash": "11225492535412059397"
+        "hash": "8339061236230575963"
       },
       {
         "file": "src/assets/images/logo.png",
-        "hash": "6972985396190489879"
+        "hash": "3759707344995930346"
       },
       {
         "file": "src/assets/images/mark-leave.png",
-        "hash": "7258658871984591745"
+        "hash": "8534720443230489037"
       },
       {
         "file": "src/assets/images/retailing.png",
-        "hash": "11176889556293596541"
+        "hash": "9030466054733525754"
+      },
+      {
+        "file": "src/assets/images/tour-plan.png",
+        "hash": "573788462294510679"
       },
       {
         "file": "src/assets/images/user.png",
@@ -517,7 +651,7 @@
       },
       {
         "file": "src/global.scss",
-        "hash": "11117760764284694988"
+        "hash": "14250149199037029091"
       },
       {
         "file": "src/index.html",

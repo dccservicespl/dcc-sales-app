@@ -28,5 +28,11 @@ export class RetailingService {
     return this.httpService.get(`/api/so/outlets/${id}/${compZone}`);
   }
 
+  fetchDropdownList(payload:any): Observable<Object> | undefined {
+    return this.httpService.post('/master/fetchAllActiveDropdownValueByFieldType', payload)
+  }
+
+  
+
   
 }
