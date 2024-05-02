@@ -5,7 +5,7 @@ import { AttendancePage } from './attendance.page';
 
 const routes: Routes = [
   {
-    path: 'add-attendance',
+    path: 'add-attendance/:id',
     component: AddAttendanceComponent,
 
   },

@@ -13,14 +13,17 @@ import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { ComponentsModule } from './components/components.module';
+import { DatePipe } from '@angular/common';
+import { MainLayoutComponent } from './layout/main-layout/main-layout.component';
 
 @NgModule({
-  declarations: [AppComponent],
-  imports: [BrowserModule,BrowserAnimationsModule, IonicModule.forRoot(), AppRoutingModule,
+  declarations: [AppComponent,MainLayoutComponent],
+  imports: [BrowserModule, IonicModule.forRoot(), AppRoutingModule,
     HttpClientModule
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [
+    DatePipe,
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
     LocationAccuracy, AndroidPermissions,
     {

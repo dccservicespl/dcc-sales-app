@@ -8,7 +8,8 @@ const routes: Routes = [
   {
     path: '',
     canActivate:[loginGuard],
-    loadChildren: () => import('./auth/auth.module').then( m => m.AuthModule)
+    loadChildren: () => import('./auth/auth.module').then( m => m.AuthModule),
+    pathMatch: 'full'
   },
   {
     path: 'main', 

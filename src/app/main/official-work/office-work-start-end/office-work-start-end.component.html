@@ -1,0 +1,46 @@
+<ion-header class="header-section">
+  <ion-toolbar class="header-section-bg">
+    <ion-buttons slot="start">
+      <ion-back-button> </ion-back-button>
+      <ion-title>Distributor Search </ion-title>
+    </ion-buttons>
+    <ion-text slot="end">
+      <!-- <ion-button class="button3"  expand="block">
+        <ion-icon name="add-circle-outline"></ion-icon>&nbsp;
+        Create Beat
+        </ion-button> -->
+    </ion-text>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" fullscreen class="body-section">
+  <div class="ion-container">
+    
+    <section class="card-section">
+      <ion-row class="textarea_box">
+        <ion-col size="12">
+          <h2>Comment</h2>
+          <p> The start and end slots can be used to place icons, buttons, or prefix/suffix text on either side of the
+            textarea. The start and end slots can be used to place icons, buttons, or prefix/suffix text on either side
+            of the textarea.</p>
+        </ion-col>
+      </ion-row>
+    </section>
+    <section class="card-section">
+      <div class="watch_img_box">
+        <img src="assets/images/watch_img.png" alt="">
+      </div>
+    </section>
+
+  </div>
+</ion-content>
+
+<footer class="footer-section">
+  <section class="footer-box-button">
+    <ion-row>
+      <ion-col size="12">
+        <ion-button fill="clear" class="button5 color_box10" [routerLink]="['/main/officialWork/officialWorkType']"> Finish </ion-button>
+      </ion-col>
+    </ion-row>
+  </section>
+</footer>

@@ -1,0 +1,51 @@
+<!-- <p>
+  main-layout works!
+</p> -->
+
+<ion-menu contentId="main-content" type="overlay">
+  <ion-header>
+    <ion-toolbar>
+      <ion-title class="company_name">
+        <!-- Oshea <span>[ v{{appVersion}} ] </span> -->
+        Oshea <span>[ v1.0 ] </span>
+      </ion-title>
+    </ion-toolbar>
+    <!-- <div class="assignment_box">
+      <div style="position: relative;"> 
+        <ion-label>v1.0.0</ion-label>
+      </div>
+    </div> -->
+  </ion-header>
+  <ion-content>
+    <ion-list id="inbox-list">
+      <div class="nav-img">
+        <ion-img [src]="imageToShow ? imageToShow : 'assets/images/user.jpg'" alt=""></ion-img>
+      </div>
+      <!-- <ion-list-header><h1>{{this.userDetails?.userName}} </h1></ion-list-header> -->
+      <ion-list-header><h1>TEST5 USERSO</h1></ion-list-header>
+
+
+      <ion-menu-toggle auto-hide="false" *ngFor="let p of appPagesArr; let i = index">
+        <ion-item  lines="none"  [routerLink]="[p.url]"  routerLinkActive="selected">
+          <!-- <ion-icon aria-hidden="true" slot="start" [ios]="p.icon + '-outline'" [md]="p.icon + '-sharp'"></ion-icon> -->
+          <!-- <ion-img class="nav-icon-img" src="{{'/assets/images/'+ p.image}}" alt="Oshea Logo"></ion-img> -->
+          <ion-label>{{ p.title }}</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+      <ion-menu-toggle auto-hide="false">
+        <ion-item  lines="none"  [routerLink]="['users/profile/attandance-summary']">
+          <!-- <ion-icon aria-hidden="true" slot="start" [ios]="p.icon + '-outline'" [md]="p.icon + '-sharp'"></ion-icon> -->
+          <!-- <ion-img class="nav-icon-img" src="{{'/assets/images/attendance-summary-icon.png'}}" alt="Oshea menu"></ion-img> -->
+          <ion-label>Attendance Summary</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+    </ion-list>
+
+    <!-- <ion-item>
+      <ion-label>v1.0.0</ion-label>
+    </ion-item> -->
+    <!-- <ion-label>v1.0.0</ion-label> -->
+
+  </ion-content>
+</ion-menu>
+

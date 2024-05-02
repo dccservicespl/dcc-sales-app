@@ -1,11 +1,15 @@
 <ion-header class="header-section">
   <ion-toolbar class="header-section-bg">
     <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Dashboard</ion-title>
+    <!-- <ion-buttons slot="start">
       <ion-button>
         <ion-icon name="reorder-four-outline"></ion-icon>
       </ion-button>
       <ion-title>Dashboard</ion-title>
-    </ion-buttons>
+    </ion-buttons> -->
     <ion-text slot="end">
       <p>V 1.0</p>
     </ion-text>
@@ -35,7 +39,8 @@
       <section class="">
         <ion-row>
           <ion-col size="6" *ngFor="let item of features">
-            <div class="box-section2 p-10 {{item?.boxclass}}" (click)="navigateToRetailing()" style="cursor: pointer;"
+            <div class="box-section2 p-10 {{item?.boxclass}}" style="cursor: pointer;"
+            [routerLink] = [item.routing]
               [ngStyle]="{ 'background-color': item.color }">
               <div class="card_icon">
                 <img src="{{item.src}}" alt="" />
