@@ -1,3 +1,4 @@
+/* eslint-disable @angular-eslint/use-lifecycle-interface */
 import {
   AfterViewInit,
   Component,
@@ -19,7 +20,7 @@ import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions
   templateUrl: './attendance.page.html',
   styleUrls: ['./attendance.page.scss'],
 })
-export class AttendancePage {
+export class AttendancePage implements AfterViewInit, OnDestroy{
   coordinates: any;
   outletLatitude: any;
   outletLongitude: any;
@@ -390,6 +391,7 @@ export class AttendancePage {
     });
   }
 
+  // eslint-disable-next-line @angular-eslint/use-lifecycle-interface
   ngOnDestroy() {
     this.destroyMap();
     this.mapReady = false;

@@ -15,9 +15,9 @@ body {
   font-size: 17px;
   background: transparent;
 }
-ion-content {
-  --background: #ffffff;
-}
+// ion-content {
+//   --background: #ffffff;
+// }
 .error {
   font-size: 0.75rem;
 }
@@ -974,6 +974,13 @@ font-weight: 400;
 
 .Plan-Details-box .item .sc-ion-label-md-h{
   font-weight: 300;
+}
+
+capacitor-google-map {
+  display: inline-block;
+  width: 100%;
+  height: 500px;
+  // height: calc(100% - 8rem);
 }
 
 

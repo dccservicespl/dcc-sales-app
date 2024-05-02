@@ -25,6 +25,7 @@ export class CreateOutletComponent  implements OnInit {
     console.log('in ngonInit...!!!');
     this.createOutletForm();
     this.fetchOutletType()?.subscribe();
+    this.fetchOutletCategory()?.subscribe();
     
   }
   fetchOutletType() {
@@ -42,7 +43,7 @@ export class CreateOutletComponent  implements OnInit {
 
   fetchOutletCategory() {
     const payload = {
-      fieldType : 'outletCategory'
+      fieldType : 'outletCat'
     }
     return this.retailingService.fetchDropdownList(payload)?.pipe(
       map((res:any)=> {
@@ -67,7 +68,7 @@ export class CreateOutletComponent  implements OnInit {
       latitude: [''],
       longitude: [''],
       outletType: ['', Validators.required],
-      outletCategory: ['', Validators.required]
+      outletCategory: ['']
     })
   }
 
@@ -86,7 +87,15 @@ export class CreateOutletComponent  implements OnInit {
        this.errMsgButton = 'Please fill the required fileds!'
     }
     
-    
   }
+
+  limitInputLength(event:any){
+    if(event.target.value.length>=6) {
+      event.preventDefault();
+      return;
+  }
+  }
+
+
 
 }

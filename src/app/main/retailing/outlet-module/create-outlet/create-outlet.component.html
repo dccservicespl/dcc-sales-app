@@ -57,7 +57,7 @@
       </ion-list>
 
       <ion-item>
-        <ion-input labelPlacement="floating" formControlName="pin">
+        <ion-input type="number" (keypress)="limitInputLength($event)" labelPlacement="floating" formControlName="pin" >
           <div slot="label">Pin Code </div>
         </ion-input>
       </ion-item>
