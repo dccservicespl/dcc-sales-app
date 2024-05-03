@@ -15,14 +15,19 @@
       <ion-list-header><h1>Rupayan</h1></ion-list-header>
         <ion-menu-toggle auto-hide="false" *ngFor="let p of appPagesArr; let i = index">
         <ion-item  lines="none"  [routerLink]="[p.url]"  routerLinkActive="selected">
+          <!-- <ion-icon aria-hidden="true" slot="start" [ios]="p.icon + '-outline'" [md]="p.icon + '-sharp'"></ion-icon> -->
+          <ion-img class="nav-icon-img" src="{{'/assets/images/'+ p.image}}" alt="Oshea Logo"></ion-img>
+
           <ion-label>{{ p.title }}</ion-label>
         </ion-item>
       </ion-menu-toggle>
-      <ion-menu-toggle auto-hide="false">
+      <!-- <ion-menu-toggle auto-hide="false">
         <ion-item  lines="none"  [routerLink]="['users/profile/attandance-summary']">
+          <ion-icon aria-hidden="true" slot="start" [ios]="p.icon + '-outline'" [md]="p.icon + '-sharp'"></ion-icon>
+          <ion-img class="nav-icon-img" src="{{'/assets/images/attendance-summary-icon.png'}}" alt="Oshea menu"></ion-img>
           <ion-label>Attendance Summary</ion-label>
         </ion-item>
-      </ion-menu-toggle>
+      </ion-menu-toggle> -->
     </ion-list>
   </ion-content>
 </ion-menu>
