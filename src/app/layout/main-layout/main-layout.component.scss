@@ -22,9 +22,9 @@ ion-menu ion-content {
     padding-left: 10px;
   }
   
-  ion-menu.md ion-list#inbox-list {
-    border-bottom: 1px solid var(--ion-color-step-150, #d7d8da);
-  }
+  // ion-menu.md ion-list#inbox-list {
+  //   border-bottom: 1px solid var(--ion-color-step-150, #d7d8da);
+  // }
   
   ion-menu.md ion-list#inbox-list ion-list-header {
     font-size: 22px;
@@ -67,9 +67,9 @@ ion-menu ion-content {
     color: #8a231c;
   }
 
-  ion-menu.md ion-item ion-label {
-    font-weight: 500;
-  }
+  // ion-menu.md ion-item ion-label {
+  //   font-weight: 500;
+  // }
   
   ion-menu.ios ion-content {
     --padding-bottom: 20px;
@@ -113,3 +113,49 @@ ion-menu ion-content {
     color: var(--ion-color-medium-shade);
   }
   
+  .item {
+    border-bottom: 1px solid var(--ion-color-step-150, #d7d8da);
+
+  }  
+  
+  .item .sc-ion-label-md-h{
+       font-size: 16px;
+       font-weight: 300;
+
+  }
+
+  .header-md {
+    border-bottom: 1px solid var(--ion-color-step-150, #d7d8da);
+    box-shadow: none;
+    --background: #8cc844;
+      background: #8cc844;
+  }
+
+  ion-header ion-toolbar:first-of-type {
+    --background: #8cc844;
+      background: #8cc844;
+      color: #fff;
+  }
+
+  .nav-img {
+    margin-left: 10px;
+    width: 65px;
+    height: 65px;
+    border: 2px solid #8cc844;
+    border-radius: 50%;
+  
+  }
+  
+  .nav-img img{
+    padding: 0;
+    margin: 0;
+    width: 30px;
+    height: 30px;
+  }
+  
+.nav-icon-img{
+  width: 18px;
+  height: auto;
+  margin: 0 5px 0 0;
+  
+}

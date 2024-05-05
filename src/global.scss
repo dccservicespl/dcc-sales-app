@@ -49,6 +49,10 @@ body {
   font-weight: 400;
   color: #274700;
 }
+.header-section .buttons-first-slot{
+  color: #ffffff;
+}
+
 .body-section {
   --background: #ecedff;
   width: 100%;
@@ -494,6 +498,12 @@ body {
   font-size: 14px;
   font-weight: 400;
 }
+
+.Plan-Details-section .card-section {
+	box-shadow: none;
+	padding: 10px 0 !important;
+}
+
 .button4 {
   width: 100%;
   border-radius: 10px;
@@ -708,17 +718,22 @@ body {
   color: #fff;
   z-index: 9;
 }
-.accordion-group-expand-compact .ng-untouched .ion-padding .ng-untouched {
-  padding: 5px;
-  margin: 0 auto;
-}
+// .accordion-group-expand-compact .ng-untouched .ion-padding .ng-untouched,
+// .accordion-group-expand-compact .ion-padding .ng-untouched {
+//   padding: 5px;
+//   margin: 0 auto;
+// }
+
+
+
+
 .accordion-animated .ion-padding {
   padding: 5px;
   margin: 0 auto;
 }
 .accordion-product-box {
   padding: 10px;
-  margin: 0 auto;
+  margin: 10px auto;
   background: #ffffff;
   border-radius: 10px;
   position: relative;
@@ -948,6 +963,7 @@ font-weight: 400;
 	position: relative;
 	padding: 0;
 	margin: 0 0 20px 0;
+  border-bottom: 1px solid var(--ion-color-step-150, #d7d8da);
 }
 
 .Plan-Details-section h2 {
@@ -1000,13 +1016,6 @@ capacitor-google-map {
   height: 500px;
   // height: calc(100% - 8rem);
 }
-
-
-
-
-
-
-
 
 .textarea_box h2 {
 	font-weight: 400;

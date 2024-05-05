@@ -16,45 +16,47 @@ export class MainLayoutComponent {
     {
       title: 'Tour plan',
       url: '/main/tourplan/my-tourplan',
-      icon: 'mail',
-      image: 'activity-icon.png',
-    },
-    {
-      title: 'Monthly Target',
-      url: '/users/profile/achievement',
-      icon: 'card',
-      image: 'achievement-icon2.png',
-    },
-    {
-      title: 'Products',
-      url: '/users/product',
-      icon: 'bag-handle',
-      image: 'product-icon4.png',
-    },
-    {
-      title: 'Purchase History',
-      url: '/users/purchase/purchase-history',
-      icon: 'card',
-      image: 'Purchase-Entry.png',
-    },
-    {
-      title: 'Purchase Return',
-      url: '/users/purchase/purchase-return',
-      icon: 'card',
-      image: 'Purchase-return.png',
-    },
-    {
-      title: 'Sales History',
-      url: '/users/sales/sales-history',
-      icon: 'bag-handle',
-      image: 'Sales-Entry.png',
-    },
-    {
-      title: 'Sales Return',
-      url: '/users/sales/sales-return',
-      icon: 'bag-handle',
-      image: 'Sale-return.png',
-    },
+      icon: 'bookmark',
+      image: 'bookmarks-outline.svg',
+    }
+
+    
+    // {
+    //   title: 'Monthly Target',
+    //   url: '/users/profile/achievement',
+    //   icon: 'card',
+    //   image: 'achievement-icon2.png',
+    // },
+    // {
+    //   title: 'Products',
+    //   url: '/users/product',
+    //   icon: 'bag-handle',
+    //   image: 'product-icon4.png',
+    // },
+    // {
+    //   title: 'Purchase History',
+    //   url: '/users/purchase/purchase-history',
+    //   icon: 'card',
+    //   image: 'Purchase-Entry.png',
+    // },
+    // {
+    //   title: 'Purchase Return',
+    //   url: '/users/purchase/purchase-return',
+    //   icon: 'card',
+    //   image: 'Purchase-return.png',
+    // },
+    // {
+    //   title: 'Sales History',
+    //   url: '/users/sales/sales-history',
+    //   icon: 'bag-handle',
+    //   image: 'Sales-Entry.png',
+    // },
+    // {
+    //   title: 'Sales Return',
+    //   url: '/users/sales/sales-return',
+    //   icon: 'bag-handle',
+    //   image: 'Sale-return.png',
+    // },
   ];
   userDetails: any;
   currentDate: any;
