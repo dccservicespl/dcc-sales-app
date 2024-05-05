@@ -36,7 +36,7 @@ export class OutletLocationComponent  implements OnInit {
     private androidPermissions: AndroidPermissions,
     private attendanceService: AttendanceService
   ) { 
-    this.createMap();
+    
   }
 
   outletsArr: any;
@@ -248,7 +248,7 @@ export class OutletLocationComponent  implements OnInit {
   }
 
   ionViewDidEnter() {
-    // this.fetchOutlets();
+    this.createMap();
   }
   async requestGeoPermissions() {
     return await Geolocation.requestPermissions()

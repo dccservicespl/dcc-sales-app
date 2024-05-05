@@ -1,3 +1,4 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { HttpService } from 'src/app/shared/service/http.service';
@@ -7,7 +8,7 @@ import { HttpService } from 'src/app/shared/service/http.service';
 })
 export class RetailingService {
 
-  constructor(private httpService: HttpService) { }
+  constructor(private httpService: HttpService, private client: HttpClient) { }
 
   fetchBeatList(id : any):Observable<Object> | undefined {
     return this.httpService.get(`/api/so/beats/${id}`);
@@ -32,7 +33,11 @@ export class RetailingService {
     return this.httpService.post('/master/fetchAllActiveDropdownValueByFieldType', payload)
   }
 
-  
+  // https://api.countrystatecity.in/v1/countries/IN/states
+
+  fetchStates() {
+    return this.client.get('https://api.countrystatecity.in/v1/countries/IN/states', {headers: {'X-Cscapi-Key': 'QzFMYlZtSmRMMVBRcGx4Mm12V2VqSTBXTEVKZFFpbkpTamdocndHaQ=='}});
+  }
 
   
 }

@@ -3,6 +3,8 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NavigationExtras, Router } from '@angular/router';
 import { RetailingService } from '../../service/retailing.service';
 import { map } from 'rxjs';
+import { Platform } from '@ionic/angular';
+import { NavigationService } from 'src/app/shared/service/navigation.service';
 
 @Component({
   selector: 'app-create-outlet',
@@ -16,17 +18,35 @@ export class CreateOutletComponent  implements OnInit {
   outletCatArr: any;
   errMsgButton: string = '';
   errStatus: boolean = false;
+  statesArr: any = [];
   constructor(private router: Router, private fb: FormBuilder,
-    private retailingService: RetailingService) { 
+    private retailingService: RetailingService,
+    public navigation: NavigationService,
+    private platform: Platform) { 
 
+      this.platform.backButton.subscribe(() => {
+        console.log('Back Button Pressed!!!');
+        
+      });
   }
 
   ngOnInit() {
     console.log('in ngonInit...!!!');
     this.createOutletForm();
+    this.fetchStatesArr().subscribe();
     this.fetchOutletType()?.subscribe();
     this.fetchOutletCategory()?.subscribe();
     
+  }
+  fetchStatesArr() {
+    this.statesArr = [];
+    return this.retailingService.fetchStates()?.pipe(
+      map((res:any)=> {
+        console.log(res);
+        this.statesArr = res;
+        
+      })
+    )
   }
   fetchOutletType() {
     const payload = {

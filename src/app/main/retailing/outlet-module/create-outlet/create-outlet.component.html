@@ -1,8 +1,12 @@
 <ion-header class="header-section">
   <ion-toolbar class="header-section-bg">
-    <ion-buttons slot="start">
-      <ion-back-button> </ion-back-button>
+    <ion-buttons slot="start" >
+      <ion-back-button > </ion-back-button>
       <ion-title>New Outlet Step 1 of 4</ion-title>
+      <!-- New Outlet Step 1 of 4 
+      {{navigation.pageTitle}}
+    (click)="navigation.goBack()"
+  *ngIf="navigation.canGoBack()" -->
     </ion-buttons>
     <ion-text slot="end">
       <!-- <ion-button class="button3" id="open-modal" expand="block">
@@ -18,7 +22,6 @@
 
 
 <div class="form-section">
-
       <form [formGroup]="outletForm">
       <ion-row>
         <ion-col><h1 style="padding: 11px 0; margin: 0">Adding to Beat</h1></ion-col>
@@ -49,9 +52,7 @@
         <ion-item>
           <ion-select aria-label="State" interface="action-sheet" placeholder="Select state"
           formControlName="state">
-            <ion-select-option value="apples">Apples</ion-select-option>
-            <ion-select-option value="oranges">Oranges</ion-select-option>
-            <ion-select-option value="bananas">Bananas</ion-select-option>
+            <ion-select-option *ngFor="let data of statesArr" value="{{data?.name}}">{{data.name}}</ion-select-option>
           </ion-select><ion-text color="danger">*</ion-text>
         </ion-item>
       </ion-list>
@@ -124,9 +125,10 @@
   <form [formGroup]="outletForm">
   <ion-row>  
     <ion-col size="12" >
-        <ion-button [disabled]="outletForm.errors" fill="clear" class="button5 color_box10" 
+        <ion-button [disabled]="!outletForm.valid" fill="clear"
+         class=" {{!outletForm.valid ? 'button5 color_box12' : 'button5 color_box10'}}" 
         (click)="goToMapPage()"> 
-          Go to Next</ion-button>
+          {{!outletForm.valid ? 'Fill required fields first' : 'Go to Next'}}</ion-button>
     </ion-col>  
   </ion-row>
   </form>

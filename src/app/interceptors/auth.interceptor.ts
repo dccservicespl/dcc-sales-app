@@ -25,7 +25,7 @@ export class AuthInterceptor implements HttpInterceptor {
     private router: Router
   ) {}
 
-  omitCalls = ['auth', 'user/generateTokenSo'];
+  omitCalls = ['auth', 'user/generateTokenSo', 'api.countrystatecity.in'];
 
   intercept(
     request: HttpRequest<unknown>,
