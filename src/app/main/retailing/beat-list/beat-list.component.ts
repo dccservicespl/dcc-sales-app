@@ -27,6 +27,7 @@ export class BeatListComponent {
   beatName: string = '';
   toastMsg: any;
   searchText:any
+  
   // gotoOutlet(){
   //   this.route.navigate(['main/retailing/outlet-list']);
   // }
@@ -96,10 +97,18 @@ export class BeatListComponent {
     });
   }
 
-  goToOutletsPage(beatId:any, beatName:any){
+  goToOutletsPage(beatId:any,beatName:any){
 
     localStorage.setItem('beatId', beatId);
-    this.route.navigate(['/main/retailing/outlet-list/', beatId, beatName]);
+    // localStorage.setItem('beatName',beatName);
+
+    const beat = {
+      id: beatId,
+      name: beatName,
+    };
+    localStorage.setItem('beat', JSON.stringify(beat));
+
+    this.route.navigate(['/main/retailing/outlet-list/', beatId]);
   }
 
   async presentToast(msg: any) {

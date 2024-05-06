@@ -157,7 +157,7 @@ export class ReviewOutletComponent  implements OnInit {
           console.log(res);
           loading.dismiss();
           if(res.status === 200){
-            this.router.navigate(['main/retailing/outlet-list', this.outletForm.value?.beat, 'test dcc']);
+            this.router.navigate(['main/retailing/outlet-list', this.outletForm.value?.beat]);
           }
         },
         error: (err:any)=> {

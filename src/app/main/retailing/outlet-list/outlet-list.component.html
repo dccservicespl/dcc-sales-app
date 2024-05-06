@@ -1,7 +1,7 @@
 <ion-header class="header-section">
   <ion-toolbar class="header-section-bg">
     <ion-buttons slot="start">
-      <ion-back-button></ion-back-button>
+      <ion-back-button defaultHref="/main/retailing/beat-list"></ion-back-button>
       <ion-title><span>Beat</span> <font>{{beatName | slice:0:20}}</font> </ion-title>
     </ion-buttons>
     <ion-text slot="end">
@@ -15,7 +15,7 @@
 
 
     <section class="card-searchbar">
-        <ion-searchbar  [(ngModel)]="searchText" id="form1" class="form-control" placeholder="Search Beats"></ion-searchbar>
+        <ion-searchbar  [(ngModel)]="searchText" id="form1" class="form-control" placeholder="Search Outlet"></ion-searchbar>
     </section> 
 
     <!-- <h1 style="padding: 0 5px 10px 5px;

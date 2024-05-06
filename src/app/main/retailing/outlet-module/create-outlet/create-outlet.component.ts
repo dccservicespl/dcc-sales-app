@@ -86,7 +86,7 @@ export class CreateOutletComponent  implements OnInit {
       pin: [''],
       ownerFullName: ['', Validators.required],
       ownerContactNumber: ['', Validators.required],
-      ownerEmail: [''],
+      ownerEmail: ['',Validators.email],
       gstNumber: [''],
       latitude: [''],
       longitude: [''],
@@ -118,12 +118,28 @@ export class CreateOutletComponent  implements OnInit {
     
   }
 
-  limitInputLength(event:any){
-    if(event.target.value.length>=6) {
+  // limitInputLength(event:any){
+  //   if(event.target.value.length>=6) {
+  //     event.preventDefault();
+  //     return;
+  // }
+  // }
+
+  limitInputLength(event: any, maxLength: number): void {
+    const inputValue = event.target.value;
+    const currentLength = inputValue.length;
+  
+    if (currentLength >= maxLength) {
       event.preventDefault();
       return;
+    }
+  
+    if (event.target.formControlName === 'ownerContactNumber' && currentLength >= 10) {
+      event.preventDefault();
+      return;
+    }
   }
-  }
+
 
   goToBackPage(){
     this.alertController.create({
@@ -140,7 +156,7 @@ export class CreateOutletComponent  implements OnInit {
         {
           text: 'Ok',
           handler: async (data: any) => {
-            this.router.navigate(['/main/retailing/outlet-list', localStorage.getItem('beatId'), 'test dcc'])
+            this.router.navigate(['/main/retailing/outlet-list', localStorage.getItem('beatId')])
           }
         }
       ]

@@ -58,7 +58,7 @@
       </ion-list>
 
       <ion-item>
-        <ion-input type="number" (keypress)="limitInputLength($event)" labelPlacement="floating" formControlName="pin" >
+        <ion-input type="number" (keypress)="limitInputLength($event,6)" labelPlacement="floating" formControlName="pin" >
           <div slot="label">Pin Code </div>
         </ion-input>
       </ion-item>
@@ -90,7 +90,7 @@
       </ion-item>
 
       <ion-item>
-        <ion-input labelPlacement="floating" formControlName="ownerContactNumber">
+        <ion-input labelPlacement="floating" formControlName="ownerContactNumber"  (keypress)="limitInputLength($event,10)">
           <div slot="label">Phone No.<ion-text color="danger">*</ion-text></div>
         </ion-input>
       </ion-item> 
