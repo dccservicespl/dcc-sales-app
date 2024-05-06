@@ -35,6 +35,7 @@ export class BeginVisitMapComponent {
   distance: any;
   mapReady = false;
   procceedButton: boolean = false;
+  locationAccuracy: any;
 
   constructor(
     private attendanceService: AttendanceService,
@@ -97,6 +98,7 @@ export class BeginVisitMapComponent {
         enableHighAccuracy: true,
       });
       console.log('Current position:', this.coordinates?.coords);
+      this.locationAccuracy = this.coordinates?.coords;
       this.currLocLatitude = this.coordinates?.coords?.latitude;
       this.currLocLongitude = this.coordinates?.coords?.longitude;
 
@@ -383,6 +385,7 @@ export class BeginVisitMapComponent {
     //   this.ngAfterViewInit()
     // }
     // );
+    console.log("Button clicked");
     this.printCurrentPosition().then((res) => {
       this.createMap();
     });
