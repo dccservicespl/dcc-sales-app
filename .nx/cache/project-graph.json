@@ -1324,6 +1324,15 @@
         "hash": "sha512-NwL87VO9F1WY/EgvJZN9pIhjejq688k2fRW6XWNLVe3cgGE6nUb9J34KI68fhx3139cf2LVGPUYs+mwZC8esiQ=="
       }
     },
+    "npm:@capacitor/app": {
+      "type": "npm",
+      "name": "npm:@capacitor/app",
+      "data": {
+        "version": "6.0.0",
+        "packageName": "@capacitor/app",
+        "hash": "sha512-X5UGd90Jh5p9rmoPyMqFyFWqOypdJgVJhYcM5X1YyDVJJGzmJ5MuYv1+ajj5DW9Qyh+5a3th9WYptdGby8jidA=="
+      }
+    },
     "npm:@capacitor/cli": {
       "type": "npm",
       "name": "npm:@capacitor/cli",
@@ -12810,6 +12819,13 @@
     "npm:@capacitor/android": [
       {
         "source": "npm:@capacitor/android",
+        "target": "npm:@capacitor/core",
+        "type": "static"
+      }
+    ],
+    "npm:@capacitor/app": [
+      {
+        "source": "npm:@capacitor/app",
         "target": "npm:@capacitor/core",
         "type": "static"
       }

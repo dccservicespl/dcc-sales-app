@@ -275,9 +275,7 @@ export class OutletLocationComponent  implements OnInit {
     console.log('payload-->> ', this.routerState);
     
     const navigationExtras : NavigationExtras = {
-      state : {
-        user: this.routerState
-      }
+        state : this.routerState
     }
     this.router.navigate(['main/retailing/outlet/add-outlet/outlet-location/outlet-image'],navigationExtras)
   }

@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { CreateOutletComponent } from './create-outlet/create-outlet.component';
 import { OutletLocationComponent } from './outlet-location/outlet-location.component';
 import { OutletImageComponent } from './outlet-image/outlet-image.component';
+import { ReviewOutletComponent } from './review-outlet/review-outlet.component';
 
 const routes: Routes = [
   {
@@ -16,6 +17,10 @@ const routes: Routes = [
   {
     path: 'add-outlet/outlet-location/outlet-image',
     component: OutletImageComponent,
+  },
+  {
+    path: 'add-outlet/outlet-location/outlet-image/review',
+    component: ReviewOutletComponent,
   }
 
 ];

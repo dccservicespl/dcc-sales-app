@@ -3,7 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NavigationExtras, Router } from '@angular/router';
 import { RetailingService } from '../../service/retailing.service';
 import { map } from 'rxjs';
-import { Platform } from '@ionic/angular';
+import { AlertController, Platform } from '@ionic/angular';
 import { NavigationService } from 'src/app/shared/service/navigation.service';
 
 @Component({
@@ -19,11 +19,14 @@ export class CreateOutletComponent  implements OnInit {
   errMsgButton: string = '';
   errStatus: boolean = false;
   statesArr: any = [];
+  userDtl: any;
   constructor(private router: Router, private fb: FormBuilder,
     private retailingService: RetailingService,
     public navigation: NavigationService,
-    private platform: Platform) { 
+    private platform: Platform,
+    private alertController: AlertController) { 
 
+      this.userDtl = JSON.parse(localStorage.getItem('userDetails') || '');
       this.platform.backButton.subscribe(() => {
         console.log('Back Button Pressed!!!');
         
@@ -78,7 +81,7 @@ export class CreateOutletComponent  implements OnInit {
       outletName: ['', Validators.required],
       address: ['', Validators.required],
       city: [''],
-      state: ['', Validators.required],
+      regionName: ['', Validators.required],
       market: ['', Validators.required],
       pin: [''],
       ownerFullName: ['', Validators.required],
@@ -87,13 +90,19 @@ export class CreateOutletComponent  implements OnInit {
       gstNumber: [''],
       latitude: [''],
       longitude: [''],
-      outletType: ['', Validators.required],
-      outletCategory: ['']
+      outletTypeSo: ['', Validators.required],
+      outletCategorySo: ['', Validators.required],
+      beat: [+JSON.parse(localStorage.getItem('beatId') || '')],
+      companyZone: [''],
+      createdBy: [''],
+      outletImg: ['']
     })
   }
 
   goToMapPage(){
     const payload = this.outletForm.value;
+    payload.companyZone = this.userDtl?.zoneId;
+    payload.createdBy = this.userDtl?.userId;
     console.log('payload-->> ', payload);
     if(this.outletForm.valid){
       this.errStatus = false;
@@ -116,6 +125,29 @@ export class CreateOutletComponent  implements OnInit {
   }
   }
 
+  goToBackPage(){
+    this.alertController.create({
+      // header: 'Store Check-Out',
+      // subHeader: 'Enter information requested',
+      message: 'Are you sure Exit? Your Data will be lost!',
+      buttons: [
+        {
+          text: 'Cancel',
+          handler: (data: any) => {
+            console.log('Canceled', data);
+          }
+        },
+        {
+          text: 'Ok',
+          handler: async (data: any) => {
+            this.router.navigate(['/main/retailing/outlet-list', localStorage.getItem('beatId'), 'test dcc'])
+          }
+        }
+      ]
+    }).then((res:any) => {
+      res.present();
+    });
+  }
 
 
 }

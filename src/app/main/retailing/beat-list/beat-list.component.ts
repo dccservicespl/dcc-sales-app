@@ -96,6 +96,12 @@ export class BeatListComponent {
     });
   }
 
+  goToOutletsPage(beatId:any, beatName:any){
+
+    localStorage.setItem('beatId', beatId);
+    this.route.navigate(['/main/retailing/outlet-list/', beatId, beatName]);
+  }
+
   async presentToast(msg: any) {
     const toast = await this.toastController.create({
       message: `${msg}`,

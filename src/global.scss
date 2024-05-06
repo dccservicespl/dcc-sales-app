@@ -1055,6 +1055,18 @@ capacitor-google-map {
   height: auto;
 }
 
+.close-outline-button {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  --border-radius: 6px;
+  --background: #ef4444;
+  --background-hover: #dc2626;
+  height: 47px;
+  font-size: 14px;
+  width: 51px;
+}
+
 
 
 

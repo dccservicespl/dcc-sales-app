@@ -7,11 +7,12 @@ import { IonicModule } from '@ionic/angular';
 import { OutletLocationComponent } from './outlet-location/outlet-location.component';
 import { OutletImageComponent } from './outlet-image/outlet-image.component';
 import { SharedModule } from 'src/app/shared/shared.module';
+import { ReviewOutletComponent } from './review-outlet/review-outlet.component';
 
 
 
 @NgModule({
-  declarations: [CreateOutletComponent, OutletLocationComponent, OutletImageComponent],
+  declarations: [CreateOutletComponent, OutletLocationComponent, OutletImageComponent, ReviewOutletComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   imports: [
     CommonModule,

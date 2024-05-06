@@ -1,7 +1,7 @@
 <ion-header class="header-section">
   <ion-toolbar class="header-section-bg">
-    <ion-buttons slot="start" >
-      <ion-back-button > </ion-back-button>
+    <ion-buttons slot="start" (click)="goToBackPage()">
+      <ion-icon name="arrow-back-outline"></ion-icon>
       <ion-title>New Outlet Step 1 of 4</ion-title>
       <!-- New Outlet Step 1 of 4 
       {{navigation.pageTitle}}
@@ -51,7 +51,7 @@
       <ion-list>
         <ion-item>
           <ion-select aria-label="State" interface="action-sheet" placeholder="Select state"
-          formControlName="state">
+          formControlName="regionName">
             <ion-select-option *ngFor="let data of statesArr" value="{{data?.name}}">{{data.name}}</ion-select-option>
           </ion-select><ion-text color="danger">*</ion-text>
         </ion-item>
@@ -66,8 +66,8 @@
       <ion-list>
         <ion-item>
           <ion-select aria-label="Outlet Type" interface="action-sheet" placeholder="Select Outlet Type"
-          formControlName="outletType">
-            <ion-select-option *ngFor="let otType of outletTypeArr">{{otType?.fieldName}}</ion-select-option>
+          formControlName="outletTypeSo">
+            <ion-select-option *ngFor="let otType of outletTypeArr" [value]="otType?.id">{{otType?.fieldName}}</ion-select-option>
           </ion-select><ion-text color="danger">*</ion-text>
         </ion-item>
       </ion-list>
@@ -75,8 +75,8 @@
       <ion-list>
         <ion-item>
           <ion-select aria-label="Outlet Category" interface="action-sheet" placeholder="Select Outlet Category"
-          formControlName="outletCategory">
-          <ion-select-option *ngFor="let otCat of outletCatArr">{{otCat?.fieldName}}</ion-select-option>
+          formControlName="outletCategorySo">
+          <ion-select-option *ngFor="let otCat of outletCatArr" [value]="otCat?.id">{{otCat?.fieldName}}</ion-select-option>
         </ion-select><ion-text color="danger">*</ion-text>
         </ion-item>
       </ion-list>
