@@ -52,8 +52,8 @@
   <section class="footer-box-button">
   <ion-row>  
     <ion-col size="12"  >
-        <ion-button  *ngIf="!disableNextButt" expand="full" fill="clear" class="button5 color_box1" [routerLink]="['/main/attendance/add-attendance',outletId]"> Proceed Next </ion-button>
-        <ion-button  *ngIf="disableNextButt" expand="full" fill="clear" class="button5 color_box2" [disabled]="true"> Proceed Next </ion-button>
+        <ion-button  *ngIf="!disableNextButton" expand="full" fill="clear" class="button5 color_box1" [routerLink]="['/main/attendance/add-attendance',outletId]"> Proceed Next </ion-button>
+        <ion-button  *ngIf="disableNextButton" expand="full" fill="clear" class="button5 color_box2" [disabled]="true"> Proceed Next </ion-button>
         
     </ion-col>  
   </ion-row>

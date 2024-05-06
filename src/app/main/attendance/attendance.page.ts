@@ -28,15 +28,26 @@ export class AttendancePage implements AfterViewInit, OnDestroy{
   currLocLongitude: any;
   markerId!: string;
   circleMapId!: string[];
-  disableNextButt: boolean = true;
+  disableNextButton: boolean = true;
   distance: any;
   locationAccuracy: any;
+  outlet:any;
 
   mapReady = false;
-  outletName1 = this.activatedRoute.snapshot.params['outletName'];
-  outletId = this.activatedRoute.snapshot.params['id'];
-  outletLatitude1 = this.activatedRoute.snapshot.params['latitude'];
-  outletLongitude1 = this.activatedRoute.snapshot.params['longitude'];
+
+  outletName1:any
+  outletId:any
+  outletLatitude1:any
+  outletLongitude1:any
+
+  outletsArr: any;
+  customActionSheetOptions = {
+    header: 'Outlets',
+    subHeader: 'Select your outlet',
+  };
+  initialMapLoad: boolean = true;
+
+  outletName: any;
 
   constructor(
     private attendanceService: AttendanceService,
@@ -48,13 +59,10 @@ export class AttendancePage implements AfterViewInit, OnDestroy{
     private activatedRoute: ActivatedRoute
   ) {
     this.fetchOutlets();
+    this.outlet = JSON.parse(localStorage.getItem('outlet') || '');
   }
 
-  outletsArr: any;
-  customActionSheetOptions = {
-    header: 'Outlets',
-    subHeader: 'Select your outlet',
-  };
+ 
 
   @ViewChild('map') mapRef!: ElementRef;
   newMap!: GoogleMap;
@@ -63,9 +71,7 @@ export class AttendancePage implements AfterViewInit, OnDestroy{
     lng: 0,
   };
 
-  initialMapLoad: boolean = true;
-
-  outletName: any;
+ 
   // ngOnInit() {
   // }
   fetchOutlets() {
@@ -362,7 +368,7 @@ export class AttendancePage implements AfterViewInit, OnDestroy{
     if (stat) {
       this.createMap().then(() => {
         console.log('map is created!!!'), (this.mapReady = true);
-        this.disableNextButt = false;
+        this.disableNextButton = false;
       });
     }
   }
@@ -408,6 +414,11 @@ export class AttendancePage implements AfterViewInit, OnDestroy{
   ionViewDidEnter() {
     // this.fetchOutlets();
     this.checkCurrentLocation();
+  this.outletName1= this.outlet.outletName
+  this.outletLatitude1=this.outlet.latitude
+  this.outletId=this.outlet.id
+  this.outletLongitude1=this.outlet.longitude
+  
   }
   async requestGeoPermissions() {
     return await Geolocation.requestPermissions()
@@ -440,7 +451,7 @@ export class AttendancePage implements AfterViewInit, OnDestroy{
       console.log('map is creating for the second');
       this.createMap().then(() => {
         console.log('map is created!!!'), (this.mapReady = true);
-        this.disableNextButt = false;
+        this.disableNextButton = false;
       });
       // this.mapReady = true;
     }
@@ -490,10 +501,10 @@ export class AttendancePage implements AfterViewInit, OnDestroy{
 
     console.log("distance in meters", this.distance*1000);
     if(this.distance*1000>200){
-      this.disableNextButt = true;
+      this.disableNextButton = true;
     }
     else{
-      this. disableNextButt = false;
+      this. disableNextButton = false;
     }
   }
     

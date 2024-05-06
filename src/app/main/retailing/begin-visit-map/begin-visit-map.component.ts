@@ -29,13 +29,11 @@ export class BeginVisitMapComponent {
   markerId!: string;
   circleMapId!: string[];
   disableNextButt: boolean = true;
-  outletLatitude1 = this.activatedRoute.snapshot.params['latitude'];
-  outletLongitude1 = this.activatedRoute.snapshot.params['longitude'];
-  outletId = this.activatedRoute.snapshot.params['id'];
   distance: any;
   mapReady = false;
   procceedButton: boolean = false;
   locationAccuracy: any;
+  outlet:any
 
   constructor(
     private attendanceService: AttendanceService,
@@ -47,6 +45,7 @@ export class BeginVisitMapComponent {
     private activatedRoute: ActivatedRoute
   ) {
     this.fetchOutlets();
+    this.outlet = JSON.parse(localStorage.getItem('outlet') || '');
   }
 
   outletsArr: any;
@@ -72,7 +71,7 @@ export class BeginVisitMapComponent {
       next: (res: any) => {
         console.log(res);
         this.outletsArr = res.data?.assotiateOutletList;
-        this.handleChange(this.outletId);
+        this.handleChange(this.outlet.id);
       },
       error: (err: any) => {},
     });
@@ -83,9 +82,9 @@ export class BeginVisitMapComponent {
 
   async handleChange(event: any) {
     console.log(event);
-    this.outletName = 'DCC';
-    this.outletLatitude = 22.5708942;
-    this.outletLongitude = 88.4325026;
+    this.outletName = this.outlet.fullName;
+    this.outletLatitude = this.outlet.latitude;
+    this.outletLongitude = this.outlet.longitude;
 
     // this.outletLatitude = null;
     // this.outletLongitude = null;
@@ -451,15 +450,15 @@ export class BeginVisitMapComponent {
   }
 
   async checkCurrentLocation() {
-    console.log('outlet latitude', this.outletLatitude1);
-    console.log('outlet longitude', this.outletLongitude1);
+    console.log('outlet latitude', this.outlet.latitude);
+    console.log('outlet longitude', this.outlet.longitude);
 
     await this.printCurrentPosition();
     this.distance = this.checkDistance(
       this.currLocLatitude,
       this.currLocLongitude,
-      this.outletLatitude1,
-      this.outletLongitude1
+      this.outlet.latitude,
+      this.outlet.longitude
     );
 
     console.log('distance in meters', this.distance * 1000);
