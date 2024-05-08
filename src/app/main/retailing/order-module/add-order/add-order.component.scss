@@ -1,0 +1,17 @@
+.underline-row {
+    border-bottom: 1px solid #cccccc;
+    height: 50px;
+  }
+  .align-end {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .fixed-bottom {
+    position: fixed;
+    bottom: 5%;
+    width: 100%;
+    background-color: #ffffff; /* Optional: Add background color */
+    border-top: 1px solid #cccccc; /* Optional: Add border at the top */
+    padding: 10px; /* Optional: Add padding */
+  }

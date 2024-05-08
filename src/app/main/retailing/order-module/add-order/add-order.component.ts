@@ -37,6 +37,8 @@ export class AddOrderComponent implements OnInit {
   outlet: any;
   currentDate: string | null;
   currentMonth: number;
+  showFirstDiv: boolean = true;
+  showSecondDiv: boolean = false;
 
   constructor(
     private retailService: RetailingService,
@@ -755,6 +757,8 @@ export class AddOrderComponent implements OnInit {
         {
           text: 'Ok',
           handler: async (data: any) => {
+            this.showSecondDiv = false
+            this.showFirstDiv = true;
             this.router.navigate(['/main/retailing/distributor-list'])
           },
         },
@@ -763,4 +767,16 @@ export class AddOrderComponent implements OnInit {
       res.present();
     })
   }
+
+  onNextClick(){
+    if(this.totalQuantity<=0){
+      this.router.navigate(['/main/retailing/distributor-list'])
+    }
+    else{
+      this.showFirstDiv = false;
+      this.showSecondDiv = true;
+    }
+   
+  }
+
 }
