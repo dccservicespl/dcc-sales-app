@@ -1,7 +1,7 @@
 <ion-header class="header-section">
   <ion-toolbar class="header-section-bg">
     <ion-buttons slot="start">
-      <ion-back-button> </ion-back-button> 
+      <ion-back-button defaultHref="'/main/retailing/outlet-list/' + beatId"> </ion-back-button> 
       <ion-title><span>Outlet</span> </ion-title>
     </ion-buttons>
     <ion-text slot="end">
@@ -23,8 +23,9 @@
           </ion-thumbnail>
         </ion-col>
         <ion-col size="9" >
-          <h1 style="padding: 0 0 0px 10px;">Anukul Ladies Corner <br>
-          <b> 49-5, Karl Marx Sarani Rd, Babu Bazar, Khidirpur, Kolkata, West Bengal 700023</b>
+          <h1 style="padding: 0 0 0px 10px;">{{outlet.outletName}}<br>
+          <!-- <b> 49-5, Karl Marx Sarani Rd, Babu Bazar, Khidirpur, Kolkata, West Bengal 700023</b> -->
+          <b>{{outlet.address}}</b>
           </h1>
         </ion-col>
       </ion-row>

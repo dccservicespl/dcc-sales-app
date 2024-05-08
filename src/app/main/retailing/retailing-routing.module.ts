@@ -32,7 +32,7 @@ const routes: Routes = [
 
   },
   {
-    path:'outlet-dashboard/distributor-list',
+    path:'distributor-list',
     component: DistributorListComponent
 
   },

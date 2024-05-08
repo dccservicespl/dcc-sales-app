@@ -10,11 +10,13 @@ export class OutletDashboardComponent  {
 
   attendance:any
   outlet:any
+  beatId:any
 
   constructor(private route : Router,
     private activatedRoute : ActivatedRoute
   ) { 
     this.outlet = JSON.parse(localStorage.getItem('outlet') || '');
+    this.beatId = JSON.parse(localStorage.getItem('beatId') || '');
     
   }
 

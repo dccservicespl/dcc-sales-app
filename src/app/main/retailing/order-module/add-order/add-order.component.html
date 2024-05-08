@@ -1,7 +1,11 @@
 <ion-header class="header-section">
   <ion-toolbar class="header-section-bg">
-    <ion-buttons slot="start">
-      <ion-back-button> </ion-back-button>
+    <ion-buttons slot="start" *ngIf="totalQuantity<=0">
+      <ion-back-button  defaultHref="/main/retailing/distributor-list"> </ion-back-button>
+      <ion-title>Add Order </ion-title>     
+    </ion-buttons>
+    <ion-buttons *ngIf="totalQuantity>0" slot="start" slot="start" (click)="goToBackPage()">
+      <ion-icon name="arrow-back-outline"></ion-icon>
       <ion-title>Add Order </ion-title>     
     </ion-buttons>
 
@@ -286,8 +290,8 @@
           
           
 
-          <ion-button *ngIf="showSubmitButton" class="custombtn2" [disabled]="+totalQuantity < 1" (click)="savePurchase('Draft')" type="submit"  style="width: 100%;"> Save as Draft </ion-button>
-          <ion-button *ngIf="showSubmitButton" class="custombtn" [disabled]="+totalQuantity < 1" (click)="savePurchase('Submitted')" type="submit"  style="width: 100%;"> Submit </ion-button>
+          <!-- <ion-button *ngIf="showSubmitButton" class="custombtn2" [disabled]="+totalQuantity < 1" (click)="savePurchase('Draft')" type="submit"  style="width: 100%;"> Save as Draft </ion-button>
+          <ion-button *ngIf="showSubmitButton" class="custombtn" [disabled]="+totalQuantity < 1" (click)="savePurchase('Submitted')" type="submit"  style="width: 100%;"> Submit </ion-button> -->
        
       </div>
       </ion-content>
