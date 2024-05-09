@@ -194,11 +194,11 @@
   </div>
   <div *ngIf="showSecondDiv">
     
-    <ion-header>
+    <!-- <ion-header>
       <ion-toolbar>
         <ion-title style="text-align: center;">Order Summary<br></ion-title>
       </ion-toolbar>
-    </ion-header>
+    </ion-header> -->
     <ion-content [fullscreen]="true" class="ion-padding">
       <form [formGroup]="productForm" class="Purchase_box">
         <ng-container formArrayName="categories">
@@ -261,8 +261,12 @@
         </ng-container>
       </form>
     </ion-content>
+    
     <ion-content>
       <div class="fixed-bottom">
+        <ion-toolbar style="background-color:red;">
+          <ion-title style="text-align: center;">Order Summary<br></ion-title>
+        </ion-toolbar>
         <!-- Your content here -->
         <ion-row class="underline-row">
           <ion-col>
