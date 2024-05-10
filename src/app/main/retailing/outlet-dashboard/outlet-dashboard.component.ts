@@ -34,5 +34,8 @@ export class OutletDashboardComponent  {
   gotoBeginVisit(){
     this.route.navigate(['/main/retailing/outlet-dashboard/begin-visit-map',this.outlet.id]);
   }
+  goToOutletList(){
+    this.route.navigate(['/main/retailing/outlet-list',this.beatId]);
+  }
 
 }

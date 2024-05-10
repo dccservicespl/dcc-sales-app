@@ -27,9 +27,12 @@ export class CreateOutletComponent  implements OnInit {
     private alertController: AlertController) { 
 
       this.userDtl = JSON.parse(localStorage.getItem('userDetails') || '');
-      this.platform.backButton.subscribe(() => {
-        console.log('Back Button Pressed!!!');
+      // this.platform.backButton.subscribe(() => {
+      //   console.log('Back Button Pressed!!!');
         
+      // });
+      this.platform.backButton.subscribeWithPriority(10, () => {
+        this.goToBackPage();
       });
   }
 
@@ -40,7 +43,15 @@ export class CreateOutletComponent  implements OnInit {
     this.fetchOutletType()?.subscribe();
     this.fetchOutletCategory()?.subscribe();
     
+    
   }
+
+  // ngOnDestroy(){
+  //   //Called once, before the instance is destroyed.
+  //   //Add 'implements OnDestroy' to the class.
+  //   this.goToBackPage()
+    
+  // }
   fetchStatesArr() {
     this.statesArr = [];
     return this.retailingService.fetchStates()?.pipe(
@@ -141,7 +152,7 @@ export class CreateOutletComponent  implements OnInit {
   }
 
 
-  goToBackPage(){
+  async goToBackPage(){
     this.alertController.create({
       // header: 'Store Check-Out',
       // subHeader: 'Enter information requested',
@@ -163,6 +174,9 @@ export class CreateOutletComponent  implements OnInit {
     }).then((res:any) => {
       res.present();
     });
+  }
+  goback(){
+    this.goToBackPage()
   }
 
 

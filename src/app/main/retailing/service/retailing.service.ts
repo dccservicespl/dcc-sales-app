@@ -39,5 +39,7 @@ export class RetailingService {
     return this.client.get('https://api.countrystatecity.in/v1/countries/IN/states', {headers: {'X-Cscapi-Key': 'QzFMYlZtSmRMMVBRcGx4Mm12V2VqSTBXTEVKZFFpbkpTamdocndHaQ=='}});
   }
 
-  
+  fetchNoReasonCategory(id:any):Observable<Object> | undefined {
+    return this.httpService.get(`/api/so/fetchNoOrderReasonList?parent=${id}`);
+  } 
 }

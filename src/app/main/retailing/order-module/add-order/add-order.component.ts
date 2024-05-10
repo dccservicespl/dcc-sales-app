@@ -39,6 +39,7 @@ export class AddOrderComponent implements OnInit {
   currentMonth: number;
   showFirstDiv: boolean = true;
   showSecondDiv: boolean = false;
+  outlet1: any
 
   constructor(
     private retailService: RetailingService,
@@ -56,14 +57,19 @@ export class AddOrderComponent implements OnInit {
     this.currentDate = this.datePipe.transform(new Date(), 'yyyy-MM-dd');
 
     this.currentMonth = new Date().getMonth();
+    this.outlet1 = JSON.parse(localStorage.getItem('outlet') || '')
 
     // this.platform.backButton.subscribe(() => {
     //   console.log('Back button Pressed');
     // });
+    this.platform.backButton.subscribeWithPriority(10, () => {
+      this.goToBackPage();
+    });
   }
 
   message = '';
   name: any;
+
 
   cancel() {
     this.modal.dismiss(null, 'cancel');
@@ -82,10 +88,13 @@ export class AddOrderComponent implements OnInit {
     }
   }
   ngOnInit() {
+
     this.fetchProductList();
     this.createProductForm();
     this.addSubcategories();
     this.addProduct();
+   
+  
   }
 
   ionViewDidEnter() {
@@ -746,7 +755,7 @@ export class AddOrderComponent implements OnInit {
       });
   }
 
-  goToBackPage() {
+ async goToBackPage() {
     this.alertController.create({
       message: 'Are you sure Exit? Yout Data will be lost!',
       buttons: [
@@ -759,7 +768,7 @@ export class AddOrderComponent implements OnInit {
           handler: async (data: any) => {
             this.showSecondDiv = false
             this.showFirstDiv = true;
-            this.router.navigate(['/main/retailing/distributor-list'])
+            this.router.navigate(['/main/retailing/outlet-dashboard',this.outlet1.id])
           },
         },
       ],
@@ -768,9 +777,13 @@ export class AddOrderComponent implements OnInit {
     })
   }
 
+  goback(){
+    this.goToBackPage()
+  }
+
   onNextClick(){
     if(this.totalQuantity<=0){
-      this.router.navigate(['/main/retailing/distributor-list'])
+      this.router.navigate(['/main/retailing/order/no-orderReson'])
     }
     else{
       this.showFirstDiv = false;
