@@ -14,21 +14,67 @@
 </ion-header>
 
 <ion-content [fullscreen]="true" fullscreen class="body-section">
-  <!-- <div class="ion-container">
-
-
-  </div> -->
-
-  <div class="Tour-Plan-img">
-    <img src="assets/images/tour-plan.png" alt="">
-    
-    <div class="Tour-Plan">
-      <h1>No Tour Plan Created</h1>
-      <h2>Upload Tour Plan Clicking On Create New</h2>
+  <div class="ion-container">
+    <ng-container *ngIf="loaded">
+      <ion-list  class="card-section" *ngFor="let data of tourPlanList">
+        <ion-row  class="Beat-section" >
+          <ion-col size="10" (click)="gotoPlanDetail(data)">
+            <h2>Tour plan found for : <b>{{data?.tourPlanStartDate | date: 'MMM'}}</b> 
+              <span><ion-chip color="success">{{ data?.planStatus }}</ion-chip></span>
+            </h2>
+            
+            <h3>Tour plan date range: {{data?.tourPlanStartDate | date: 'dd-MMM-YY'}} - {{ data?.tourPlanEndDate | date: 'dd-MMM-YY'}}</h3>
+            <!-- <h3>Tour plan end date: {{}}</h3> -->
+          </ion-col>
+          <!-- <ion-col size="2">
+            
+          </ion-col> -->
+          <ion-col size="2" (click)="gotoPlanDetail(data)">
+            <div class="chevron-section">
+              <ion-icon name="chevron-forward-outline"></ion-icon>
+            </div>
+          </ion-col>
+  
+        </ion-row>
+  
+      </ion-list>
+  
+    </ng-container>
+  
+    <ng-container *ngIf="!loaded">
+      <ion-list
+        class="card-section"
+        [inset]="true"
+        *ngFor="let data of planListArr"
+      >
+        <ion-item [button]="true" [detail]="true" >
+          <ion-label  class="ion-text-nowrap">
+            <ion-col>
+              <h2>
+                <ion-skeleton-text style="width: 60%;"
+                  [animated]="true"
+                ></ion-skeleton-text>
+              </h2>
+            </ion-col>
+            
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ng-container>
+  
+    <div class="Tour-Plan-img">
+      <img src="assets/images/tour-plan.png" alt="">
+      
+      <div class="Tour-Plan" *ngIf="tourPlanList.length === 0">
+        <h1>No Tour Plan Created</h1>
+        <h2>Upload Tour Plan Clicking On Create New</h2>
+      </div>
+  
+  
     </div>
-
-
   </div>
+
+  
 
 </ion-content>
 
@@ -37,7 +83,8 @@
   <section class="footer-box-button">
     <ion-row>
       <ion-col size="12">
-        <ion-button fill="clear" class="button5 color_box10" [routerLink]="['/main/tourplan/create-tourplan']"> <ion-icon
+        <!-- [routerLink]="['/main/tourplan/create-tourplan']" -->
+        <ion-button fill="clear" (click)="gotToCreateTourPlan()" class="button5 color_box10" > <ion-icon
             name="add-circle-outline" ></ion-icon>&nbsp;Create New</ion-button>
       </ion-col>
     </ion-row>

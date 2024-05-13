@@ -6,17 +6,19 @@ import { MyTourplanComponent } from './my-tourplan/my-tourplan.component';
 import { ViewTourplanComponent } from './view-tourplan/view-tourplan.component';
 import { CreateTourplanComponent } from './create-tourplan/create-tourplan.component';
 import { IonicModule } from '@ionic/angular';
-import { FormsModule } from '@angular/forms';
-
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { CalendarModule } from 'primeng/calendar';
+import { EditTourplanComponent } from './edit-tourplan/edit-tourplan.component';
 
 @NgModule({
-  declarations: [MyTourplanComponent,ViewTourplanComponent,CreateTourplanComponent],
+  declarations: [MyTourplanComponent,ViewTourplanComponent,CreateTourplanComponent, EditTourplanComponent],
   imports: [
     CommonModule,
     TourplanRoutingModule,
     IonicModule,
     FormsModule,
-
+    ReactiveFormsModule,
+    CalendarModule
     
   ]
 })

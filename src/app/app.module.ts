@@ -15,11 +15,22 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ComponentsModule } from './components/components.module';
 import { DatePipe } from '@angular/common';
 import { MainLayoutComponent } from './layout/main-layout/main-layout.component';
+// import { CalendarModule } from 'ion2-calendar';
+
+
+// declare module "@angular/core" {
+//   interface ModuleWithProviders<T = any> {
+//     ngModule: Type<T>;
+//   }
+// }, CalendarModule.forRoot({
+//   doneLabel: 'Save',
+//   closeIcon: true
+// })
 
 @NgModule({
   declarations: [AppComponent,MainLayoutComponent],
   imports: [BrowserModule, IonicModule.forRoot(), AppRoutingModule,
-    HttpClientModule
+    HttpClientModule, BrowserAnimationsModule
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [
@@ -34,4 +45,6 @@ import { MainLayoutComponent } from './layout/main-layout/main-layout.component'
   ],
   bootstrap: [AppComponent],
 })
+
+
 export class AppModule {}

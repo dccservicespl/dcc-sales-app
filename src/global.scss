@@ -10,6 +10,10 @@
 @import "@ionic/angular/css/text-alignment.css";
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
+
+@import "primeng/resources/themes/lara-light-blue/theme.css";
+@import "primeng/resources/primeng.css";
+
 body {
   font-family: "Inter", sans-serif;
   font-size: 17px;
@@ -1065,6 +1069,32 @@ capacitor-google-map {
   height: 47px;
   font-size: 14px;
   width: 51px;
+}
+
+
+.p-datepicker-multiple-month .p-datepicker-group-container {
+  display: flex;
+  flex-direction: column;
+}
+
+
+.customer-badge2 {
+	font-size: 10px;
+	padding: 5px 10px;
+	border-radius: 10px;
+	width: auto;
+	display: inline-block;
+	text-align: center;
+	margin: 0 5px 0 0;
+}
+.store-visit {
+  background: #c8e6c9;
+  color: #256029;
+}
+
+.reqdtl {
+  background: #f913130d;
+  color: #832727;
 }
 
 
