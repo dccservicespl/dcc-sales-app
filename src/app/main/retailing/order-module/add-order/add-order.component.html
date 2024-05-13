@@ -1,7 +1,11 @@
 <ion-header class="header-section">
   <ion-toolbar class="header-section-bg">
-    <ion-buttons slot="start">
-      <ion-back-button> </ion-back-button>
+    <ion-buttons slot="start" *ngIf="totalQuantity<=0">
+      <ion-back-button  defaultHref="/main/retailing/distributor-list"> </ion-back-button>
+      <ion-title>Add Order </ion-title>     
+    </ion-buttons>
+    <ion-buttons *ngIf="totalQuantity>0" slot="start" slot="start" (click)="goToBackPage()">
+      <ion-icon name="arrow-back-outline"></ion-icon>
       <ion-title>Add Order </ion-title>     
     </ion-buttons>
 
@@ -24,7 +28,8 @@
 
 
 <ion-content [fullscreen]="true" fullscreen class="body-section">
-  <div class="ion-container">  
+
+  <div class="ion-container" *ngIf="showFirstDiv">  
 
     <section class="card-searchbar">
       <ion-searchbar placeholder="search" [(ngModel)]="searchTerm" animated="true" 
@@ -187,7 +192,114 @@
     </ion-row>
 
   </div>
- 
+  <div *ngIf="showSecondDiv">
+    
+    <!-- <ion-header>
+      <ion-toolbar>
+        <ion-title style="text-align: center;">Order Summary<br></ion-title>
+      </ion-toolbar>
+    </ion-header> -->
+    <ion-content [fullscreen]="true" class="ion-padding">
+      <form [formGroup]="productForm" class="Purchase_box">
+        <ng-container formArrayName="categories">
+          <div *ngFor="let category of categories.controls; let i=index" [formGroupName]="i">
+            <div>
+              <ng-container formArrayName="subcategories">
+                <div *ngFor="let subcategory of subcategories(i).controls; let j=index"  [formGroupName]="j">
+                  <ion-row class="Purchase_box1" *ngIf="+subcategory.value.totalPriceSub > 0">
+                    <ion-col >
+                      <p>{{subcategory.value.name}}<br> <font style="color:#3b3b3b;font-size: 12px;">{{category.value.name}}</font><br><span>{{subcategory.value.totalQuantitySub}} Pcs</span></p></ion-col>
+                    <ion-col><p style="text-align: right; padding:15px 0; margin: 0;"> ₹{{subcategory.value.totalPriceSub }}</p></ion-col>
+                  </ion-row>
+                  <ng-container formArrayName="products">
+                    <div *ngFor="let product of products(i,j).controls; let k=index"  [formGroupName]="k">
+                      <div *ngIf="+product.value.quantity > 0 || !product.value.isEdit">
+                        <ion-row class="Purchase_box2">
+                          <ion-col><p>{{product.value.productName + '-' + product.value.size + product.value.unit}}</p></ion-col>
+                          <ion-col><p style="text-align: right; padding:3px 0; font-size: 20px;">
+                          </p></ion-col>
+                        </ion-row>
+            
+                        <ion-row class="Purchase_box2">
+                          <ion-col>
+                            
+                            <table style="width: 100%;">
+                              <tbody>
+                                <tr>
+                                  <td width="50"><strong>MRP (₹)</strong></td>
+                                  <td width="50"></td>
+                                  <td width="50" align="center"><strong>PCS</strong></td>
+                                  <td width="50"></td>
+                                  <td width="50"></td>
+                                </tr>
+                                <tr>
+                                  <td align="left"> {{product.value.productMRP}}</td>
+                                  <td align="center">X</td>
+                                  <td align="center"><div class="custom-ion-input">
+                                    <ion-input [ngClass]=" !product.value.isEdit ? 'makeEdit' : ''" 
+                                    formControlName="quantity" (keyup)="quantityCalculation(k, j, i, '')" 
+                                    [readonly]="product.value.isEdit" inputmode="numeric" maxlength="3"></ion-input></div>
+                                  </td>
+                                  <td align="center">=</td>
+                                  <td align="right">{{product.value.totalPriceProduct}}</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                        
+                          </ion-col>
+                        
+                  
+                        </ion-row>
+                      </div>
+                    </div>
+                  </ng-container>
+                </div>
+              </ng-container>
+  
+            </div>
+          </div>
+        </ng-container>
+      </form>
+    </ion-content>
+    
+    <ion-content>
+      <div class="fixed-bottom">
+        <ion-toolbar style="background-color:red;">
+          <ion-title style="text-align: center;">Order Summary<br></ion-title>
+        </ion-toolbar>
+        <!-- Your content here -->
+        <ion-row class="underline-row">
+          <ion-col>
+            <p>TOTAL</p>
+          </ion-col>
+          <ion-col>
+            <p class="align-end">₹{{grandTotal}}</p>
+          </ion-col>
+        </ion-row>
+        <ion-row class="underline-row">
+          <ion-col>
+            <p>NET AMOUNT</p>
+          </ion-col>
+          <ion-col>
+            <p class="align-end">₹{{grandTotal}}</p>
+          </ion-col>
+        </ion-row>
+        <ion-row class="underline-row">
+          <ion-col>
+            <p>PAYABLE AMOUNT</p>
+          </ion-col>
+          <ion-col>
+            <p class="align-end">₹{{grandTotal}}</p>
+          </ion-col>
+        </ion-row>
+      </div>
+    </ion-content>
+    <!-- <ion-content>
+      <h1>HEading</h1>
+    </ion-content> -->
+
+
+  </div>
 </ion-content>
 
   <ion-modal [trigger]="targetEvent" (willDismiss)="onWillDismiss($event)" class="ion-padding">
@@ -286,13 +398,16 @@
           
           
 
-          <ion-button *ngIf="showSubmitButton" class="custombtn2" [disabled]="+totalQuantity < 1" (click)="savePurchase('Draft')" type="submit"  style="width: 100%;"> Save as Draft </ion-button>
-          <ion-button *ngIf="showSubmitButton" class="custombtn" [disabled]="+totalQuantity < 1" (click)="savePurchase('Submitted')" type="submit"  style="width: 100%;"> Submit </ion-button>
+          <!-- <ion-button *ngIf="showSubmitButton" class="custombtn2" [disabled]="+totalQuantity < 1" (click)="savePurchase('Draft')" type="submit"  style="width: 100%;"> Save as Draft </ion-button>
+          <ion-button *ngIf="showSubmitButton" class="custombtn" [disabled]="+totalQuantity < 1" (click)="savePurchase('Submitted')" type="submit"  style="width: 100%;"> Submit </ion-button> -->
        
       </div>
       </ion-content>
     </ng-template>
   </ion-modal>
+
+
+
 
   <footer class="footer-section">
    
@@ -300,9 +415,9 @@
     <section class="footer-box-button">
     <ion-row>  
       <ion-col size="12" >
-          <ion-button expand="full" fill="clear" class="button5 color_box1"
-          [routerLink]="['/main/retailing/outlet-dashboard/distributor-list']"> Next </ion-button>
-   
+          <!-- <ion-button expand="full" fill="clear" class="button5 color_box1"
+          [routerLink]="['/main/retailing/outlet-dashboard/distributor-list']"> Next </ion-button> -->
+          <ion-button expand="full" fill="clear" class="button5 color_box1" (click)="onNextClick()"> Next </ion-button>
           
       </ion-col>  
     </ion-row>

@@ -1,7 +1,7 @@
 <ion-header class="header-section">
   <ion-toolbar class="header-section-bg">
     <ion-buttons slot="start">
-      <ion-back-button> </ion-back-button>
+      <ion-back-button></ion-back-button>
       <ion-title>Location Check</ion-title>
     </ion-buttons>
     <ion-text slot="end">
@@ -44,10 +44,10 @@
   <ion-row>  
     <ion-col size="12" >
         <ion-button *ngIf="!procceedButton" expand="full" fill="clear" class="button5 color_box1"
-        [routerLink]="['/main/retailing/outlet-dashboard/distributor-list']"> Proceed </ion-button>
+        [routerLink]="['/main/retailing/distributor-list']"> Proceed </ion-button>
         <!-- <ion-button expand="full" fill="clear" class="button5 color_box9"> Proceed </ion-button> -->
         <ion-button  *ngIf="procceedButton" expand="full" fill="clear" class="button5 color_box9"
-        [routerLink]="['/main/retailing/outlet-dashboard/distributor-list']"> Proceed to OVC </ion-button>
+        [routerLink]="['/main/retailing/distributor-list']"> Proceed to OVC </ion-button>
     </ion-col>  
   </ion-row>
 </section>

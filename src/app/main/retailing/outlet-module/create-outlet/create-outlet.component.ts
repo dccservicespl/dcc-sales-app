@@ -27,9 +27,12 @@ export class CreateOutletComponent  implements OnInit {
     private alertController: AlertController) { 
 
       this.userDtl = JSON.parse(localStorage.getItem('userDetails') || '');
-      this.platform.backButton.subscribe(() => {
-        console.log('Back Button Pressed!!!');
+      // this.platform.backButton.subscribe(() => {
+      //   console.log('Back Button Pressed!!!');
         
+      // });
+      this.platform.backButton.subscribeWithPriority(10, () => {
+        this.goToBackPage();
       });
   }
 
@@ -40,7 +43,15 @@ export class CreateOutletComponent  implements OnInit {
     this.fetchOutletType()?.subscribe();
     this.fetchOutletCategory()?.subscribe();
     
+    
   }
+
+  // ngOnDestroy(){
+  //   //Called once, before the instance is destroyed.
+  //   //Add 'implements OnDestroy' to the class.
+  //   this.goToBackPage()
+    
+  // }
   fetchStatesArr() {
     this.statesArr = [];
     return this.retailingService.fetchStates()?.pipe(
@@ -86,7 +97,7 @@ export class CreateOutletComponent  implements OnInit {
       pin: [''],
       ownerFullName: ['', Validators.required],
       ownerContactNumber: ['', Validators.required],
-      ownerEmail: [''],
+      ownerEmail: ['',Validators.email],
       gstNumber: [''],
       latitude: [''],
       longitude: [''],
@@ -118,14 +129,30 @@ export class CreateOutletComponent  implements OnInit {
     
   }
 
-  limitInputLength(event:any){
-    if(event.target.value.length>=6) {
+  // limitInputLength(event:any){
+  //   if(event.target.value.length>=6) {
+  //     event.preventDefault();
+  //     return;
+  // }
+  // }
+
+  limitInputLength(event: any, maxLength: number): void {
+    const inputValue = event.target.value;
+    const currentLength = inputValue.length;
+  
+    if (currentLength >= maxLength) {
       event.preventDefault();
       return;
-  }
+    }
+  
+    if (event.target.formControlName === 'ownerContactNumber' && currentLength >= 10) {
+      event.preventDefault();
+      return;
+    }
   }
 
-  goToBackPage(){
+
+  async goToBackPage(){
     this.alertController.create({
       // header: 'Store Check-Out',
       // subHeader: 'Enter information requested',
@@ -140,13 +167,16 @@ export class CreateOutletComponent  implements OnInit {
         {
           text: 'Ok',
           handler: async (data: any) => {
-            this.router.navigate(['/main/retailing/outlet-list', localStorage.getItem('beatId'), 'test dcc'])
+            this.router.navigate(['/main/retailing/outlet-list', localStorage.getItem('beatId')])
           }
         }
       ]
     }).then((res:any) => {
       res.present();
     });
+  }
+  goback(){
+    this.goToBackPage()
   }
 
 

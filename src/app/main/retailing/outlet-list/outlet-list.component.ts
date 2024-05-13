@@ -17,10 +17,7 @@ export class OutletListComponent {
     private outletDetailService: OutletDetailService
   ) {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
-  }
-
-  goToOutletDashboard(){
-    this.route.navigate(['main/retailing/outlet-dashboard']);
+    this.beat=JSON.parse(localStorage.getItem('beat') || '');
   }
 
   beatId: any;
@@ -29,18 +26,30 @@ export class OutletListComponent {
   outletListArr = new Array(10);
   loaded = false;
   searchText:any
-  beatName = this.activateRoute.snapshot.params['beatName'];
+  beat:any;
+  beatName:any
+
+  goToOutletDashboard(){
+
+
+    this.route.navigate(['main/retailing/outlet-dashboard']);
+  }
+
+  
 
 
   ionViewDidEnter() {
     this.calloutletList()?.subscribe({});
+    this.beatName = this.beat.name
+    
     // this. outletDetailService.updateDataList(this.outletList);
   }
 
   gotoOutletDetail(outlet: any) {
     this.outletDetailService.updateDataList(outlet);
+    localStorage.setItem('outlet',JSON.stringify(outlet));
     console.log("outlet id--->",outlet.id);
-    this.route.navigate(['/main/retailing/outlet-dashboard', outlet.id, outlet.outletName, outlet.latitude, outlet.longitude]);
+    this.route.navigate(['/main/retailing/outlet-dashboard', outlet.id]);
   }
   
 

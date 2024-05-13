@@ -10,7 +10,7 @@ const routes: Routes = [
 
   },
   {
-    path:':id/:outletName/:latitude/:longitude',
+    path:'',
     component:AttendancePage
   }
 ];

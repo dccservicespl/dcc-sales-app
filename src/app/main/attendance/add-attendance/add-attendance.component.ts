@@ -33,7 +33,10 @@ export class AddAttendanceComponent implements OnInit {
     private datePipe: DatePipe,
     private router: Router,
    
-  ) {}
+  ) {
+    this.outlet = JSON.parse(localStorage.getItem('outlet') || '');
+    this.date = this.datePipe.transform(this.date, 'yyyy-MM-dd');
+  }
 
   outlet: any;
   formData!: FormData;
@@ -42,10 +45,12 @@ export class AddAttendanceComponent implements OnInit {
   cameraActive = false;
   capturedSnapURL!: string;
   outletList:any;
+  outletId:any
+  date: any = new Date();
 
   ngOnInit() {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
-    this.outlet = this.activatedRoute.snapshot.params['id'];
+    this.outletId = this.outlet.id
     console.log(this.outlet);
     this.outletDetailService.getDataList().subscribe(data=>{
       this.outletList=data;
@@ -78,15 +83,15 @@ export class AddAttendanceComponent implements OnInit {
     this.formData.append('selfie', imageFile);
     // this.formData.append('selfie', new File([this.base64toBlob(event)], `attandanceimg.png` , { type: 'png' }));
     this.formData.append('activityType', 'store_login');
-    this.formData.append('outlet', this.outletList.id);
+    this.formData.append('outlet', this.outlet.id);
     this.formData.append('createdBy', this.userDetails?.userId);
 
     try {
       if (
-        this.outletList.outletLat != '' && this.outletList.outletLong != ''
+        this.outlet.latitude!= '' && this.outlet.longitude != ''
       ) {
-        this.formData.append('lat',  this.outletList.outletLat|| '');
-        this.formData.append('lon', this.outletList.outletLong || '');
+        this.formData.append('lat',  this.outlet.latitude|| '');
+        this.formData.append('lon', this.outlet.longitude || '');
       }
       // console.log('this.formData-->> ', this.formData);
       this.formData.forEach((res: any) => {
@@ -98,6 +103,14 @@ export class AddAttendanceComponent implements OnInit {
   }
 
   saveStoreCheckIn() {
+
+    const attendance = {
+      date: this.date,
+      attendance: true
+    };
+    localStorage.setItem('attendance', JSON.stringify(attendance));
+    
+    this.router.navigate(['/main/retailing/outlet-dashboard',this.outlet.id])
     // console.log('saveStoreCheckIn----->>>>>>', this.formData);
     // if (this.formData != undefined) {
     //   this.loadingController

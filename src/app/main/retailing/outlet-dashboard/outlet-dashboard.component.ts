@@ -8,28 +8,34 @@ import { ActivatedRoute, Router } from '@angular/router';
 })
 export class OutletDashboardComponent  {
 
+  attendance:any
+  outlet:any
+  beatId:any
+
   constructor(private route : Router,
     private activatedRoute : ActivatedRoute
-  ) { }
+  ) { 
+    this.outlet = JSON.parse(localStorage.getItem('outlet') || '');
+    this.beatId = JSON.parse(localStorage.getItem('beatId') || '');
+    
+  }
 
-  outletId = this.activatedRoute.snapshot.params['id'];
-  outletName = this.activatedRoute.snapshot.params['outletName'];
-  latitude = this.activatedRoute.snapshot.params['latitude'];
-  longitude = this.activatedRoute.snapshot.params['longitude'];
 
+  ionViewDidEnter(){
+    this.attendance = JSON.parse(localStorage.getItem('attendance') || 'false');
+    console.log("Currecnt attendance:", this.attendance);
+    
+  }
   gotoAttendance(){
-    console.log("latitude ", this.latitude);
-    console.log("longitude ", this.longitude);
-    console.log("outletId ", this.outletId);
-    console.log("outletName ", this.outletName);
-    
-    
-    this.route.navigate(['/main/attendance',this.outletId,this.outletName,this.latitude,this.longitude]);
+    this.route.navigate(['/main/attendance']);
 
   }
 
   gotoBeginVisit(){
-    this.route.navigate(['/main/retailing/outlet-dashboard/begin-visit-map',this.outletId,this.outletName,this.latitude,this.longitude]);
+    this.route.navigate(['/main/retailing/outlet-dashboard/begin-visit-map',this.outlet.id]);
+  }
+  goToOutletList(){
+    this.route.navigate(['/main/retailing/outlet-list',this.beatId]);
   }
 
 }

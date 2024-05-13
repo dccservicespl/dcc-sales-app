@@ -1,7 +1,7 @@
 <ion-header class="header-section">
   <ion-toolbar class="header-section-bg">
     <ion-buttons slot="start">
-      <ion-back-button> </ion-back-button> 
+      <ion-back-button (click)="goToOutletList()"> </ion-back-button> 
       <ion-title><span>Outlet</span> </ion-title>
     </ion-buttons>
     <ion-text slot="end">
@@ -23,8 +23,9 @@
           </ion-thumbnail>
         </ion-col>
         <ion-col size="9" >
-          <h1 style="padding: 0 0 0px 10px;">Anukul Ladies Corner <br>
-          <b> 49-5, Karl Marx Sarani Rd, Babu Bazar, Khidirpur, Kolkata, West Bengal 700023</b>
+          <h1 style="padding: 0 0 0px 10px;">{{outlet.outletName}}<br>
+          <!-- <b> 49-5, Karl Marx Sarani Rd, Babu Bazar, Khidirpur, Kolkata, West Bengal 700023</b> -->
+          <b>{{outlet.address}}</b>
           </h1>
         </ion-col>
       </ion-row>
@@ -158,7 +159,7 @@
   <section class="footer-box-button">
   <ion-row>  
     <ion-col size="12" >
-        <ion-button fill="clear" class="button5 color_box1" (click)="gotoAttendance()"> 
+        <ion-button *ngIf="attendance === false" fill="clear" class="button5 color_box1" (click)="gotoAttendance()"> 
         <ion-icon name="finger-print-outline"></ion-icon>&nbsp;Attendance Now</ion-button>
     </ion-col>  
   </ion-row>
