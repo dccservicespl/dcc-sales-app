@@ -289,16 +289,16 @@ export class EditTourplanComponent  implements OnInit {
     })
     if(activity?.tourPlanActivityName === 'Retailing'){
       this.openBeatListModal = true;
-      this.modalController.dismiss('open-modal'+index);
+      this.modalController.dismiss('open-modal-edit'+index);
       // this.modalController.create({});
       this.displayBeatModal = index;
-      this.beatModal = 'open-modal-beat'+index;
+      this.beatModal = 'open-modal-beat-edit'+index;
     }else if(+activity?.id === +8){
       this.displaySrUserModal = index;
-      this.modalController.dismiss('open-modal'+index);
+      this.modalController.dismiss('open-modal-edit'+index);
     }else{
       this.displayRemarksModal = index;
-      this.modalController.dismiss('open-modal'+index);
+      this.modalController.dismiss('open-modal-edit'+index);
     }
   }
 
@@ -310,7 +310,7 @@ export class EditTourplanComponent  implements OnInit {
       (this.tourPlanDtlVo.at(index).get('planDetails')?.value != '' 
        && this.tourPlanDtlVo.at(index).get('userSelected')?.value) ? this.tourPlanDtlVo.at(index).get('planDetails')?.value + ' - '+ beat?.beatName : beat?.beatName
     });
-    this.modalController.dismiss('open-modal'+index);
+    this.modalController.dismiss('open-modal-edit'+index);
     this.modalController.dismiss('beat-modal'+index);
     this.displayBeatModal = '';
   }
@@ -318,7 +318,7 @@ export class EditTourplanComponent  implements OnInit {
   // @Output() exit: EventEmitter<any> = new EventEmitter();
   activityReason = ''
   submitReason(index:any, comments:any){
-    this.modalController.dismiss('open-modal'+index);
+    this.modalController.dismiss('open-modal-edit'+index);
     this.tourPlanDtlVo.at(index).patchValue({
       planDetails: comments,
       userSelected: false,
@@ -327,7 +327,7 @@ export class EditTourplanComponent  implements OnInit {
     });
     this.activityReason = '';
     
-    // this.modalController.dismiss('open-modal'+index);
+    // this.modalController.dismiss('open-modal-edit'+index);
     // this.exit.emit(true)
   }
 
@@ -338,11 +338,11 @@ export class EditTourplanComponent  implements OnInit {
       joinWorkUserId: {id: user?.id}
     });
 
-    this.modalController.dismiss('open-modal'+index);
-    this.modalController.dismiss('modal-sr-user'+index);
+    this.modalController.dismiss('open-modal-edit'+index);
+    this.modalController.dismiss('modal-sr-user-edit'+index);
     this.displaySrUserModal = '';
     this.displayBeatModal = index;
-    this.beatModal = 'open-modal-beat'+index;
+    this.beatModal = 'open-modal-beat-edit'+index;
   }
 
 

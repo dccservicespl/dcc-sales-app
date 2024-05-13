@@ -38,11 +38,11 @@
           <section  class="card-section-tour" >
             <ion-row  class="Beat-section">
               <ion-col size="4" class="tour">
-                  <ion-button id="{{'open-modal' + i}}" expand="block" class="button3"
+                  <ion-button id="{{'open-modal-edit' + i}}" expand="block" class="button3"
                   >{{tourPlan.value?.tourPlanActivityName}}</ion-button>
                   <!-- <ion-input class="button3" placeholder="Activity" formControlName="tourPlanActivityName" 
-                  id="{{'open-modal' + i}}" [readonly]="true" ></ion-input> -->
-                  <ion-modal #modal trigger="{{'open-modal' + i}}" [initialBreakpoint]="1" [breakpoints]="[0, 1]">
+                  id="{{'open-modal-edit' + i}}" [readonly]="true" ></ion-input> -->
+                  <ion-modal #modal trigger="{{'open-modal-edit' + i}}" [initialBreakpoint]="1" [breakpoints]="[0, 1]">
                     <ng-template>
                       <ion-header>
                         <ion-toolbar>
