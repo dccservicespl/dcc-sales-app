@@ -492,20 +492,19 @@ body {
   font-weight: 400;
 }
 .Plan-Details-section .button3 {
-  width: 100%;
-  --background: transparent;
-  color: #0d0233;
-  --box-shadow: none;
-  padding: 7px !important;
-  margin: 0 auto;
-  text-transform: unset;
-  font-size: 14px;
-  font-weight: 400;
+	width: 75px;
+	--background: transparent;
+	color: #0d0233;
+	--box-shadow: none;
+	padding: 0px;
+	margin: 0 auto;
+	text-transform: unset;
+	font-size: 11px;
+	font-weight: 300;
 }
 
 .Plan-Details-section .card-section {
 	box-shadow: none;
-	padding: 10px 0 !important;
 }
 
 .button4 {
@@ -517,6 +516,52 @@ body {
   text-transform: unset;
   font-weight: 400;
 }
+
+
+
+.card-datebar .p-calendar {
+	width: 100%;
+}
+
+
+.card-datebar .ng-trigger.ng-trigger-overlayAnimation {
+top: 0 !important;
+}
+
+
+.tourPlan_box1, .tourPlan_box2 {
+	padding: 5px;
+	margin: 0;
+	border: 1px solid #b9b9b9;
+	height: 37px;
+	border-radius: 5px;
+	font-size: 12px;
+	font-weight: 400;
+	align-items: center;
+	display: inline-flex;
+	background: #e8e7ea;
+  position: relative;
+}
+
+
+
+
+
+.tourPlan_box2{
+  width: 100%;
+} 
+
+.tourPlan_box2 textarea {
+	font-weight: 300 !important;
+	padding: 8px !important;
+}
+
+.Plan-Details-box .button5{
+  width: 100%;
+  color: #ffffff;
+}
+
+
 .color_box1 {
   background: #8cc844 !important;
 }
@@ -640,6 +685,18 @@ body {
   line-height: 35px;
   font-size: 15px;
 }
+
+.Beat-section h2 span.Tour1 .md{
+  padding: 0 10px;
+}
+
+
+
+
+
+
+
+
 .LastOrder .Beat-section {
   border-bottom: 1px solid #e6e5e5;
   padding: 5px;
@@ -1096,6 +1153,8 @@ capacitor-google-map {
   background: #f913130d;
   color: #832727;
 }
+
+
 
 
 
