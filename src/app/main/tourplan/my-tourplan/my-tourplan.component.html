@@ -19,7 +19,7 @@
       <ion-list  class="card-section" *ngFor="let data of tourPlanList">
         <ion-row  class="Beat-section" >
           <ion-col size="10" (click)="gotoPlanDetail(data)">
-            <h2>Tour plan found for : <br> <b>{{data?.tourPlanStartDate | date: 'MMM'}}</b> &nbsp;
+            <h2 style="font-size: 12px;">Tour plan found for : <b>{{data?.tourPlanStartDate | date: 'MMM'}}</b> &nbsp;
               <span class="Tour1"><ion-chip color="success">{{ data?.planStatus }}</ion-chip></span>
             </h2>
             
