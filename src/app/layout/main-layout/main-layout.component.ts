@@ -18,6 +18,18 @@ export class MainLayoutComponent {
       url: '/main/tourplan/my-tourplan',
       icon: 'bookmark',
       image: 'bookmarks-outline.svg',
+    },
+    {
+      title: "Today's Activity",
+      url: '/main/users/todaysActivity',
+      icon: 'bookmark',
+      image: 'bookmarks-outline.svg',
+    },
+    {
+      title: 'Timeline',
+      url: '/main/users/timeline',
+      icon: 'bookmark',
+      image: 'bookmarks-outline.svg',
     }
 
     

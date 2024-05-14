@@ -22,6 +22,9 @@ const routes: Routes = [
       },
       {
         path:'officialWork', loadChildren:()=>import('./official-work/official-work.module').then(m=>m.OfficialWorkModule)
+      },
+      {
+        path:'users',loadChildren:()=>import('./users/users.module').then(m=>m.UsersModule)
       }
     ]
   }

@@ -1,0 +1,88 @@
+<ion-header class="header-section">
+  <ion-toolbar class="header-section-bg">
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+      <ion-title>Office Reason Works </ion-title>
+    </ion-buttons>
+    <ion-text slot="end">
+      <!-- <ion-button class="button3"  expand="block">
+        <ion-icon name="add-circle-outline"></ion-icon>&nbsp;
+        Create Beat
+        </ion-button> -->
+    </ion-text>
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content fullscreen class="body-section">
+  <div class="ion-container"> 
+
+      <div class="date_box">
+          <ion-row>
+            <ion-col>
+
+                <div class="date_box_icon">
+                  <ion-input  placeholder="Select Date" id="actdate" style="color: #423851;" >
+                    <ion-icon name="calendar-outline" size="large" slot="end"></ion-icon>
+                  </ion-input>
+                </div>
+            
+                <ion-popover trigger="actdate" class="date_box_date">
+                  <ng-template>
+                    <ion-datetime presentation="date"></ion-datetime>
+                  </ng-template>
+                </ion-popover>
+
+
+            </ion-col>
+          </ion-row>
+      </div>
+      
+      <div class="timeline">
+        <div>
+          <div class="container">
+            <div class="card-section">
+              <ion-grid>
+                <ion-row>
+                  <ion-col>
+
+                    <div class="thumbnail_img">
+                        <img alt="BA Attendance"/>
+                    </div>
+
+                    <h2>Add Order</h2>                  
+                    <p>15:30</p>
+
+                    <div>
+                      <h3>$43232</h3>
+                    </div>
+                    
+                  </ion-col>
+          
+                
+                  
+                  </ion-row>
+                <ion-row>
+                  
+                  
+                </ion-row>
+              </ion-grid>
+
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="Invoice-sale-box">
+        <ion-row>
+          <ion-col>
+            <ion-item>
+              <ion-label style="text-align: center"
+                >Activity not found for this Date</ion-label
+              >
+            </ion-item>
+          </ion-col>
+        </ion-row>
+      </div>
+
+  </div>
+</ion-content>
