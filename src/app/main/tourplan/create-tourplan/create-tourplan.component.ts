@@ -18,8 +18,8 @@ export class CreateTourplanComponent implements OnInit{
   minDate:Date | undefined;
   maxDate:Date | undefined;
 
-  selectedMinDate:any;
-  selectedMaxDate:any;
+  selectedMinDate:any = null;
+  selectedMaxDate:any = null;
   rangeDates !: Date[];
 
   tourForm !: FormGroup;
@@ -56,6 +56,8 @@ export class CreateTourplanComponent implements OnInit{
     this.rangeDates = [];
     this.tourForm.reset();
     this.presentingElement = document.querySelector('.ion-page');
+    this.selectedMaxDate = null;
+    this.selectedMinDate = null;
   }
 
 
