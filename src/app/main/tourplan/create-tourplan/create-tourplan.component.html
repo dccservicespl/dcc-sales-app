@@ -52,12 +52,12 @@
   <section class="calendar_box" *ngIf="!displayDateInput">
     <ion-row>
       <ion-col size="5">
-      <label style="color: #8cc844;">Start Date</label>
+      <label style="color: #666;">Start Date</label>
       <div class="card-searchbar">{{selectedMinDate | date: 'EEE, dd-MMM-YYYY'}}</div>  
       </ion-col>
-      <ion-col size="2" style="text-align: center; margin: 30px auto 0; padding: 0; font-size: 25px;"><ion-icon name="repeat-outline"></ion-icon></ion-col>
+      <ion-col size="2" style="text-align: center; margin: 30px auto 0; padding: 0; font-size: 25px; color:#666;"><ion-icon name="repeat-outline"></ion-icon></ion-col>
       <ion-col size="5">
-      <label style="color: #742a81;">End Date</label>
+      <label style="color: #666;">End Date</label>
       <div class="card-searchbar">{{selectedMaxDate | date: 'EEE, dd-MMM-YYYY'}}</div>         
       </ion-col>
     </ion-row>

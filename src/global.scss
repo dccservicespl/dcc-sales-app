@@ -547,14 +547,26 @@ top: 0 !important;
 
 
 
-.tourPlan_box2{
-  width: 100%;
-} 
+.tourPlan_box2 {
+	width: 98%;
+	margin-left: 5px;
+}
 
 .tourPlan_box2 textarea {
 	font-weight: 300 !important;
 	padding: 8px !important;
 }
+
+
+.tourPlan_box2 .native-textarea.sc-ion-textarea-md {
+	margin-top: 13px;
+}
+
+
+
+
+
+
 
 .Plan-Details-box .button5{
   width: 100%;
@@ -636,6 +648,23 @@ top: 0 !important;
   padding: 0;
   margin: 0 auto;
 }
+
+.card-section2{
+  position: relative;
+  padding: 0 0 5px 0;
+  margin: 0 0 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+
+
+
+
+
+
+
+
+
 .Beat-section {
   position: relative;
   cursor: pointer;
@@ -691,9 +720,10 @@ top: 0 !important;
 }
 
 
-
-
-
+.modal-sheet .header-md {
+  box-shadow: none !important;
+  border-bottom: 1px solid #d8d8d8;
+}
 
 
 
@@ -1012,7 +1042,7 @@ font-weight: 400;
 .calendar_box .card-searchbar {
 	font-size: 13px;
 	font-weight: 300;
-	background: #e8e7ea;
+	background: #ffffff;
 	padding: 8px 5px;
 	border-radius: 5px !important;
 	margin: 5px 0 0 0;
@@ -1022,9 +1052,9 @@ font-weight: 400;
 
 .Plan-Details-section {
 	position: relative;
-	padding: 0;
-	margin: 0 0 20px 0;
-  border-bottom: 1px solid var(--ion-color-step-150, #d7d8da);
+	padding: 0 0 5px 0;
+	margin: 0 0 10px 0;
+	border-bottom: 1px solid #eee;
 }
 
 .Plan-Details-section h2 {
