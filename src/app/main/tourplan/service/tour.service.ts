@@ -33,5 +33,9 @@ export class TourService {
   fetchTourPlanById(id:any):Observable<Object>  {
     return this.httpService.get(`/so/tourplan/plan/${id}`);
   }
+
+  updateTourPlanStatus(payload:any):Observable<Object>  {
+    return this.httpService.post(`/so/tourplan/updateStatusofTourPlan`, payload);
+  }
   
 }

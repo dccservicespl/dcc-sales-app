@@ -5,7 +5,7 @@
       <ion-title>Edit Tour Plan Details</ion-title>
     </ion-buttons>
     <ion-text slot="end">
-      <ion-button class="button3" expand="block">
+      <ion-button class="button3" expand="block" (click)="cancelTourPlan()">
         <ion-icon name="close-circle-outline"></ion-icon>&nbsp;Cancel</ion-button>
     </ion-text>
   </ion-toolbar>
@@ -158,11 +158,11 @@
   </div>
 </ion-content>
 
-<footer class="footer-section">
+<footer class="footer-section" *ngIf="(tourplanDtl?.planStatus.toLowerCase() === 'cancelled' || tourplanDtl?.planStatus.toLowerCase() === 'admin rejected')">
   <section class="footer-box-button">
   <ion-row>  
     <ion-col size="12" >
-        <ion-button [disabled]="!tourForm.valid" fill="clear" class="button5 color_box10" (click)="submitTourPlan()"> 
+        <ion-button [disabled]="(!tourForm.valid)" fill="clear" class="button5 color_box10" (click)="submitTourPlan()"> 
           {{!tourForm.valid ? 'Fill For All Days' : 'Submit'}}</ion-button>
     </ion-col>  
   </ion-row>
