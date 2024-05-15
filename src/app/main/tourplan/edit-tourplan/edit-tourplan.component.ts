@@ -1,6 +1,6 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { TourService } from '../service/tour.service';
-import { map } from 'rxjs';
+import { Observable, Subject, Subscription, map } from 'rxjs';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { AlertController, LoadingController, ModalController } from '@ionic/angular';
@@ -44,31 +44,32 @@ export class EditTourplanComponent  implements OnInit {
     private activateRoute: ActivatedRoute
   ) { 
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
-    this.createTourForm();
-    this.addTourPlanDetails('');
+    
   }
 
   ionViewDidEnter(){
+    // this.tourForm.reset();
     this.displayDateInput = true;
-    this.rangeDates = [];
-    this.tourForm.reset();
+    this.fetchAllTourActivity().subscribe();
+   
+    //  this.patchSelectedDateRangeData('', '');
+     this.fetchBeatList()?.subscribe();
+     this.fetchSrUserList()?.subscribe();
     this.presentingElement = document.querySelector('.ion-page');
     this.fetchTourPlanById().subscribe({});
   }
 
 
   ngOnInit(): void {
-   this.fetchAllTourActivity().subscribe();
-   
-  //  this.patchSelectedDateRangeData('', '');
-   this.fetchBeatList()?.subscribe();
-   this.fetchSrUserList()?.subscribe();
-
-  //  console.log('Date Array-->> ', this.getDateArray(new Date('2024-05-07'), new Date('2024-06-05')));
-   
+    console.log();
+    this.createTourForm();
+    this.addTourPlanDetails('');
   }
 
   fetchTourPlanById(){
+    this.rangeDates = [];
+    // this.tourForm.reset();
+    this.tourPlanDtlVo.clear();
     const planId = this.activateRoute.snapshot.params['id'];
     const response$ = this.tourService.fetchTourPlanById(planId)?.pipe(
       map((res:any)=> {
@@ -94,8 +95,8 @@ export class EditTourplanComponent  implements OnInit {
         id: res?.soId?.id
       },
       planStatus: res?.planStatus,
-      tourPlanStartDate: res?.tourPlanStartDate,
-      tourPlanEndDate: res?.tourPlanStartDate,
+      tourPlanStartDate: this.datePipe.transform(res?.tourPlanStartDate, 'YYYY-MM-dd'),
+      tourPlanEndDate: this.datePipe.transform(res?.tourPlanEndDate, 'YYYY-MM-dd'),
       tourDays: res?.tourDays,
     });
 
@@ -115,9 +116,9 @@ export class EditTourplanComponent  implements OnInit {
       id: data?.id,
       planDate: [this.datePipe.transform(data?.planDate, 'YYYY-MM-dd')],
       planDateDisplay: [data?.planDate],
-      beatId: data?.beatId != null ? data?.beatId?.id : null,
-      joinWorkUserId: data?.joinWorkUserId != null ? data?.joinWorkUserId?.id : null,
-      tourPlanActivityMstId:  data?.tourPlanActivityMstId?.id,
+      beatId:  data?.beatId != null ? {id: data?.beatId?.id} : null,
+      joinWorkUserId: data?.joinWorkUserId != null ? {id: data?.joinWorkUserId?.id} : null,
+      tourPlanActivityMstId:  {id: data?.tourPlanActivityMstId?.id},
       tourPlanActivityName: data?.tourPlanActivityMstId?.tourPlanActivityName,
       userReason: [''],
       planDetails: data?.planDetails,
@@ -394,9 +395,9 @@ export class EditTourplanComponent  implements OnInit {
     
     const payload = this.tourForm.value;
 
-    // payload.so.id = this.userDetails?.userId;
+    payload.planStatus = 'Submitted';
     console.log(this.tourForm.value);
-    return
+    // return
     if(this.tourForm.valid){
       this.loadingController.create({
         message: 'Loading...'
@@ -419,6 +420,59 @@ export class EditTourplanComponent  implements OnInit {
       
     }
     
+  }
+
+  cancelTourPlan(){
+    console.log('Cancelled Clicked!!!');
+    this.alertController.create({
+      // header: 'Store Check-Out',
+      // subHeader: 'Enter information requested',
+      message: 'Are you sure you want to Cancel?',
+      buttons: [
+        {
+          text: 'Close',
+          handler: (data: any) => {
+            console.log('Canceled', data);
+          }
+        },
+        {
+          text: 'Ok',
+          handler: async (data: any) => {
+            this.callCancellApi();
+            // .subscribe({});
+          }
+        }
+      ]
+    }).then((res:any) => {
+      res.present();
+    });
+    
+  }
+
+  callCancellApi() {
+    const payload = {
+      id: this.activateRoute.snapshot.params['id'],
+      planStatus: 'Cancelled',
+      remarks: ''
+    }
+    // let response$ : Observable<any>;
+    this.loadingController.create({
+      message: 'Loading...'
+    }).then((loading:any) => {
+      loading.present();
+      this.tourService.updateTourPlanStatus(payload)?.subscribe((res:any)=>{
+        loading.dismiss();
+        this.router.navigate(['/main/tourplan/my-tourplan'])
+        
+      }),
+      (error:any)=>{
+        loading.dismiss();
+        console.log(error);
+        
+      }
+    })
+
+    return null;
   }
 
 
