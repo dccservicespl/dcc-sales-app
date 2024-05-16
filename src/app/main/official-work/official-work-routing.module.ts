@@ -10,7 +10,7 @@ const routes: Routes = [
     component:OfficeWorkTypeComponent
   },
   {
-    path: 'officeReason',
+    path: 'officeReason/:id',
     component:OfficeReasonComponent
   },
   {

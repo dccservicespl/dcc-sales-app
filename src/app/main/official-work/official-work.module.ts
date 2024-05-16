@@ -6,6 +6,7 @@ import { OfficeReasonComponent } from './office-reason/office-reason.component';
 import { OfficeWorkStartEndComponent } from './office-work-start-end/office-work-start-end.component';
 import { OfficeWorkTypeComponent } from './office-work-type/office-work-type.component';
 import { IonicModule } from '@ionic/angular';
+import { FormsModule } from '@angular/forms';
 
 
 @NgModule({
@@ -16,7 +17,9 @@ import { IonicModule } from '@ionic/angular';
   imports: [
     CommonModule,
     OfficialWorkRoutingModule,
-    IonicModule
+    IonicModule, FormsModule
   ]
 })
-export class OfficialWorkModule { }
+export class OfficialWorkModule { 
+  
+}

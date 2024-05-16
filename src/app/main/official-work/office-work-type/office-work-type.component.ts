@@ -1,14 +1,49 @@
 import { Component, OnInit } from '@angular/core';
+import { OfficialWorkService } from '../service/official-work.service';
+import { catchError, map, throwError } from 'rxjs';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-office-work-type',
   templateUrl: './office-work-type.component.html',
   styleUrls: ['./office-work-type.component.scss'],
 })
-export class OfficeWorkTypeComponent  implements OnInit {
+export class OfficeWorkTypeComponent {
 
-  constructor() { }
+  officialWorkTypeList: any;
 
-  ngOnInit() {}
+  constructor(private officialWorkService : OfficialWorkService,
+    private route: Router
+  ) { }
+
+  ionViewDidEnter(){
+    this.callOfficialWorkType()?.subscribe({});
+  }
+
+
+  callOfficialWorkType(){
+    const response = this.officialWorkService.fethchAllOfficalWorkType()?.pipe(
+      map((res:any) =>{
+        if(res.status === 200) {
+          console.log(res?.data);
+          this.officialWorkTypeList = res?.data;
+        }else {
+          this.officialWorkTypeList=[]
+        }
+      }),
+      catchError((err:any)=>{
+        console.log(err);
+        return throwError(()=>err);
+        
+      })
+    );
+    return response;
+
+  }
+
+  goToOfficeReson(reasonId:any){
+    this.route.navigate(['/main/officialWork/officeReason/',reasonId])
+
+  }
 
 }

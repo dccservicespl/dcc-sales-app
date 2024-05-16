@@ -1,7 +1,6 @@
 <ion-header class="header-section">
   <ion-toolbar class="header-section-bg">
     <ion-buttons slot="start">
-      <ion-back-button> </ion-back-button>
       <ion-title>Distributor Search </ion-title>
     </ion-buttons>
     <ion-text slot="end">
@@ -20,9 +19,7 @@
       <ion-row class="textarea_box">
         <ion-col size="12">
           <h2>Comment</h2>
-          <p> The start and end slots can be used to place icons, buttons, or prefix/suffix text on either side of the
-            textarea. The start and end slots can be used to place icons, buttons, or prefix/suffix text on either side
-            of the textarea.</p>
+          <p>{{reasonData}}</p>
         </ion-col>
       </ion-row>
     </section>
@@ -31,7 +28,13 @@
         <img src="assets/images/watch_img.png" alt="">
       </div>
     </section>
-
+    <section class="sw-container">
+      <div class="stopwatch">
+        <span>{{hr}}:</span>
+        <span>{{min}}:</span>
+        <span>{{sec}}</span>
+      </div>
+    </section>
   </div>
 </ion-content>
 
@@ -39,7 +42,7 @@
   <section class="footer-box-button">
     <ion-row>
       <ion-col size="12">
-        <ion-button fill="clear" class="button5 color_box10" [routerLink]="['/main/officialWork/officialWorkType']"> Finish </ion-button>
+        <ion-button fill="clear" class="button5 color_box10" (click)="goToNextPage()"> Finish </ion-button>
       </ion-col>
     </ion-row>
   </section>
