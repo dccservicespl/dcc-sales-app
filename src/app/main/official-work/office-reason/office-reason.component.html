@@ -18,23 +18,18 @@
 
         <ion-row class="textarea_box">
           <ion-col size="12">
-            <ion-textarea  label="Office Reason Works Textarea" labelPlacement="floating" fill="outline" placeholder="Enter text"  [autoGrow]="true"></ion-textarea>
+            <ion-textarea  label="Comment" [(ngModel)]="officeReason" labelPlacement="floating" fill="outline" placeholder="Enter text"  [autoGrow]="true"></ion-textarea>
           </ion-col>
         </ion-row>
 
   </div>
-
-
-
 </ion-content>
-
 <footer class="footer-section">
-
   <section class="footer-box-button">
     <ion-row>
       <ion-col size="12">
-        <ion-button fill="clear" class="button5 color_box11"> Next </ion-button>
-        <ion-button fill="clear" class="button5 color_box10" [routerLink]="['/main/officialWork/startEnd']"> Next </ion-button>
+        <ion-button fill="clear" class="button5 color_box11" *ngIf="!officeReason" (click)="showToast()"> Next </ion-button>
+        <ion-button fill="clear" class="button5 color_box10"  *ngIf="officeReason"(click)="gotoStartEndPage()"> Next </ion-button>
       </ion-col>
     </ion-row>
   </section>

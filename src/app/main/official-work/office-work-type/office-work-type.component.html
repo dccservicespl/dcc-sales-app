@@ -15,87 +15,21 @@
 
 <ion-content [fullscreen]="true" fullscreen class="body-section">
   <div class="ion-container">
-
-
-
-      <ion-list class="card-section">
-        <ion-row
-          class="Beat-section" style="padding: 10px 10px;"  [routerLink]="['/main/officialWork/officeReason']">
-          <ion-col size="10">
-            <h2>Distributor Search</h2>
-          </ion-col>
-          <ion-col size="2">
-            <div class="chevron-section">
-              <ion-icon name="chevron-forward-outline"></ion-icon>
-            </div>
-          </ion-col>
-        </ion-row>
-      </ion-list>
-
-      <ion-list class="card-section">
-        <ion-row
-          class="Beat-section" style="padding: 10px 10px;">
-          <ion-col size="10">
-            <h2>Head Office Visit</h2>
-          </ion-col>
-          <ion-col size="2">
-            <div class="chevron-section">
-              <ion-icon name="chevron-forward-outline"></ion-icon>
-            </div>
-          </ion-col>
-        </ion-row>
-      </ion-list>
-
-      <ion-list class="card-section">
-        <ion-row
-          class="Beat-section" style="padding: 10px 10px;">
-          <ion-col size="10">
-            <h2>Disttributor Visit</h2>
-          </ion-col>
-          <ion-col size="2">
-            <div class="chevron-section">
-              <ion-icon name="chevron-forward-outline"></ion-icon>
-            </div>
-          </ion-col>
-        </ion-row>
-      </ion-list>
-
-      <ion-list class="card-section">
-        <ion-row
-          class="Beat-section" style="padding: 10px 10px;">
-          <ion-col size="10">
-            <h2>Meeting</h2>
-          </ion-col>
-          <ion-col size="2">
-            <div class="chevron-section">
-              <ion-icon name="chevron-forward-outline"></ion-icon>
-            </div>
-          </ion-col>
-        </ion-row>
-      </ion-list>
-
-      <ion-list class="card-section">
-        <ion-row
-          class="Beat-section" style="padding: 10px 10px;">
-          <ion-col size="10">
-            <h2>Other</h2>
-          </ion-col>
-          <ion-col size="2">
-            <div class="chevron-section">
-              <ion-icon name="chevron-forward-outline"></ion-icon>
-            </div>
-          </ion-col>
-        </ion-row>
-      </ion-list>
-
-      
-
-
-
+    <ion-list class="card-section"  *ngFor="let data of officialWorkTypeList">
+      <ion-row
+        class="Beat-section"
+        style="padding: 10px 10px"
+        (click)="goToOfficeReson(data.id)"
+      >
+        <ion-col size="10">
+          <h2>{{data.dailyActivitySub}}</h2>
+        </ion-col>
+        <ion-col size="2">
+          <div class="chevron-section">
+            <ion-icon name="chevron-forward-outline"></ion-icon>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-list>
   </div>
-
-
-
 </ion-content>
-
-
