@@ -5,6 +5,7 @@ import * as moment from 'moment';
 import { timer } from 'rxjs';
 import { OutletDetailService } from 'src/app/shared/service/outlet-detail.service';
 import { OfficialWorkService } from '../service/official-work.service';
+import { ToastController } from '@ionic/angular';
 
 @Component({
   selector: 'app-office-work-start-end',
@@ -35,7 +36,8 @@ export class OfficeWorkStartEndComponent {
     private officialWorkService : OfficialWorkService,
     private router: Router,
     private datePipe: DatePipe,
-    private activateRoute: ActivatedRoute
+    private activateRoute: ActivatedRoute,
+    private toastController: ToastController
   ) {
     this.beatId = JSON.parse(localStorage.getItem('beatId') || '');
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
@@ -51,7 +53,7 @@ export class OfficeWorkStartEndComponent {
     this.startDateTime = new Date().toISOString()
 
 
-    this.startTimePart = this.startDateTime.split(' ')[1]; 
+    this.startTimePart = this.startDateTime.split('T')[1].split('.')[0];
 
     console.log('start Date :', this.startDateTime);
     console.log('Beat Id :', this.beatId);
@@ -87,7 +89,7 @@ export class OfficeWorkStartEndComponent {
   goToNextPage() {
     this.endDateTime = new Date().toISOString()
       
-    const endTimePart = this.endDateTime.split(' ')[1]; 
+    const endTimePart = this.endDateTime.split('T')[1].split('.')[0]; 
     console.log('End Date time', this.endDateTime);
 
     const payload = {
@@ -115,7 +117,14 @@ export class OfficeWorkStartEndComponent {
       next: (data:any) => {
         if(data.status === 200){
           console.log("Activity Add successfully", data);
-          this.router.navigate(['/main']);
+          clearInterval(this.startTimer);
+    // Reset stopwatch values
+        this.ms = '0' + 0;
+        this.sec = '0' + 0;
+        this.min = '0' + 0;
+        this.hr = '0' + 0;
+        this.showToast();
+        this.router.navigate(['/main']);
         }else{
           console.error("Faild to add activity", data.status)
         }
@@ -125,5 +134,20 @@ export class OfficeWorkStartEndComponent {
         
       }
     })
+    
+  }
+
+  async presentToast(msg: any) {
+    const toast = await this.toastController.create({
+      message: `${msg}`,
+      duration: 2500,
+      position: 'top',
+    });
+
+    await toast.present();
+  }
+
+  showToast(){
+    this.presentToast('Your Office Work Submitted Successfully.');
   }
 }
