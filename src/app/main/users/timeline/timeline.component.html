@@ -4,85 +4,140 @@
       <ion-back-button></ion-back-button>
       <ion-title>Office Reason Works </ion-title>
     </ion-buttons>
-    <ion-text slot="end">
+    <ion-text slot="end"> 
       <!-- <ion-button class="button3"  expand="block">
         <ion-icon name="add-circle-outline"></ion-icon>&nbsp;
         Create Beat
-        </ion-button> -->
+        </ion-button> --> 
     </ion-text>
   </ion-toolbar>
 </ion-header>
-
-
 <ion-content fullscreen class="body-section">
-  <div class="ion-container"> 
-
-      <div class="date_box">
-          <ion-row>
-            <ion-col>
-
-                <div class="date_box_icon">
-                  <ion-input  placeholder="Select Date" id="actdate" style="color: #423851;" >
-                    <ion-icon name="calendar-outline" size="large" slot="end"></ion-icon>
-                  </ion-input>
-                </div>
-            
-                <ion-popover trigger="actdate" class="date_box_date">
-                  <ng-template>
-                    <ion-datetime presentation="date"></ion-datetime>
-                  </ng-template>
-                </ion-popover>
-
-
-            </ion-col>
-          </ion-row>
+  <div class="ion-container">
+    <div class="timeline">
+      <div class="container left">
+        <div class="card-section">
+          <ion-grid>
+            <ion-row>
+              <ion-col>
+                <h2>Day Start</h2>
+                <p>10:45 AM</p>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </div>
       </div>
-      
-      <div class="timeline">
-        <div>
-          <div class="container">
-            <div class="card-section">
-              <ion-grid>
-                <ion-row>
-                  <ion-col>
-
-                    <div class="thumbnail_img">
-                        <img alt="BA Attendance"/>
-                    </div>
-
-                    <h2>Add Order</h2>                  
-                    <p>15:30</p>
-
-                    <div>
-                      <h3>$43232</h3>
-                    </div>
-                    
-                  </ion-col>
-          
-                
-                  
-                  </ion-row>
-                <ion-row>
-                  
-                  
-                </ion-row>
-              </ion-grid>
-
-            </div>
+      <div class="container left">
+        <div class="card-section">
+          <h2><span> Retailing </span> 
+            <!-- <font> Physical </font> --> 
+            <font>OVC </font> 
+            <!-- <font>Telephonic </font> --> 
+          </h2>
+          <div class="timecard">
+            <h4>Anandomayee Bhandar</h4>
+            <h5>Alambagh Ashiyana</h5>
+          </div>
+          <div class="table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Start Time</th>
+                  <th>End Time</th>
+                  <th>Total Time</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>11:40 AM</td>
+                  <td>12:20 PM</td>
+                  <td>40 Min</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table2">
+            <ion-row>
+              <ion-col>Order Value</ion-col>
+              <ion-col> </ion-col>
+              <ion-col style="text-align: center;">Order Qty</ion-col>
+            </ion-row>
+            <div style="height:3px;">&nbsp; </div>
+            <ion-row>
+              <ion-col><b> ₹ 12520.00 </b></ion-col>
+              <ion-col> </ion-col>
+              <ion-col style="text-align: center;"><b>10 </b></ion-col>
+            </ion-row>
           </div>
         </div>
       </div>
-      <div class="Invoice-sale-box">
-        <ion-row>
-          <ion-col>
-            <ion-item>
-              <ion-label style="text-align: center"
-                >Activity not found for this Date</ion-label
-              >
-            </ion-item>
-          </ion-col>
-        </ion-row>
+      <div class="container left">
+        <div class="card-section">
+          <h2><span> Retailing </span> 
+            <!-- <font> Physical </font> --> 
+            <font>OVC </font> 
+            <!-- <font>Telephonic </font> --> 
+          </h2>
+          <div class="timecard">
+            <h4>Anandomayee Bhandar</h4>
+            <h5>Alambagh Ashiyana</h5>
+          </div>
+          <div class="table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Start Time</th>
+                  <th>End Time</th>
+                  <th>Total Time</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>11:40 AM</td>
+                  <td>12:20 PM</td>
+                  <td>40 Min</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="timecard">
+            <h3>No Order Reason</h3>
+            <p>The Indian rupee is the official currency in India. The rupee is subdivided into 100 paise. The
+              issuance of the currency is controlled by the Reserve Bank of India. </p>
+          </div>
+        </div>
       </div>
-
+      <div class="container left red">
+        <div class="card-section">
+          <h2><span> Retailing </span> 
+            <!-- <font> Physical </font> --> 
+            <!-- <font>OVC </font>  --> 
+            <!-- <font>Telephonic </font> --> 
+          </h2>
+          <div class="timecard">
+            <h4>Anandomayee Bhandar</h4>
+            <h5>Alambagh Ashiyana</h5>
+          </div>
+          <div class="table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Start Time</th>
+                  <th>End Time</th>
+                  <th>Total Time</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>11:40 AM</td>
+                  <td>00:00 PM</td>
+                  <td>0 Min</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </ion-content>
