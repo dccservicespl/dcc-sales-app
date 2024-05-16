@@ -11,7 +11,7 @@ import { GoogleMap } from '@capacitor/google-maps';
 import { GOOGLE_API_KEY } from 'src/app/shared/constants/constants';
 import { RefreshService } from 'src/app/shared/service/refresh.service';
 import { AlertController, LoadingController } from '@ionic/angular';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, NavigationExtras, Router } from '@angular/router';
 import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions/ngx';
 import { AttendanceService } from '../../attendance/service/attendance.service';
 
@@ -445,8 +445,8 @@ export class BeginVisitMapComponent {
   }
 
   ionViewWillLeave() {
-    this.destroyMap();
-    this.mapReady = false;
+    // this.destroyMap();
+    // this.mapReady = false;
   }
 
   async checkCurrentLocation() {
@@ -463,9 +463,50 @@ export class BeginVisitMapComponent {
 
     console.log('distance in meters', this.distance * 1000);
     if (this.distance * 1000 > 200) {
-      this.procceedButton = true;
-    } else {
       this.procceedButton = false;
+    } else {
+      this.goDistributorPage();
+      this.procceedButton = true;
     }
+  }
+
+  goDistributorPage(){
+    const payload = {
+      outletdistance: (this.distance * 1000).toFixed(2)
+    }
+
+    const navigationExtras : NavigationExtras = {
+      state : payload
+    }
+
+    console.log('Payload-->> ', navigationExtras);
+    
+    setTimeout(() => {
+      this.router.navigate(['/main/retailing/distributor-list'], navigationExtras);
+    }, 1000);
+  }
+
+  async goToBackPage(){
+    this.alertController.create({
+      // header: 'Store Check-Out',
+      // subHeader: 'Enter information requested',
+      message: 'Are you sure you want to Exit?',
+      buttons: [
+        {
+          text: 'Cancel',
+          handler: (data: any) => {
+            console.log('Canceled', data);
+          }
+        },
+        {
+          text: 'Ok',
+          handler: async (data: any) => {
+            this.router.navigate(['/main/retailing/outlet-dashboard', this.outlet?.id])
+          }
+        }
+      ]
+    }).then((res:any) => {
+      res.present();
+    });
   }
 }

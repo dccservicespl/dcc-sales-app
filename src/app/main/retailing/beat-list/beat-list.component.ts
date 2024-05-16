@@ -2,22 +2,29 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { RetailingService } from '../service/retailing.service';
 import { catchError, map, throwError } from 'rxjs';
-import { ModalController, ToastController } from '@ionic/angular';
+import { AlertController, ModalController, ToastController } from '@ionic/angular';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-beat-list',
   templateUrl: './beat-list.component.html',
   styleUrls: ['./beat-list.component.scss'],
+  providers: [DatePipe]
 })
 export class BeatListComponent {
+  todaysTourPlan: any;
   constructor(
     private route: Router,
     private activateRoute: ActivatedRoute,
     private retailingService: RetailingService,
     private modalControll: ModalController,
-    private toastController: ToastController
+    private toastController: ToastController,
+    private datePipe: DatePipe,
+    private router: Router,
+    private alertController: AlertController
   ) {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
+    this.checkTodaysTourPlan()?.subscribe({});
   }
 
   loaded = false;
@@ -98,17 +105,63 @@ export class BeatListComponent {
   }
 
   goToOutletsPage(beatId:any,beatName:any){
-
     localStorage.setItem('beatId', beatId);
-    // localStorage.setItem('beatName',beatName);
-
     const beat = {
       id: beatId,
       name: beatName,
     };
     localStorage.setItem('beat', JSON.stringify(beat));
 
-    this.route.navigate(['/main/retailing/outlet-list/', beatId]);
+    if(this.todaysTourPlan?.beatId != null){
+      if(beatId !== this.todaysTourPlan?.beatId?.id){
+        this.alertController.create({
+          message: 'Selected beat is not same as tour plan! Do you want to continue?',
+          buttons: [
+            {
+              text: 'Cancel',
+              handler: (data: any) => {
+                console.log('Canceled', data);
+              }
+            },
+            {
+              text: 'Ok',
+              handler: async (data: any) => {
+                // this.call
+                this.router.navigate(['/main/retailing/outlet-list',beatId])
+              }
+            }
+          ]
+        }).then((res:any) => {
+          res.present();
+        });
+      }else{
+        this.router.navigate(['/main/retailing/outlet-list',beatId])
+      }
+    }else{
+      this.router.navigate(['/main/retailing/outlet-list',beatId])
+    }
+    
+
+    
+
+    
+  }
+
+  checkTodaysTourPlan(){
+    const soId = this.userDetails?.userId;
+    const currDate = this.datePipe.transform(new Date(), 'YYYY-MM-dd');
+
+    const response$ = this.retailingService.fetchTourPlanDtlByDate(soId, currDate)?.pipe(
+      map((res:any) => {
+        if(res.status === 200){
+          console.log(res?.data);
+          this.todaysTourPlan = res?.data;
+          localStorage.setItem('tourPlanDtlId', res?.data?.id)
+        }
+      })
+    )
+
+    return response$;
   }
 
   async presentToast(msg: any) {
