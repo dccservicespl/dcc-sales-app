@@ -14,7 +14,7 @@ const routes: Routes = [
     component:OfficeReasonComponent
   },
   {
-    path: 'startEnd',
+    path: 'startEnd/:id',
     component:OfficeWorkStartEndComponent
   }
 ];

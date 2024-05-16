@@ -10,6 +10,12 @@ export class OfficialWorkService {
   constructor(private httpService: HttpService) { }
 
   fethchAllOfficalWorkType():Observable<Object>|undefined{
-    return this.httpService.get('/so/officialWork/fetchAllOfficialWorkType');
+    return this.httpService.get('/so/activity/officialWorkSubActivity');
   }
+
+  saveOfficialActivity(payload:any):Observable<Object>|undefined{
+    return this.httpService.post('/so/activity/saveSOActivity',payload)
+
+  }
+
 }

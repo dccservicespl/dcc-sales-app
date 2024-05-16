@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ToastController } from '@ionic/angular';
 import { OutletDetailService } from 'src/app/shared/service/outlet-detail.service';
 
@@ -11,14 +11,18 @@ import { OutletDetailService } from 'src/app/shared/service/outlet-detail.servic
 export class OfficeReasonComponent {
 
   officeReason: string = '';
+  reasonId:any
 
-  constructor( private route: Router,private outletDetailService: OutletDetailService,private toastController: ToastController) { }
+  constructor( private route: Router,private outletDetailService: OutletDetailService,private toastController: ToastController,
+    private activateRoute: ActivatedRoute,
+  ) { }
   // this.outletDetailService.updateDataList(outlet);
 
   gotoStartEndPage(){
+    this.reasonId = this.activateRoute.snapshot.params['id'];
     this.outletDetailService.updateDataList(this.officeReason);
     console.log("Office Reson",this.officeReason);
-    this.route.navigate(['/main/officialWork/startEnd'])
+    this.route.navigate(['/main/officialWork/startEnd',this.reasonId])
 
 
   }
