@@ -40,6 +40,7 @@ export class AddOrderComponent implements OnInit {
   showFirstDiv: boolean = true;
   showSecondDiv: boolean = false;
   outlet1: any
+  routerState: any;
 
   constructor(
     private retailService: RetailingService,
@@ -88,16 +89,19 @@ export class AddOrderComponent implements OnInit {
     }
   }
   ngOnInit() {
-
+    this.routerState = this.router.getCurrentNavigation()?.extras.state;
+    console.log('routerState-->> ', this.routerState);
+    
     this.fetchProductList();
     this.createProductForm();
     this.addSubcategories();
     this.addProduct();
-   
   
   }
 
   ionViewDidEnter() {
+    
+    
     const purchaseEntryResponse = JSON.parse(
       localStorage.getItem('purchaseEntryResponse') || ''
     );

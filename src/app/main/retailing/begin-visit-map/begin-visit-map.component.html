@@ -1,7 +1,7 @@
 <ion-header class="header-section">
   <ion-toolbar class="header-section-bg">
-    <ion-buttons slot="start">
-      <ion-back-button></ion-back-button>
+    <ion-buttons slot="start" (click)="goToBackPage()">
+      <ion-icon name="arrow-back-outline"></ion-icon>
       <ion-title>Location Check</ion-title>
     </ion-buttons>
     <ion-text slot="end">
@@ -29,7 +29,7 @@
   <section class="card-box">
     <ion-row>            
       <ion-col size="12" >
-        <h3>Distance from Outlets {{(distance*1000).toFixed(2)}} metre Your Gps is Stable.</h3>
+        <h3>Distance from Outlets {{(distance * 1000).toFixed(2)}} metre Your Gps is Stable.</h3>
       </ion-col> 
 
       <!-- <ion-col size="12" >
@@ -43,11 +43,8 @@
   <section class="footer-box-button">
   <ion-row>  
     <ion-col size="12" >
-        <ion-button *ngIf="!procceedButton" expand="full" fill="clear" class="button5 color_box1"
-        [routerLink]="['/main/retailing/distributor-list']"> Proceed </ion-button>
-        <!-- <ion-button expand="full" fill="clear" class="button5 color_box9"> Proceed </ion-button> -->
-        <ion-button  *ngIf="procceedButton" expand="full" fill="clear" class="button5 color_box9"
-        [routerLink]="['/main/retailing/distributor-list']"> Proceed to OVC </ion-button>
+        <ion-button  expand="full" fill="clear" class="{{ procceedButton ? 'button5 color_box1' : 'button5 color_box9'}}"
+        (click)="goDistributorPage()"> {{ procceedButton ? 'Proceed Next' : 'Proceed As OVC'}} </ion-button>
     </ion-col>  
   </ion-row>
 </section>

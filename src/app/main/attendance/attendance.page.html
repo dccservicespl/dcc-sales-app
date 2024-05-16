@@ -1,7 +1,7 @@
 <ion-header class="header-section">
   <ion-toolbar class="header-section-bg">
-    <ion-buttons slot="start">
-      <ion-back-button></ion-back-button>
+    <ion-buttons slot="start" (click)="goToBackPage()">
+      <ion-icon name="arrow-back-outline"></ion-icon>
       <ion-title>Location Check</ion-title>
     </ion-buttons>
     <ion-text slot="end">
@@ -41,10 +41,6 @@
       <ion-col size="12" >
         <h3>Distance from Outlets {{(distance*1000).toFixed(2)}} metre Your Gps is Stable.</h3>
       </ion-col> 
-      <!-- <ion-col size="12" >
-        <h4>Location accuracy {{coordinates?.coords}}</h4>
-      </ion-col>   -->
-      
     </ion-row>
 
   </section>
@@ -52,8 +48,9 @@
   <section class="footer-box-button">
   <ion-row>  
     <ion-col size="12"  >
-        <ion-button  *ngIf="!disableNextButton" expand="full" fill="clear" class="button5 color_box1" [routerLink]="['/main/attendance/add-attendance',outletId]"> Proceed Next </ion-button>
-        <ion-button  *ngIf="disableNextButton" expand="full" fill="clear" class="button5 color_box2" [disabled]="true"> Proceed Next </ion-button>
+        <ion-button  expand="full" fill="clear" class="{{ disableNextButton ? 'button5 color_box1' : 'button5 color_box9'}}"
+        (click)="goToSelfiePage()"> {{ disableNextButton ? 'Proceed Next' : 'Proceed As OVC'}} </ion-button>
+        <!-- <ion-button  *ngIf="disableNextButton" expand="full" fill="clear" class="button5 color_box2" [disabled]="true"> Proceed Next </ion-button> -->
         
     </ion-col>  
   </ion-row>

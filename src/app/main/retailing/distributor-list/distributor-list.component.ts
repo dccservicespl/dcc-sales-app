@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, NavigationExtras, Router } from '@angular/router';
 import { RetailingService } from '../service/retailing.service';
 import { catchError, map, throwError } from 'rxjs';
 import { ModalController, ToastController } from '@ionic/angular';
@@ -10,6 +10,7 @@ import { ModalController, ToastController } from '@ionic/angular';
   styleUrls: ['./distributor-list.component.scss'],
 })
 export class DistributorListComponent   {
+  routerState: any;
 
   constructor(
     private route: Router,
@@ -19,6 +20,8 @@ export class DistributorListComponent   {
     private toastController: ToastController
   ) {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
+    this.routerState = this.route.getCurrentNavigation()?.extras.state;
+    console.log('routerState-->> ', this.routerState);
   }
   
 
@@ -84,6 +87,19 @@ export class DistributorListComponent   {
         console.error(error); 
       }
     });
+  }
+
+  goToOrderPage(){
+    const payload = {
+      outletdistance: this.routerState['outletdistance'],
+      distributorId: 1
+    }
+    const navigationExtras : NavigationExtras = {
+      state : payload
+    }
+
+    this.route.navigate(['/main/retailing/order', navigationExtras]);
+
   }
 
   async presentToast(msg:any) {

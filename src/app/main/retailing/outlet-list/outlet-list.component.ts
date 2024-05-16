@@ -30,8 +30,6 @@ export class OutletListComponent {
   beatName:any
 
   goToOutletDashboard(){
-
-
     this.route.navigate(['main/retailing/outlet-dashboard']);
   }
 
@@ -48,6 +46,7 @@ export class OutletListComponent {
   gotoOutletDetail(outlet: any) {
     this.outletDetailService.updateDataList(outlet);
     localStorage.setItem('outlet',JSON.stringify(outlet));
+    localStorage.setItem('outletActivity',JSON.stringify(""));
     console.log("outlet id--->",outlet.id);
     this.route.navigate(['/main/retailing/outlet-dashboard', outlet.id]);
   }

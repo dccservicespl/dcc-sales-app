@@ -7,6 +7,7 @@ import { HttpService } from 'src/app/shared/service/http.service';
   providedIn: 'root'
 })
 export class RetailingService {
+  
 
   constructor(private httpService: HttpService, private client: HttpClient) { }
 
@@ -42,4 +43,18 @@ export class RetailingService {
   fetchNoReasonCategory(id:any):Observable<Object> | undefined {
     return this.httpService.get(`/api/so/fetchNoOrderReasonList?parent=${id}`);
   } 
+
+  fetchTourPlanDtlByDate(soId:any, ipDate:any):Observable<Object> {
+    return this.httpService.get(`/so/tourplan/fetchTourPlanDtlByDate?soId=${soId}&ipDate=${ipDate}`);
+  } 
+
+  fetchOutletDetails(outletId: any):Observable<Object> {
+    return this.httpService.get(`/so/fetchOutletDetails?outletId=${outletId}`);
+  }
+
+  saveSoActivity(payload: any):Observable<Object> {
+    return this.httpService.post(`/so/activity/saveSOActivity`, payload);
+  }
+
+
 }
