@@ -25,12 +25,12 @@ export class OfficeWorkStartEndComponent {
   stopwatchValue: string = '';
   startDateTime: any;
   endDateTime: any;
-  beatId: number;
   soId!: number;
   userDetails: any;
   activityId: any;
   startTimePart:any
-  tourPlanId:any
+  tourPlanId:any;
+  officeWorkDetail:any
 
   constructor(
     private outletDetailService: OutletDetailService,
@@ -40,10 +40,11 @@ export class OfficeWorkStartEndComponent {
     private activateRoute: ActivatedRoute,
     private toastController: ToastController
   ) {
-    this.beatId = JSON.parse(localStorage.getItem('beatId') || '');
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
-    this.tourPlanId = JSON.parse(localStorage.getItem('tourPlanDtlId')||'');
     this.activityId = parseInt(this.activateRoute.snapshot.params['id'], 10);
+    const tourPlanIdString = localStorage.getItem('tourPlanDtlId');
+    this.tourPlanId = tourPlanIdString ? JSON.parse(tourPlanIdString) : null;
+    this.officeWorkDetail=JSON.parse(localStorage.getItem('officeWorkSubReason') || '');
   }
 
   ngOnInit() {
@@ -54,9 +55,12 @@ export class OfficeWorkStartEndComponent {
     this.start();
     this.startDateTime = new Date().toISOString()
     console.log('start Date :', this.startDateTime);
-    console.log('Beat Id :', this.beatId);
     console.log("user Id:",this.userDetails.userId);
     console.log("Activity Id",this.activityId);
+    console.log("Tour Plan Details",this.tourPlanId);
+    console.log("sub reason",this.officeWorkDetail.subReason);
+    
+    
     
     
   }
@@ -88,8 +92,7 @@ export class OfficeWorkStartEndComponent {
     this.endDateTime = new Date().toISOString()
     console.log('End Date time', this.endDateTime);
 
-    const payload = {
-      beatId: this.beatId,
+    const payload: any = {
       activityDate: this.startDateTime,
       startTimeDate: this.startDateTime,
       endTimeDate: this.endDateTime,
@@ -99,10 +102,22 @@ export class OfficeWorkStartEndComponent {
       dailyActivityId: {
         id: this.activityId,
       },
-      tourPlanDtlId: {
-        id: this.tourPlanId,
-      },
+      userRemarks:this.reasonData
     };
+    if(this.tourPlanId) {
+      payload.tourPlanDtlId = {
+        id: this.tourPlanId.id,
+      }
+      if(this.tourPlanId.tourPlanActivityMstId.tourPlanActivityName === this.officeWorkDetail.subReason){
+          payload.systemRemarks = this.tourPlanId.tourPlanActivityMstId.tourPlanActivityName
+      }else {
+        payload.systemRemarks = this.officeWorkDetail.subReason
+      }
+      
+    }else{
+      payload.systemRemarks = this.officeWorkDetail.subReason
+    }
+    
 
     console.log("check Payload---->",payload);
     

@@ -46,7 +46,17 @@ export class DashboardPageComponent {
         if(res.status === 200){
           console.log(res?.data);
           this.todaysTourPlan = res?.data;
-          localStorage.setItem('tourPlanDtlId', res?.data?.id)
+          const tourPlanDetails=
+            {
+              id: res?.data?.id,
+              tourPlanActivityMstId:res?.data?.tourPlanActivityMstId,
+              beatId: res?.data?.beatId,
+              planDate: res?.data.planDate,
+              joinWorkUserId: res?.data?.joinWorkUserId,
+              userReason:res?.data?.userReason,
+              planDetails: res?.data?.planDetails,
+          }
+          localStorage.setItem('tourPlanDtlId',JSON.stringify(tourPlanDetails))
         }
       })
     )
