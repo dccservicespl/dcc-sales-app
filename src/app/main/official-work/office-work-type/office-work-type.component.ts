@@ -41,7 +41,12 @@ export class OfficeWorkTypeComponent {
 
   }
 
-  goToOfficeReson(reasonId:any){
+  goToOfficeReson(reasonId:any,subReason:any){
+    const data = {
+      reasonId: reasonId,
+      subReason: subReason
+  };
+    localStorage.setItem('officeWorkSubReason', JSON.stringify(data));
     this.route.navigate(['/main/officialWork/officeReason/',reasonId])
 
   }

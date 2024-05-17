@@ -25,6 +25,9 @@ const routes: Routes = [
       },
       {
         path:'users',loadChildren:()=>import('./users/users.module').then(m=>m.UsersModule)
+      },
+      {
+        path:'markleave',loadChildren:()=>import('./mark-leave/mark-leave.module').then(m=>m.MarkLeaveModule)
       }
     ]
   }

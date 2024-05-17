@@ -4,6 +4,7 @@ import { FormBuilder } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AlertController, LoadingController, ModalController, ToastController } from '@ionic/angular';
 import { Observable, map, shareReplay, timer } from 'rxjs';
+import { RetailingService } from '../../retailing/service/retailing.service';
 
 @Component({
   selector: 'app-dashboard-page',
@@ -13,9 +14,16 @@ import { Observable, map, shareReplay, timer } from 'rxjs';
 export class DashboardPageComponent {
   greeting !: string;
   currDate !: Date;
+  userDetails: any;
+  todaysTourPlan: any;
   // new: any;
 
-  constructor(private router : Router, private loadingControler : LoadingController) { }
+  constructor(private router : Router, private loadingControler : LoadingController,
+    private datePipe: DatePipe, private retailingService: RetailingService,
+  ) {
+    this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
+    this.checkTodaysTourPlan()?.subscribe({});
+   }
 
 
   ionViewDidEnter(){
@@ -28,6 +36,33 @@ export class DashboardPageComponent {
       loading.present();
     })
   }
+
+  checkTodaysTourPlan(){
+    const soId = this.userDetails?.userId;
+    const currDate = this.datePipe.transform(new Date(), 'YYYY-MM-dd');
+
+    const response$ = this.retailingService.fetchTourPlanDtlByDate(soId, currDate)?.pipe(
+      map((res:any) => {
+        if(res.status === 200){
+          console.log(res?.data);
+          this.todaysTourPlan = res?.data;
+          const tourPlanDetails=
+            {
+              id: res?.data?.id,
+              tourPlanActivityMstId:res?.data?.tourPlanActivityMstId,
+              beatId: res?.data?.beatId,
+              planDate: res?.data.planDate,
+              joinWorkUserId: res?.data?.joinWorkUserId,
+              userReason:res?.data?.userReason,
+              planDetails: res?.data?.planDetails,
+          }
+          localStorage.setItem('tourPlanDtlId',JSON.stringify(tourPlanDetails))
+        }
+      })
+    )
+
+    return response$;
+  }
   navigateToRetailing(){
     this.router.navigate(['main/retailing/beat-list']);
   }
@@ -38,7 +73,7 @@ export class DashboardPageComponent {
       routing:'/main/retailing/beat-list',  boxclass:"color_box8"
     },
     {
-      id:2, name: 'Official Work', src:'assets/images/Official-Work.png', page:'',
+      id:2, name: 'Official Work', src:'assets/images/Official-Work.png', page:'', 
       routing:'/main/officialWork/officialWorkType' , boxclass:"color_box6"
     },
     {
@@ -47,7 +82,7 @@ export class DashboardPageComponent {
     },
     {
       id:4, name: 'Mark Leave', src:'assets/images/mark-leave.png', page:'',
-      routing:'', boxclass:"color_box4"
+      routing:'/main/markleave', boxclass:"color_box4"
     }
   ];
 
