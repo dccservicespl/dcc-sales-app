@@ -955,13 +955,14 @@ top: 0 !important;
   position: absolute;
   left: 0;
   right: 0;
-  top: 15%;
+  bottom:5%;
 }
 
 .Tour-Plan-img img{
-  padding:0 0;
+  padding: 0 0;
   margin: 0 auto;
-  width: 100%;
+  width: 90%;
+  display: inherit;
 }
 
 .calendar_box {
@@ -1123,9 +1124,65 @@ capacitor-google-map {
 }
 
 
+.months-box {
+  background: #ffffff;
+  margin: 0 auto 10px;
+  padding: 0;
+  border-radius: 10px;
+  position: relative;
+  text-align: center;
+  // box-shadow: 0 0.46875rem 2.1875rem rgba(4, 9, 20, 0.03),
+  //   0 0.9375rem 1.40625rem rgba(4, 9, 20, 0.03),
+  //   0 0.25rem 0.53125rem rgba(4, 9, 20, 0.05),
+  //   0 0.125rem 0.1875rem rgba(4, 9, 20, 0.03);
+}
+
+.months-box .ion-color-secondary {
+  background: #ffffff;
+  color: #380d40;
+  border: 1px solid #999;
+  padding: 0px 20px;
+}
+
+.months-box .ion-color-primary {
+  background: #ffffff;
+  border: 1px solid #380d40;
+  color: #ffffff;
+  padding: 0px 20px;
+  background: rgb(116, 42, 129);
+  background: -webkit-gradient(
+    left top,
+    right top,
+    color-stop(0%, rgb(116, 42, 129)),
+    color-stop(100%, rgb(56, 13, 64))
+  );
+  background: linear-gradient(
+    to right,
+    rgb(116, 42, 129) 0%,
+    rgb(56, 13, 64) 100%
+  );
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#d0f9d7", endColorstr="#ebf2ae", GradientType=1);
+}
+.months-box .mdc-evolution-chip {
+  width: 84px;
+}
 
 
+.markleave-img {
+  padding: 0;
+  margin: 0 auto;
+  width: 90%;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom:18%;
+}
 
-
+.markleave-img img {
+	padding: 0 0;
+	margin: 0 auto;
+	width: 90%;
+	display: inherit;
+}
 
 
