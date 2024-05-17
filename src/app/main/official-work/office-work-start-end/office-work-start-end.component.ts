@@ -30,6 +30,7 @@ export class OfficeWorkStartEndComponent {
   userDetails: any;
   activityId: any;
   startTimePart:any
+  tourPlanId:any
 
   constructor(
     private outletDetailService: OutletDetailService,
@@ -41,6 +42,7 @@ export class OfficeWorkStartEndComponent {
   ) {
     this.beatId = JSON.parse(localStorage.getItem('beatId') || '');
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
+    this.tourPlanId = JSON.parse(localStorage.getItem('tourPlanDtlId')||'');
     this.activityId = parseInt(this.activateRoute.snapshot.params['id'], 10);
   }
 
@@ -51,10 +53,6 @@ export class OfficeWorkStartEndComponent {
     });
     this.start();
     this.startDateTime = new Date().toISOString()
-
-
-    this.startTimePart = this.startDateTime.split('T')[1].split('.')[0];
-
     console.log('start Date :', this.startDateTime);
     console.log('Beat Id :', this.beatId);
     console.log("user Id:",this.userDetails.userId);
@@ -88,8 +86,6 @@ export class OfficeWorkStartEndComponent {
 
   goToNextPage() {
     this.endDateTime = new Date().toISOString()
-      
-    const endTimePart = this.endDateTime.split('T')[1].split('.')[0]; 
     console.log('End Date time', this.endDateTime);
 
     const payload = {
@@ -100,13 +96,11 @@ export class OfficeWorkStartEndComponent {
       soId: {
         id: this.userDetails.userId,
       },
-      startTime: this.startTimePart,
-      endTime:endTimePart,
       dailyActivityId: {
         id: this.activityId,
       },
       tourPlanDtlId: {
-        id: 5,
+        id: this.tourPlanId,
       },
     };
 

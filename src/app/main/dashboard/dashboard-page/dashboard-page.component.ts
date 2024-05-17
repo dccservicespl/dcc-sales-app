@@ -4,6 +4,7 @@ import { FormBuilder } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AlertController, LoadingController, ModalController, ToastController } from '@ionic/angular';
 import { Observable, map, shareReplay, timer } from 'rxjs';
+import { RetailingService } from '../../retailing/service/retailing.service';
 
 @Component({
   selector: 'app-dashboard-page',
@@ -13,9 +14,16 @@ import { Observable, map, shareReplay, timer } from 'rxjs';
 export class DashboardPageComponent {
   greeting !: string;
   currDate !: Date;
+  userDetails: any;
+  todaysTourPlan: any;
   // new: any;
 
-  constructor(private router : Router, private loadingControler : LoadingController) { }
+  constructor(private router : Router, private loadingControler : LoadingController,
+    private datePipe: DatePipe, private retailingService: RetailingService,
+  ) {
+    this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
+    this.checkTodaysTourPlan()?.subscribe({});
+   }
 
 
   ionViewDidEnter(){
@@ -27,6 +35,23 @@ export class DashboardPageComponent {
     }).then((loading)=>{
       loading.present();
     })
+  }
+
+  checkTodaysTourPlan(){
+    const soId = this.userDetails?.userId;
+    const currDate = this.datePipe.transform(new Date(), 'YYYY-MM-dd');
+
+    const response$ = this.retailingService.fetchTourPlanDtlByDate(soId, currDate)?.pipe(
+      map((res:any) => {
+        if(res.status === 200){
+          console.log(res?.data);
+          this.todaysTourPlan = res?.data;
+          localStorage.setItem('tourPlanDtlId', res?.data?.id)
+        }
+      })
+    )
+
+    return response$;
   }
   navigateToRetailing(){
     this.router.navigate(['main/retailing/beat-list']);
