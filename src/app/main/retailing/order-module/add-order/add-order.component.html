@@ -417,7 +417,8 @@
       <ion-col size="12" >
           <!-- <ion-button expand="full" fill="clear" class="button5 color_box1"
           [routerLink]="['/main/retailing/outlet-dashboard/distributor-list']"> Next </ion-button> -->
-          <ion-button expand="full" fill="clear" class="button5 color_box1" (click)="onNextClick()"> Next </ion-button>
+          <ion-button *ngIf="showNextButton" expand="full" fill="clear" class="button5 color_box1" (click)="onNextClick('next')" > Next </ion-button>
+          <ion-button *ngIf="!showNextButton" expand="full" fill="clear" class="button5 color_box1" (click)="onNextClick('Submit')"> SUbmit </ion-button>
           
       </ion-col>  
     </ion-row>

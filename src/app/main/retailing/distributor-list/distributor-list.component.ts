@@ -36,14 +36,14 @@ export class DistributorListComponent   {
   // }
 
   ionViewDidEnter() {
-    this.callBeatList()?.subscribe({});
+    this.callDistributorList()?.subscribe({});
   }
 
-  callBeatList() {
+  callDistributorList() {
     // const soId = this.activateRoute.snapshot.params['id'];
     const soId = this.userDetails?.userId;
     this.loaded = false;
-    const response = this.retailingService.fetchBeatList(soId)?.pipe(
+    const response = this.retailingService.fetchDistributorDetails(soId)?.pipe(
       map((res: any) => {
         if (res.status === 200) {
           console.log(res?.data);
@@ -63,42 +63,16 @@ export class DistributorListComponent   {
     return response;
   }
 
-  callAddBeat() {
-    const payload = {
-     beatName:this.beatName,
-     user:this.userDetails?.userId,
-     companyZone: this.userDetails?.zoneId
-    };
-  
-    this.retailingService.addBeat(payload)?.subscribe({
-      next: (res: any) => {
-        if(res.status === 200){
-          console.log('Beat added successfully:', res);
-          this.presentToast(res.message);
-          this.callBeatList()?.subscribe({});
-          this.modalControll.dismiss();
-          this.beatName = '';
-        }else{
-          console.error('Failed to add beat. Unexpected status:', res.status);
-        }
-      },
-      error: (error: any) => {
-        this.modalControll.dismiss();
-        console.error(error); 
-      }
-    });
-  }
-
-  goToOrderPage(){
+  goToOrderPage(data:any){
     const payload = {
       outletdistance: this.routerState['outletdistance'],
-      distributorId: 1
+      distributorId: data?.distributorId?.id
     }
     const navigationExtras : NavigationExtras = {
       state : payload
     }
 
-    this.route.navigate(['/main/retailing/order', navigationExtras]);
+    this.route.navigate(['/main/retailing/order/add-order'], navigationExtras);
 
   }
 

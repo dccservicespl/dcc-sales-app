@@ -4,12 +4,6 @@
       <ion-back-button> </ion-back-button>
       <ion-title>Distributors</ion-title>
     </ion-buttons>
-    <!-- <ion-text slot="end">
-      <ion-button class="button3" id="open-modal" expand="block">
-        <ion-icon name="add-circle-outline"></ion-icon>&nbsp;
-        Create Beat
-        </ion-button>
-    </ion-text> -->
   </ion-toolbar>
 </ion-header> 
 
@@ -23,14 +17,14 @@
     <div class="card-section" style="padding:10px !important;">
 
     <ng-container *ngIf="loaded">
-      <ion-list class="card-section2" *ngFor="let beat of beatList; let i = index"> 
+      <ion-list class="card-section2" *ngFor="let data of beatList; let i = index"> 
         <ion-row
           class="Beat-section"
-          (click) = "goToOrderPage()"
+          (click)="goToOrderPage(data)"
         >
         <!-- {{ beat?.beatName }} -->
           <ion-col size="10">
-            <h2>Distributor {{i+1}}</h2>
+            <h2>{{data?.soId?.fullName}}</h2>
           </ion-col>
           <ion-col size="2">
             <div class="chevron-section">
@@ -65,32 +59,4 @@
     </div>
 
   </div>
-  <ion-modal
-    trigger="open-modal"
-    [initialBreakpoint]="0.30"
-    [breakpoints]="[0, 0.25, 0.5, 0.75]"
-    handleBehavior="cycle"
-    
-  >
-    <ng-template>
-      <ion-content class="ion-padding">
-        <div class="ion-margin-top">
-          <ion-row>
-            <p> Create Beat</p>
-              <ion-input
-                fill="outline"
-                placeholder="Enter Beat Name"
-                [(ngModel)]="beatName"
-              ></ion-input>
-            </ion-row>
-            <ion-row class="ion-justify-content-end">
-              <ion-button shape="round" class="ion-margin-top" (click)="callAddBeat()">Add</ion-button>
-            </ion-row>
-          <!-- <ion-label>Create New Beat</ion-label>
-          <ion-input fill="outline" placeholder="Enter Beat Name"></ion-input>
-          <ion-button shape="round" class="ion-margin-top">Add</ion-button> -->
-        </div>
-      </ion-content>
-    </ng-template>
-  </ion-modal>
 </ion-content>

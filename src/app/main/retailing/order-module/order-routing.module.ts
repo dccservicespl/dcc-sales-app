@@ -5,7 +5,7 @@ import { NoOrderResonComponent } from './no-order-reson/no-order-reson.component
 
 const routes: Routes = [
   {
-    path: '',
+    path: 'add-order',
     component: AddOrderComponent,
   },
   {
