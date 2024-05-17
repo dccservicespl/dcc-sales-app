@@ -20,7 +20,9 @@
 
           <ion-label>{{ p.title }}</ion-label>
         </ion-item>
+      
       </ion-menu-toggle>
+
       <!-- <ion-menu-toggle auto-hide="false">
         <ion-item  lines="none"  [routerLink]="['users/profile/attandance-summary']">
           <ion-icon aria-hidden="true" slot="start" [ios]="p.icon + '-outline'" [md]="p.icon + '-sharp'"></ion-icon>
@@ -29,6 +31,19 @@
         </ion-item>
       </ion-menu-toggle> -->
     </ion-list>
-  </ion-content>
+
+
+
+  </ion-content>   
+  <ion-footer class="sidebar-footer">
+    <section>
+      <ion-row>
+        <ion-col size="12">
+          <ion-button fill="clear" class="button5 color_box12"> Day End </ion-button>
+     
+        </ion-col>
+      </ion-row>
+    </section>
+  </ion-footer>
 </ion-menu>
 
