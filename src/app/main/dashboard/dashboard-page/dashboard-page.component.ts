@@ -63,7 +63,7 @@ export class DashboardPageComponent {
       routing:'/main/retailing/beat-list',  boxclass:"color_box8"
     },
     {
-      id:2, name: 'Official Work', src:'assets/images/Official-Work.png', page:'',
+      id:2, name: 'Official Work', src:'assets/images/Official-Work.png', page:'', 
       routing:'/main/officialWork/officialWorkType' , boxclass:"color_box6"
     },
     {
@@ -72,7 +72,7 @@ export class DashboardPageComponent {
     },
     {
       id:4, name: 'Mark Leave', src:'assets/images/mark-leave.png', page:'',
-      routing:'', boxclass:"color_box4"
+      routing:'/main/markleave', boxclass:"color_box4"
     }
   ];
 
