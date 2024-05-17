@@ -102,21 +102,23 @@ export class OfficeWorkStartEndComponent {
       dailyActivityId: {
         id: this.activityId,
       },
-      userRemarks:this.reasonData
+      userRemarks:this.reasonData,
+      systemRemarks:this.officeWorkDetail.subReason
     };
     if(this.tourPlanId) {
       payload.tourPlanDtlId = {
         id: this.tourPlanId.id,
       }
-      if(this.tourPlanId.tourPlanActivityMstId.tourPlanActivityName === this.officeWorkDetail.subReason){
-          payload.systemRemarks = this.tourPlanId.tourPlanActivityMstId.tourPlanActivityName
-      }else {
-        payload.systemRemarks = this.officeWorkDetail.subReason
-      }
+      // if(this.tourPlanId.tourPlanActivityMstId.tourPlanActivityName === this.officeWorkDetail.subReason){
+      //     payload.systemRemarks = this.tourPlanId.tourPlanActivityMstId.tourPlanActivityName
+      // }else {
+      //   payload.systemRemarks = this.officeWorkDetail.subReason
+      // }
       
-    }else{
-      payload.systemRemarks = this.officeWorkDetail.subReason
     }
+    // else{
+    //   payload.systemRemarks = this.officeWorkDetail.subReason
+    // }
     
 
     console.log("check Payload---->",payload);
