@@ -1185,4 +1185,18 @@ capacitor-google-map {
 	display: inherit;
 }
 
+.sidebar-footer{
+  box-shadow: none;
+}
 
+.sidebar-footer .md{
+padding: 0;
+margin: 0;
+}
+
+.sidebar-footer .button5 {
+  width: 100%;
+  color: #ffffff;
+  padding: 5px 0;
+  margin: 0 auto;
+}

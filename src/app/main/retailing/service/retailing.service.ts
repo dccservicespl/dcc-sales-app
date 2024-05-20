@@ -56,5 +56,15 @@ export class RetailingService {
     return this.httpService.post(`/so/activity/saveSOActivity`, payload);
   }
 
+  fetchDistributorDetails(soId: any):Observable<Object> {
+    return this.httpService.get(`/so/activity/fetchDistributorOfUser?soId=${soId}`);
+  }
+
+  saveOrder(payload: any):Observable<Object> {
+    return this.httpService.post(`/so/activity/saveOrder`, payload);
+  }
+
+  
+
 
 }

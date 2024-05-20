@@ -41,6 +41,9 @@ export class AddOrderComponent implements OnInit {
   showSecondDiv: boolean = false;
   outlet1: any
   routerState: any;
+  beatId: any;
+  showNextButton: boolean = true;
+  existingOutletActivity: any;
 
   constructor(
     private retailService: RetailingService,
@@ -58,14 +61,21 @@ export class AddOrderComponent implements OnInit {
     this.currentDate = this.datePipe.transform(new Date(), 'yyyy-MM-dd');
 
     this.currentMonth = new Date().getMonth();
-    this.outlet1 = JSON.parse(localStorage.getItem('outlet') || '')
-
+    this.outlet1 = JSON.parse(localStorage.getItem('outlet') || '');
+    this.beatId = JSON.parse(localStorage.getItem('beatId') || '');
     // this.platform.backButton.subscribe(() => {
     //   console.log('Back button Pressed');
     // });
     this.platform.backButton.subscribeWithPriority(10, () => {
       this.goToBackPage();
     });
+
+    this.routerState = this.router.getCurrentNavigation()?.extras.state;
+    console.log('routerState-->> ', this.routerState);
+
+    this.existingOutletActivity = JSON.parse(localStorage.getItem('outletActivity') || '');
+    console.log('this.existingOutletActivity-->> ', this.existingOutletActivity);
+    
   }
 
   message = '';
@@ -89,9 +99,6 @@ export class AddOrderComponent implements OnInit {
     }
   }
   ngOnInit() {
-    this.routerState = this.router.getCurrentNavigation()?.extras.state;
-    console.log('routerState-->> ', this.routerState);
-    
     this.fetchProductList();
     this.createProductForm();
     this.addSubcategories();
@@ -101,17 +108,16 @@ export class AddOrderComponent implements OnInit {
 
   ionViewDidEnter() {
     
-    
-    const purchaseEntryResponse = JSON.parse(
-      localStorage.getItem('purchaseEntryResponse') || ''
-    );
-    if (
-      purchaseEntryResponse === undefined ||
-      purchaseEntryResponse === null ||
-      purchaseEntryResponse === ''
-    ) {
-      this.router.navigate(['/users/purchase']);
-    }
+    // const purchaseEntryResponse = JSON.parse(
+    //   localStorage.getItem('purchaseEntryResponse') || ''
+    // );
+    // if (
+    //   purchaseEntryResponse === undefined ||
+    //   purchaseEntryResponse === null ||
+    //   purchaseEntryResponse === ''
+    // ) {
+    //   this.router.navigate(['/users/purchase']);
+    // }
   }
 
   createProductForm() {
@@ -506,49 +512,25 @@ export class AddOrderComponent implements OnInit {
   }
 
   showSubmitButton = true;
-  savePurchase(stockStatus: any) {
-    // this.modal.dismiss();
-    // return
-
+  saveOrder() {
     this.showSubmitButton = false;
-    const productFormData = this.productForm.value;
-    // console.log('Product Form Data-->> ', productFormData);
-    const purchaseEntryResponse = JSON.parse(
-      localStorage.getItem('purchaseEntryResponse') || ''
-    );
-
-    const poMonth = new Date(purchaseEntryResponse.poDate);
-
     const payloadData = {
-      id: purchaseEntryResponse.id,
-      activityType: purchaseEntryResponse.activityType,
-      transactionType: purchaseEntryResponse.transactionType,
-      userId: { id: this.userDetails?.userId },
+      soId: { id: this.userDetails?.userId },
+      beatId: {id:this.beatId},
       createdBy: this.userDetails?.userId,
       updatedBy: this.userDetails?.userId,
-      outlet: { id: this.outlet.id },
-      totalNoOfItem:
-        +this.currentMonth !== +poMonth.getMonth() ? 0 : this.totalQuantity,
-      totalNoOfItemUpdated:
-        +this.currentMonth !== +poMonth.getMonth() ? this.totalQuantity : 0,
-      totalAmountOfItem:
-        +this.currentMonth !== +poMonth.getMonth() ? 0 : this.grandTotal,
-      totalAmountOfItemUpdated:
-        +this.currentMonth !== +poMonth.getMonth() ? this.grandTotal : 0,
-      invoiceNo: purchaseEntryResponse.invoiceNo,
-      poDate: purchaseEntryResponse.poDate,
-      transactionDate: purchaseEntryResponse.poDate,
-      isDamageReturn: purchaseEntryResponse.isDamageReturn,
-      stockStatus:
-        stockStatus === 'Draft'
-          ? stockStatus
-          : +this.currentMonth !== +poMonth.getMonth()
-          ? 'Prev_Adj'
-          : stockStatus,
-      stockEntryDtlVo: this.arrangeStockEntryDtlData(),
+      outletId: { id: this.outlet1.id },
+      distributorId: {id: this.routerState['distributorId']},
+      totalNoOfItem: this.totalQuantity,
+      totalAmountOfItem: this.grandTotal,
+      orderStatus: 'Submitted',
+      orderDtlVo: this.arrangeOrderEntryDtlData(),
     };
 
-    if (payloadData.stockEntryDtlVo.length > 0) {
+    console.log('payloadData-->> ', payloadData);
+    
+    // return
+    if (payloadData.orderDtlVo.length > 0) {
       // console.log('Po Date Month-->> ', poMonth.getMonth());
       // console.log('this.currentMonth-->> ', this.currentMonth);
       // console.log('payloadData--> ', payloadData);
@@ -560,26 +542,20 @@ export class AddOrderComponent implements OnInit {
         })
         .then((loading: any) => {
           loading.present();
-          this.retailService.savePurchase(payloadData)?.subscribe({
+          this.retailService.saveOrder(payloadData)?.subscribe({
             next: (res: any) => {
               loading.dismiss();
               this.showSubmitButton = true;
               if (res.status === 200) {
                 this.modal.dismiss();
                 loading.dismiss();
-                this.presentToast(
-                  `Your purchase entry ${stockStatus} successfully.`
-                );
-                // this.ionLoaderService.dismissLoader();
-                // localStorage.removeItem('purchaseEntryResponse');
-                localStorage.setItem(
-                  'purchaseEntryResponse',
-                  JSON.stringify(null)
-                );
+
+                this.saveActivity(res?.data?.id);
+                
                 this.productForm.reset();
                 this.grandTotal = 0;
                 this.totalQuantity = 0;
-                this.router.navigate(['/users/dashboard']);
+                
               }
             },
             error: (err: any) => {
@@ -596,20 +572,11 @@ export class AddOrderComponent implements OnInit {
     }
   }
 
-  stockEntryDtlArr: any = [];
-  arrangeStockEntryDtlData() {
-    this.stockEntryDtlArr = [];
+  orderEntryDtlArr: any = [];
+  arrangeOrderEntryDtlData() {
+    this.orderEntryDtlArr = [];
     const categories = this.productForm.value.categories;
     // console.log('categories--> ', categories);
-    const purchaseEntryResponse = JSON.parse(
-      localStorage.getItem('purchaseEntryResponse') || ''
-    );
-
-    const poMonth = new Date(purchaseEntryResponse?.poDate);
-
-    console.log('Po Date Month-->> ', poMonth.getMonth());
-    console.log('this.currentMonth-->> ', this.currentMonth);
-
     for (let indexCat = 0; indexCat < categories.length; indexCat++) {
       const subCategories = categories[indexCat].subcategories;
       // console.log('subCategories--> ', subCategories);
@@ -619,42 +586,49 @@ export class AddOrderComponent implements OnInit {
         indexSubCat++
       ) {
         const product = subCategories[indexSubCat].products;
-        // console.log('product--> ', product);
         for (let indexProd = 0; indexProd < product.length; indexProd++) {
-          // console.log('productIndex--> ', product[indexProd]);
           if (+product[indexProd].quantity > 0) {
-            // console.log("in if.....");
-
             const prodObject = {
               productId: { id: product[indexProd].id },
-              noOfPcs:
-                this.currentMonth !== +poMonth.getMonth()
-                  ? 0
-                  : product[indexProd].quantity,
-              noOfPcsUpdated:
-                this.currentMonth !== +poMonth.getMonth()
-                  ? product[indexProd].quantity
-                  : 0,
-              amount:
-                this.currentMonth !== +poMonth.getMonth()
-                  ? 0
-                  : product[indexProd].totalPriceProduct,
-              amountUpdated:
-                this.currentMonth !== +poMonth.getMonth()
-                  ? product[indexProd].totalPriceProduct
-                  : 0,
+              productMRP: product[indexProd].productMRP,
+              noOfProduct: product[indexProd].quantity,
+              amountOfProduct: product[indexProd].totalPriceProduct,
               categoryName: categories[indexCat].name,
               subCategoryName: subCategories[indexSubCat].name,
             };
             console.log('prodObject->', prodObject);
 
-            this.stockEntryDtlArr.push(prodObject);
+            this.orderEntryDtlArr.push(prodObject);
           }
         }
       }
     }
 
-    return this.stockEntryDtlArr;
+    return this.orderEntryDtlArr;
+  }
+
+  saveActivity(orderId:any){
+    const payload = this.existingOutletActivity;
+    payload.systemRemarks = 'Distance from outlet is: '+ this.routerState['outletdistance'] + ' m';
+    payload.orderId = orderId;
+    payload.orderValue = this.grandTotal;
+    payload.endTimeDate = new Date().toISOString();
+    if(payload){
+      this.retailService.saveSoActivity(payload).subscribe((res:any)=> {
+        if(res.status === 200){
+          console.log(res?.data);
+          localStorage.setItem('outletActivity','');
+          this.presentToast(
+            `Your order entry saved successfully.`
+          );
+          this.router.navigate(['/main/retailing/outlet-list',this.beatId])
+        }
+      }),
+      (err:any) => {
+        console.log(err);
+        
+      }
+    }
   }
 
   ionViewDidLoad() {
@@ -785,14 +759,21 @@ export class AddOrderComponent implements OnInit {
     this.goToBackPage()
   }
 
-  onNextClick(){
-    if(this.totalQuantity<=0){
-      this.router.navigate(['/main/retailing/order/no-orderReson'])
+  onNextClick(type:any){
+    if(type === 'next'){
+      if(this.totalQuantity<=0){
+        this.router.navigate(['/main/retailing/order/no-orderReson'])
+      }
+      else{
+        this.showNextButton = false;
+        this.showFirstDiv = false;
+        this.showSecondDiv = true;
+      }
+    }else{
+      // this.showNextButton = false;
+      this.saveOrder();
     }
-    else{
-      this.showFirstDiv = false;
-      this.showSecondDiv = true;
-    }
+    
    
   }
 

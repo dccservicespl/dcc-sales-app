@@ -17,6 +17,7 @@ export class OutletDashboardComponent  {
   outlet:any
   beatId:any
   userDetails: any;
+  attendanceButton: boolean = true;
 
   constructor(private route : Router,
     private activatedRoute : ActivatedRoute,
@@ -32,8 +33,8 @@ export class OutletDashboardComponent  {
 
 
   ionViewDidEnter(){
-    this.attendance = JSON.parse(localStorage.getItem('attendance') || 'false');
-    console.log("Currecnt attendance:", this.attendance);
+    this.attendance = JSON.parse(localStorage.getItem('attendance') || '');
+    this.checkTodaysAttendance(this.attendance );
     this.loadingController.create({
       message: 'Loading...'
     }).then((loading:any) => {
@@ -41,13 +42,19 @@ export class OutletDashboardComponent  {
       console.log();
       const outletActivity = JSON.parse(localStorage.getItem('outletActivity') || '');
       if(outletActivity === ''){
-        // this.callOutletDetails().subscribe({
-        // });
         this.saveLogAndActivity();
       }
       loading.dismiss()
     })
     
+    
+  }
+  checkTodaysAttendance(data:any) {
+    if(data?.date === this.datePipe.transform(new Date(), 'YYYY-MM-dd')){
+      this.attendanceButton = false;
+    }else{
+      this.attendanceButton = true;
+    }
     
   }
   saveLogAndActivity() {
