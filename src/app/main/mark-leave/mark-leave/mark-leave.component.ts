@@ -1,4 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import { OfficialWorkService } from '../../official-work/service/official-work.service';
+import { Router } from '@angular/router';
+import { ToastController } from '@ionic/angular';
 
 @Component({
   selector: 'app-mark-leave',
@@ -7,6 +10,104 @@ import { Component, OnInit } from '@angular/core';
 })
 export class MarkLeaveComponent   {
 
-  constructor() { }
+currDate = new Date();
+comment:string=''
+userDetails: any;
+activityId: any;
+leaveActiType: any
+selctedChip : any;
+event:any
+chipId:any
+tourPlanId:any;
 
-}
+  constructor( private officialWorkService : OfficialWorkService,private router: Router,private toastController: ToastController) {
+    this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
+    this.leaveActiType = [
+      
+      {id: 2,name: 'Leave', selected: true},
+      {id: 3,name: 'Holiday', selected: false},
+      {id: 4, name: 'Weekly Off', selected: false},
+    ];
+    this.selctedChip=2
+    const tourPlanIdString = localStorage.getItem('tourPlanDtlId');
+    this.tourPlanId = tourPlanIdString ? JSON.parse(tourPlanIdString) : null;
+   }
+   ngOnInit() {
+   
+    this.selctedChip = 2; 
+    this.comment = '';
+  }
+
+   changeSelectedChip(event:any, chipId:any){
+    console.log(event,chipId);
+    this.event=event
+    this.chipId=chipId
+    console.log(event,chipId);
+    if(event === 'Weekly Off'){
+      this.selctedChip = chipId
+    }else if(event === 'Leave'){
+      this.selctedChip = chipId
+    }else{
+      this.selctedChip = chipId
+    }
+  }
+
+
+
+    goToDashboard() {
+      const payload: any = {
+        activityDate: this.currDate,
+        soId: {
+          id: this.userDetails.userId,
+        },
+        dailyActivityId: {
+          id: this.chipId,
+        },
+        userRemarks:this.comment,
+        systemRemarks:this.event
+      };
+      if(this.tourPlanId) {
+        payload.tourPlanDtlId = {
+          id: this.tourPlanId.id,
+        }
+      }
+      console.log("check Payload---->",payload);
+      this.officialWorkService.saveOfficialActivity(payload)?.subscribe({
+        next: (data:any) => {
+          if(data.status === 200){
+            console.log("Activity Add successfully", data);
+            this.showToast();
+
+          this.router.navigate(['/main']);
+          }else{
+            console.error("Faild to add activity", data.status)
+          }
+        },
+        error: (err:any) => {
+          console.log(err);
+          
+        }
+      })
+      
+    }
+    async presentToast(msg: any) {
+      const toast = await this.toastController.create({
+        message: `${msg}`,
+        duration: 2500,
+        position: 'top',
+      });
+  
+      await toast.present();
+    }
+  
+    showToast(){
+      this.presentToast('Your Mark Leave Submitted Successfully.');
+      this.presentToast('Please Enter Comment.');
+    }
+  
+    showToast1(){
+      this.presentToast('Please Enter Comment.');
+    }
+
+    
+  }

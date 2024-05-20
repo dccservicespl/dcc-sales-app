@@ -88,7 +88,7 @@ export class OfficeWorkStartEndComponent {
     }, 10);
   }
 
-  goToNextPage() {
+  goToDashboard() {
     this.endDateTime = new Date().toISOString()
     console.log('End Date time', this.endDateTime);
 
