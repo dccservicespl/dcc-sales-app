@@ -1200,3 +1200,138 @@ margin: 0;
   padding: 5px 0;
   margin: 0 auto;
 }
+
+.performance-section{
+  padding: 0;
+	margin:15px auto;
+  text-align: center;  
+  color: #555;
+  font-size: 17px;
+}
+
+
+.performance_box {
+	width: 50px;
+	height: 50px;
+	border-radius: 50%;
+	background: #ffffff;
+  color: #979797;
+  font-size:14px;
+	line-height: 47px;
+	text-align: center;
+	padding: 0;
+	margin: 5px;
+	border-width: 3px !important;
+}
+.Value_box{
+  padding: 0;
+	margin:5px 0;
+}
+
+.Value_box p {
+	padding: 0;
+	margin: 0;
+	color: #979797;
+	font-size: 13px;
+	font-weight: 300;
+}
+
+.Value_box h4{
+  padding: 0;
+  margin: 0;
+  color: #8cc844;
+  font-size:17px;
+}
+
+.table table {
+  padding: 0;
+  margin: 10px auto;
+  width: 100%;
+}
+.table thead tr th, .table tbody tr td {
+  padding: 5px;
+  margin: 0 auto;
+  border: 1px solid #a0a0a0;
+  font-size: 12px;
+  font-weight: 300;
+}
+.table thead tr th {
+  text-align: left;
+}
+.table table {
+  background: #ffffff;
+}
+.table table thead tr {
+  background: #cdcdcd;
+}
+.table2 table {
+  padding: 0;
+  margin: 10px auto;
+  width: 100%;
+}
+.table2 thead tr th, .table2 tbody tr td {
+  padding: 0 0;
+  margin: 0 auto;
+  border: 1px solid #ffffff;
+  font-size: 12px;
+  font-weight: 300;
+}
+.table2 thead tr th {
+  text-align: left;
+}
+.table2 table {
+  background: #ffffff;
+}
+.table2 .md {
+  font-size: 12px;
+  font-weight: 300;
+  padding: 0px;
+}
+.table3 table {
+  padding: 0;
+  margin: 10px auto;
+  width: 100%;
+}
+.table3 thead tr th, .table3 tbody tr td {
+  padding: 5px;
+  margin: 0 auto;
+  border: 1px solid #a0a0a000;
+  font-size: 12px;
+  font-weight: 300;
+}
+.table3 thead tr th {
+  text-align: left;
+}
+.table3 table {
+  background: #ffffff;
+}
+.table3 table thead tr th {
+	color: #696969;
+	font-size: 13px;
+	font-weight: 500;
+}
+.table3 span {
+	color: #308faf;
+	font-size: 15px;
+}
+.table4{
+  padding: 0;
+  margin: 0 auto 20px;
+}
+.table4 .md {
+  color: #696969;
+	font-size: 13px;
+	font-weight: 300;
+}
+.table4 span {
+	color: #308faf;
+	font-size: 15px;
+}
+
+.table4 .table4-background:nth-of-type(2n+1) {
+  background: #ffffff;
+}
+
+.table4 .table4-background:nth-of-type(2n) {
+  background: #f5f5f5;
+}
