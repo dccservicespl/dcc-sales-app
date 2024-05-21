@@ -1,3 +1,53 @@
-<p>
-  joint-work-reason works!
-</p>
+<ion-header class="header-section">
+  <ion-toolbar class="header-section-bg">
+    <ion-buttons slot="start">
+      <ion-back-button> </ion-back-button>
+      <ion-title>Joint Work Reason </ion-title>
+    </ion-buttons> 
+    <ion-text slot="end">
+      <!-- <ion-button class="button3"  expand="block">
+        <ion-icon name="add-circle-outline"></ion-icon>&nbsp;
+        Create Beat
+        </ion-button> -->
+    </ion-text>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" fullscreen class="body-section">
+  <div class="ion-container">
+
+        <ion-row class="textarea_box">
+          <ion-col size="12">
+            <ion-textarea  label="Comment"  labelPlacement="floating" fill="outline" placeholder="Enter text"  [autoGrow]="true"></ion-textarea>
+          </ion-col>
+        </ion-row>
+
+  </div>
+</ion-content>
+<footer class="footer-section">
+  <section class="footer-box-button">
+    <ion-row>
+      <ion-col size="12">
+        <ion-button fill="clear" class="button5 color_box11" *ngIf="!officeReason"> Next </ion-button>
+        <ion-button fill="clear" class="button5 color_box1"  *ngIf="officeReason"> Next </ion-button>
+      </ion-col>
+    </ion-row>
+  </section>
+</footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

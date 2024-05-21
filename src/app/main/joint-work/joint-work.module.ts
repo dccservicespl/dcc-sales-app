@@ -13,7 +13,8 @@ import { JointWorkWithComponent } from './joint-work-with/joint-work-with.compon
   imports: [
     CommonModule,
     JointWorkRoutingModule,
-    IonicModule,FormsModule
+    IonicModule, 
+    FormsModule
   ]
 })
 export class JointWorkModule { }

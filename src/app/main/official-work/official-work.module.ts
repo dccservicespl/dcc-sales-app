@@ -17,7 +17,8 @@ import { FormsModule } from '@angular/forms';
   imports: [
     CommonModule,
     OfficialWorkRoutingModule,
-    IonicModule, FormsModule
+    IonicModule, 
+    FormsModule
   ]
 })
 export class OfficialWorkModule { 

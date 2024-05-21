@@ -5,10 +5,10 @@ import { Component, OnInit } from '@angular/core';
   templateUrl: './joint-work-reason.component.html',
   styleUrls: ['./joint-work-reason.component.scss'],
 })
-export class JointWorkReasonComponent  implements OnInit {
+export class JointWorkReasonComponent  {
 
   constructor() { }
 
-  ngOnInit() {}
+
 
 }
