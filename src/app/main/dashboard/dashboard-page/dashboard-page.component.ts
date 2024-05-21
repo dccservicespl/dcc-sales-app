@@ -78,7 +78,7 @@ export class DashboardPageComponent {
     },
     {
       id:3, name: 'Joint Work', src:'assets/images/joint-work.png', page:'',
-      routing:'', boxclass:"color_box5"
+      routing:'/main/joint-work', boxclass:"color_box5"
     },
     {
       id:4, name: 'Mark Leave', src:'assets/images/mark-leave.png', page:'',
