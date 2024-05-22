@@ -19,19 +19,18 @@
     height: 100vh;
 }
 
-.sw-container{
-    margin: 15px;
+.sw-container{ 
+    margin: 20px auto;
     background-image: linear-gradient(to right,#6288df,#7774ed);
-    padding: 15px 20px;
+    padding: 15px;
     border-radius: 10px;
     color:#fff; 
     text-align: center;
-    width:300px;
+    width:100%;
     box-shadow: 0 3px 6px rgba(129,129,129,0.16),
     0 3px 6px rgba(105,105,105,0.23);
 }
 
 .stopwatch{
     font-size: 35px;
-    margin-bottom: 15px;
 }

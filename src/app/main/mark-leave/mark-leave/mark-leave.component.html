@@ -19,7 +19,7 @@
       <ion-row class="months-box">
         <ion-col>
           <ion-chip [id]="+chip.id" color="{{+chip.id === +selctedChip ? 'primary' : 'secondary'}}" 
-        *ngFor="let chip of leaveActiType;" (click)="changeSelectedChip(chip.name, chip.id)">
+        *ngFor="let chip of leaveActiType;" (click)="changeSelectedChip(chip.name, chip.id)" class="markleave-label">
          <ion-label>{{chip.name}}</ion-label>
         </ion-chip>
         </ion-col>
