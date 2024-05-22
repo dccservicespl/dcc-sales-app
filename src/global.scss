@@ -1073,7 +1073,7 @@ capacitor-google-map {
 
 .watch_img_box{
   padding: 10px;
-  margin: 20px auto 10px;
+  margin: 20px auto 0;
   width: 100px;
   height: auto;  
 }
@@ -1084,6 +1084,44 @@ capacitor-google-map {
   width: 100%;
   height: auto;
 }
+
+.watch_box{
+  padding: 0;
+  margin:  auto ;
+}
+
+
+.watch_box table {
+	padding: 0;
+	margin: 0 auto;
+	width: auto;
+	background: #ffffff;
+}
+
+.watch_box thead tr th, 
+.watch_box tbody tr td {
+	padding: 1px;
+	margin: 0 auto;
+	border: 1px solid #ffffff;
+  text-align: center;
+}
+.watch_box thead tr th{
+  font-size: 13px;	
+  font-weight: 300;
+  color: #8f8f8f;
+}
+.watch_box tbody tr td {
+  font-size: 35px;	
+  font-weight: 500;
+  color: #6288df;
+}
+
+
+
+
+
+
+
 
 .close-outline-button {
   position: absolute;
