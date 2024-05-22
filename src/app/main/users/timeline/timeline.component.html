@@ -2,7 +2,7 @@
   <ion-toolbar class="header-section-bg">
     <ion-buttons slot="start">
       <ion-back-button></ion-back-button>
-      <ion-title>Office Reason Works </ion-title>
+      <ion-title>Today's Timeline </ion-title>
     </ion-buttons>
     <ion-text slot="end"> 
       <!-- <ion-button class="button3"  expand="block">
@@ -19,124 +19,143 @@
         <div class="card-section">
           <ion-grid>
             <ion-row>
-              <ion-col>
+              <ion-col *ngIf="timelineData && timelineData.length > 0">
                 <h2>Day Start</h2>
-                <p>10:45 AM</p>
+                <p>{{ timelineData[0].activity_date | date: 'HH:mm:ss a' }}</p>
               </ion-col>
             </ion-row>
           </ion-grid>
         </div>
       </div>
-      <div class="container left">
-        <div class="card-section">
-          <h2><span> Retailing </span> 
-            <!-- <font> Physical </font> --> 
-            <font>OVC </font> 
-            <!-- <font>Telephonic </font> --> 
-          </h2>
-          <div class="timecard">
-            <h4>Anandomayee Bhandar</h4>
-            <h5>Alambagh Ashiyana</h5>
+      <div class="container left" *ngFor="let item of timelineData">
+        <!-- end_time_date if present then show all details -->
+        <div class="card-section"  *ngIf="item.end_time_date">
+          <!-- if daily_activity_sub === 'No Order' then show the no order reson part -->
+          <div *ngIf="item.daily_activity_sub==='No Order'">
+            <h2><span>{{item.daily_activity}}</span> 
+              <!-- <font> Physical </font> --> 
+              <font>{{item.daily_activity_sub}}</font> 
+              <!-- <font>Telephonic </font> --> 
+            </h2>
+            <div class="timecard">
+              <h4>{{item.outlet_name}}</h4>
+              <h5>{{item.beat_name}}</h5>
+            </div>
+            <div class="table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Total Time</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>{{item.start_time_date | date: 'HH:mm:ss a'}}</td>
+                    <td>{{item.end_time_date | date: 'HH:mm:ss a'}}</td>
+                    <td>{{item.working_hour}} Min</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="timecard">
+              <h3><b>No Order Reason:</b></h3>
+              <p>{{item.parent_no_order_reason}}</p>
+               <p>{{item.no_order_reason}}</p>
+            </div>
+
           </div>
-          <div class="table">
-            <table>
-              <thead>
-                <tr>
-                  <th>Start Time</th>
-                  <th>End Time</th>
-                  <th>Total Time</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>11:40 AM</td>
-                  <td>12:20 PM</td>
-                  <td>40 Min</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="table2">
-            <ion-row>
-              <ion-col>Order Value</ion-col>
-              <ion-col> </ion-col>
-              <ion-col style="text-align: center;">Order Qty</ion-col>
-            </ion-row>
-            <div style="height:3px;">&nbsp; </div>
-            <ion-row>
-              <ion-col><b> ₹ 12520.00 </b></ion-col>
-              <ion-col> </ion-col>
-              <ion-col style="text-align: center;"><b>10 </b></ion-col>
-            </ion-row>
-          </div>
-        </div>
-      </div>
-      <div class="container left">
-        <div class="card-section">
-          <h2><span> Retailing </span> 
-            <!-- <font> Physical </font> --> 
-            <font>OVC </font> 
-            <!-- <font>Telephonic </font> --> 
-          </h2>
-          <div class="timecard">
-            <h4>Anandomayee Bhandar</h4>
-            <h5>Alambagh Ashiyana</h5>
-          </div>
-          <div class="table">
-            <table>
-              <thead>
-                <tr>
-                  <th>Start Time</th>
-                  <th>End Time</th>
-                  <th>Total Time</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>11:40 AM</td>
-                  <td>12:20 PM</td>
-                  <td>40 Min</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="timecard">
-            <h3>No Order Reason</h3>
-            <p>The Indian rupee is the official currency in India. The rupee is subdivided into 100 paise. The
-              issuance of the currency is controlled by the Reserve Bank of India. </p>
-          </div>
-        </div>
-      </div>
-      <div class="container left red">
-        <div class="card-section">
-          <h2><span> Retailing </span> 
-            <!-- <font> Physical </font> --> 
-            <!-- <font>OVC </font>  --> 
-            <!-- <font>Telephonic </font> --> 
-          </h2>
-          <div class="timecard">
-            <h4>Anandomayee Bhandar</h4>
-            <h5>Alambagh Ashiyana</h5>
-          </div>
-          <div class="table">
-            <table>
-              <thead>
-                <tr>
-                  <th>Start Time</th>
-                  <th>End Time</th>
-                  <th>Total Time</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>11:40 AM</td>
-                  <td>00:00 PM</td>
-                  <td>0 Min</td>
-                </tr>
-              </tbody>
-            </table>
+           <!-- if daily_activity_sub !== 'No Order' then show other details -->
+          <div *ngIf="item.daily_activity_sub!=='No Order'">
+            <h2><span>{{item.daily_activity}}</span> 
+              <font>{{item.daily_activity_sub}}</font> 
+            </h2>
+            <div class="timecard">
+              <h4>{{item.outlet_name}}</h4>
+              <h5>{{item.beat_name}}</h5>
+            </div>
+            <div class="table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Total Time</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>{{item.start_time_date | date: 'HH:mm:ss a'}}</td>
+                    <td>{{item.end_time_date | date: 'HH:mm:ss a'}}</td>
+                    <td>{{item.working_hour}} Min</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- if daily_activity not equal official Work then only show order details -->
+            <div class="table2" *ngIf="item.daily_activity !=='Official Work'">
+              <ion-row>
+                <ion-col>Order Value</ion-col>
+                <ion-col> </ion-col>
+                <ion-col style="text-align: center;">Order Qty</ion-col>
+              </ion-row>
+              <div style="height:3px;">&nbsp; </div>
+              <ion-row>
+                <ion-col><b> ₹ {{item.order_value}}.00</b></ion-col>
+                <ion-col> </ion-col>
+                <ion-col style="text-align: center;"><b>{{item.total_no_of_item}}</b></ion-col>
+              </ion-row>
+            </div>
+
           </div>
         </div>
+        <!-- end time not present then show in red color box -->
+        <div class="red">
+          <div class="card-section red" *ngIf="!item.end_time_date">
+            <h2><span>Switched To {{item.daily_activity}}</span> 
+              <!-- <font>{{item.daily_activity_sub}}</font>  -->
+            </h2>
+            <div class="timecard">
+              <h4>{{item.outlet_name}}</h4>
+              <h5>{{item.beat_name}}</h5>
+            </div>
+            <div class="table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Total Time</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>{{item.start_time_date | date: 'HH:mm:ss a'}}</td>
+                    <td>{{item.end_time_date | date: 'HH:mm:ss a'}}</td>
+                    <td>0 Min</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table2" *ngIf="item.end_time_date">
+              <ion-row>
+                <ion-col>Order Value</ion-col>
+                <ion-col> </ion-col>
+                <ion-col style="text-align: center;">Order Qty</ion-col>
+              </ion-row>
+              <div style="height:3px;">&nbsp; </div>
+              <ion-row>
+                <ion-col><b> ₹ {{item.order_value}}</b></ion-col>
+                <ion-col> </ion-col>
+                <ion-col style="text-align: center;"><b>{{item.total_no_of_item}}</b></ion-col>
+              </ion-row>
+            </div>  
+          </div>
+
+        </div>
+        
       </div>
     </div>
   </div>
