@@ -23,18 +23,36 @@
         </ion-col>
       </ion-row>
     </section>
-    <section class="card-section">
+    <section class="card-section" style="padding: 20px !important;">
       <div class="watch_img_box">
         <img src="assets/images/watch_img.png" alt="">
       </div>
-    </section>
-    <section class="sw-container">
-      <div class="stopwatch">
-        <span>{{hr}}:</span>
-        <span>{{min}}:</span>
-        <span>{{sec}}</span>
+      <div class="watch_box">
+      <table>
+        <thead>
+          <tr>
+            <th>Hour</th>
+            <th></th>            
+            <th>Minute</th>
+            <th></th>               
+            <th>Second</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>{{hr}}</td>
+            <td>:</td>            
+            <td>{{min}}</td>
+            <td>:</td>               
+            <td>{{sec}}</td>
+          </tr>
+        </tbody>
+      </table>
+
       </div>
+
     </section>
+
   </div>
 </ion-content>
 
