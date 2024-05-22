@@ -13,6 +13,7 @@ export class TimelineComponent   {
   soId:any
   timelineData: any[] = [];
   currentDate:any
+  noDataFoundShow:boolean=false
 
 
   constructor(private userService :UserService,private datePipe: DatePipe) { 
@@ -33,8 +34,8 @@ export class TimelineComponent   {
   callTimeLine() {
     const payload = {
       soId: this.soId,
-      activityDate: "2024-05-23"
-      // activityDate:this.currentDate
+      // activityDate: "2024-05-17"
+      activityDate:this.currentDate
     };
   
     this.userService.fetchTimeLine(payload)?.subscribe({
@@ -45,12 +46,14 @@ export class TimelineComponent   {
           this.timelineData = data.data;
           console.log("After store data ",this.timelineData);
         } else {
+          
           console.error('Failed to fetch:', data.status, data.message);
         }
       },
       error: (error: any) => {
         console.error("Error fetching timeline:", error);
-        if (error.status === 406) {
+        if (error.status === 404) {
+          this.noDataFoundShow=true
           console.log("Specific error 406:", error);
         }
       },
