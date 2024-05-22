@@ -15,33 +15,9 @@
 
 <ion-content [fullscreen]="true" fullscreen class="body-section">
   <div class="ion-container">
-    <!-- <ion-list class="card-section"  *ngFor="let data of officialWorkTypeList">
-      <ion-row
-        class="Beat-section"
-        style="padding: 10px 10px"
-        (click)="goToOfficeReson(data.id,data.dailyActivitySub)"
-      >
-        <ion-col size="10">
-          <h2>{{data.dailyActivitySub}}</h2>
-        </ion-col>
-        <ion-col size="2">
-          <div class="chevron-section">
-            <ion-icon name="chevron-forward-outline"></ion-icon>
-          </div>
-        </ion-col>
-      </ion-row>
-    </ion-list> -->
-
-
-
-
-
-
 
     <div class="card-section" style="padding:10px !important;">
-
       <ng-container>
-
         <ion-list class="card-section2"  *ngFor="let data of officialWorkTypeList">
           <ion-row class="Beat-section" (click)="goToOfficeReson(data.id,data.dailyActivitySub)">
             <ion-col size="10">
@@ -54,14 +30,8 @@
             </ion-col>
           </ion-row>
         </ion-list>
-
-          
-
-        
       </ng-container>
-  
     </div>
-
-
+    
   </div>
 </ion-content>
