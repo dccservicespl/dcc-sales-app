@@ -1341,21 +1341,26 @@ margin: 0;
 .table4 .table4-background:nth-of-type(2n) {
   background: #f5f5f5;
 }
-.no-data-found{
+.no-data-found {
   padding: 0;
   margin: 0 auto;
   width: 100%;
   text-align: center;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 30%;
+  bottom: 0;
 }
 .no-data-found .sc-ion-label-md-h{
-  padding: 0;
+  padding:0 0 0;
   margin: 0 auto;
-	color: #308faf;
+	color: #a3a3a3;
   text-align: center;
 }
 
 .no-data-found img {
-	padding: 0 0 10px 0;
+	padding: 0 0 30px 0;
 	margin: 0 auto;
 	width: 70%;
 	text-align: center;
