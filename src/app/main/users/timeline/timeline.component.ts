@@ -45,17 +45,14 @@ export class TimelineComponent   {
         if (data.status === 200) {
           this.timelineData = data.data;
           console.log("After store data ",this.timelineData);
-        } else {
-          
+        } else if(data.status === 404) {
+          this.noDataFoundShow=true 
+        }else{
           console.error('Failed to fetch:', data.status, data.message);
         }
       },
       error: (error: any) => {
         console.error("Error fetching timeline:", error);
-        if (error.status === 404) {
-          this.noDataFoundShow=true
-          console.log("Specific error 406:", error);
-        }
       },
     });
   }

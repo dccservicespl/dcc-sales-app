@@ -13,6 +13,6 @@ export class UserService {
    }
 
    fetchTimeLine(payload:any):Observable<Object>|undefined{
-    return this.httpService.post('/api/so/timeLine',payload);
+    return this.httpService.post('/so/activity/timeLine',payload);
    }
 }

@@ -34,16 +34,16 @@
 
 
 
-  </ion-content>   
+  </ion-content>    
   <ion-footer class="sidebar-footer">
     <section>
       <ion-row>
         <ion-col size="12">
-          <ion-button fill="clear" class="button5 color_box12"> Day End </ion-button>
+          <ion-button *ngIf="showButton" fill="clear" class="button5 color_box12" (click)="dayEnd()"> Day End </ion-button>
      
         </ion-col>
       </ion-row>
     </section>
   </ion-footer>
-</ion-menu>
+</ion-menu> 
 
