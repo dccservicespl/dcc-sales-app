@@ -3,6 +3,8 @@ import { Component, OnInit } from '@angular/core';
 import { UpdateService } from 'src/app/auth/services/update.service';
 import { RefreshService } from 'src/app/shared/service/refresh.service';
 import { LayoutService } from './service/layout.service';
+import { AppComponent } from 'src/app/app.component';
+import { AlertController } from '@ionic/angular';
 
 @Component({
   selector: 'app-main-layout',
@@ -48,7 +50,9 @@ export class MainLayoutComponent {
     // private profileService: ProfileService,
     private datePipe: DatePipe,
     private updateService: UpdateService,
-    private layoutService: LayoutService
+    private layoutService: LayoutService,
+    private backbuttonAlert:AppComponent,
+    private alertController: AlertController,
   ) {
 
     this.startDateTime = new Date().toISOString()
@@ -182,8 +186,33 @@ export class MainLayoutComponent {
 
   dayEnd(){
     this.updateEndDatetime();
+    this.backButtonAlert()
   }
+
+  async backButtonAlert() {
+    const alert = await this.alertController.create({
+      message: 'Thank you for Day End!',
+      buttons: [
+        {
+          text: 'Close App',
+          handler: () => {
+            this.closeApp();
+          },
+        },
+      ],
+      backdropDismiss: false 
+    });
+    await alert.present();
+  }
+  
+  closeApp() {
+    (navigator as any).app.exitApp();
+  }
+
+  
 }
+
+
 
 // fetchProfileImg() {
 //   try {
