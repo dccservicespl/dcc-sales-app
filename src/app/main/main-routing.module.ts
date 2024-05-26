@@ -28,6 +28,9 @@ const routes: Routes = [
       },
       {
         path:'markleave',loadChildren:()=>import('./mark-leave/mark-leave.module').then(m=>m.MarkLeaveModule)
+      },
+      {
+        path:'joint-work',loadChildren:()=>import('./joint-work/joint-work.module').then(m=>m.JointWorkModule)
       }
     ]
   }
