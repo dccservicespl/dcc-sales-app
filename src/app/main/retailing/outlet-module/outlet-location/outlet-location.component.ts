@@ -89,7 +89,7 @@ export class OutletLocationComponent  implements OnInit {
     // this.center
     await this.printCurrentPosition();
     this.newMap = await GoogleMap.create({
-      id: 'my-map', // Unique identifier for this map instance
+      id: 'my-map-outlet', // Unique identifier for this map instance
       element: this.mapRef.nativeElement, // reference to the capacitor-google-map element
       apiKey: GOOGLE_API_KEY, // Your Google Maps API Key
       config: {

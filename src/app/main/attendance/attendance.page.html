@@ -2,7 +2,7 @@
   <ion-toolbar class="header-section-bg">
     <ion-buttons slot="start" (click)="goToBackPage()">
       <ion-icon name="arrow-back-outline"></ion-icon>
-      <ion-title>Location Check</ion-title>
+      <ion-title>Location Check </ion-title>
     </ion-buttons>
     <ion-text slot="end">
       <ion-button class="button3" (click)="callCurrentLoc()">
@@ -14,8 +14,8 @@
 </ion-header> 
 
 
-
-<ion-content fullscreen class="body-section">
+<!-- class="body-section" -->
+<ion-content [fullscreen]="true" class="body-section">
   <section class="card-box">
     <ion-row>            
 

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { AlertController, LoadingController } from '@ionic/angular';
+import { ActivatedRoute, NavigationExtras, Router } from '@angular/router';
+import { AlertController, AnimationController, LoadingController } from '@ionic/angular';
 import { map } from 'rxjs';
 import { RetailingService } from '../service/retailing.service';
 import { DatePipe } from '@angular/common';
@@ -18,13 +18,16 @@ export class OutletDashboardComponent  {
   beatId:any
   userDetails: any;
   attendanceButton: boolean = true;
+  outletDtl: any;
+  totalOfLastFiveOrders = 0;
 
   constructor(private route : Router,
     private activatedRoute : ActivatedRoute,
     private retailingService: RetailingService,
     private loadingController: LoadingController,
     private datePipe: DatePipe,
-    private alertController: AlertController
+    private alertController: AlertController,
+    private animationCtrl: AnimationController
   ) { 
     this.outlet = JSON.parse(localStorage.getItem('outlet') || '');
     this.beatId = JSON.parse(localStorage.getItem('beatId') || '');
@@ -33,8 +36,15 @@ export class OutletDashboardComponent  {
 
 
   ionViewDidEnter(){
-    this.attendance = JSON.parse(localStorage.getItem('attendance') || '');
-    this.checkTodaysAttendance(this.attendance );
+    this.attendance = JSON.parse(localStorage?.getItem('attendance') || 'null');
+    console.log(this.attendance);
+    
+    // return
+    this.callOutletDetails().subscribe({});
+    if(this.attendance !== null){
+      this.checkTodaysAttendance(this.attendance );
+    }
+    
     this.loadingController.create({
       message: 'Loading...'
     }).then((loading:any) => {
@@ -89,20 +99,32 @@ export class OutletDashboardComponent  {
     }
     
   }
+
   callOutletDetails() {
-    const outletId = this.activatedRoute.snapshot.params['id'];
-    const response$ = this.retailingService.fetchOutletDetails(outletId)?.pipe(
+    const payload = {
+      soId: this.userDetails?.userId,
+      outletId: this.activatedRoute.snapshot.params['id'],
+      beatId: this.beatId
+    }
+    const response$ = this.retailingService.fetchOutletDetails(payload)?.pipe(
       map((res:any) => {
         if(res.status === 200){
           console.log(res?.data);
-          // this.todaysTourPlan = res?.data;
-
+          this.outletDtl = res?.data;
+          if(res?.data?.last_5_orders?.length > 0){
+            this.totalOfLastFiveOrders = res?.data?.last_5_orders.map((a:any) => +a?.totalAmountOfItem).reduce(function(a:any, b:any)
+            {
+              return a + b;
+            });
+          }
         }
       })
     )
 
     return response$;
   }
+
+
   gotoAttendance(){
     this.route.navigate(['/main/attendance']);
 
@@ -139,5 +161,51 @@ export class OutletDashboardComponent  {
       res.present();
     });
   }
+  
+  
+  enterAnimation = (baseEl: HTMLElement) => {
+    const root:any= baseEl.shadowRoot;
 
+    const backdropAnimation = this.animationCtrl
+      .create()
+      .addElement(root.querySelector('ion-backdrop')!)
+      .fromTo('opacity', '0.01', 'var(--backdrop-opacity)');
+
+    const wrapperAnimation = this.animationCtrl
+      .create()
+      .addElement(root.querySelector('.modal-wrapper')!)
+      .keyframes([
+        { offset: 0, opacity: '0', transform: 'scale(0)' },
+        { offset: 1, opacity: '0.99', transform: 'scale(1)' },
+      ]);
+
+    return this.animationCtrl
+      .create()
+      .addElement(baseEl)
+      .easing('ease-out')
+      .duration(500)
+      .addAnimation([backdropAnimation, wrapperAnimation]);
+  };
+
+  leaveAnimation = (baseEl: HTMLElement) => {
+    return this.enterAnimation(baseEl).direction('reverse');
+  };
+
+  byCallOrder(){
+    // [routerLink]="['/main/retailing/outlet-dashboard/distributor-list']"
+    const payload = {
+      outletdistance: "",
+      orderType: 'Phone Call'
+    }
+
+    const navigationExtras : NavigationExtras = {
+      state : payload
+    }
+
+    console.log('Payload-->> ', navigationExtras);
+    
+    // setTimeout(() => {
+      this.route.navigate(['/main/retailing/distributor-list'], navigationExtras);
+  }
+  
 }

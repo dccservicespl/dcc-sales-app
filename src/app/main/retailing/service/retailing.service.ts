@@ -48,9 +48,9 @@ export class RetailingService {
     return this.httpService.get(`/so/tourplan/fetchTourPlanDtlByDate?soId=${soId}&ipDate=${ipDate}`);
   } 
 
-  fetchOutletDetails(outletId: any):Observable<Object> {
-    return this.httpService.get(`/so/fetchOutletDetails?outletId=${outletId}`);
-  }
+  // fetchOutletDetails(outletId: any):Observable<Object> {
+  //   return this.httpService.get(`/so/fetchOutletDetails?outletId=${outletId}`);
+  // }
 
   saveSoActivity(payload: any):Observable<Object> {
     return this.httpService.post(`/so/activity/saveSOActivity`, payload);
@@ -62,6 +62,10 @@ export class RetailingService {
 
   saveOrder(payload: any):Observable<Object> {
     return this.httpService.post(`/so/activity/saveOrder`, payload);
+  }
+
+  fetchOutletDetails(payload: any):Observable<Object> {
+    return this.httpService.get(`/so/activity/getOutletDetails?soId=${payload?.soId}&outletId=${payload?.outletId}&beatId=${payload?.beatId}&monYr=2024-05`);
   }
 
   

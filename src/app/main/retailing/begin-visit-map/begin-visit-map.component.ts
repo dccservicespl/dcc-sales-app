@@ -119,7 +119,7 @@ export class BeginVisitMapComponent {
     // this.center
     await this.printCurrentPosition();
     this.newMap = await GoogleMap.create({
-      id: 'my-map', // Unique identifier for this map instance
+      id: 'my-map-order', // Unique identifier for this map instance
       element: this.mapRef.nativeElement, // reference to the capacitor-google-map element
       apiKey: GOOGLE_API_KEY, // Your Google Maps API Key
       config: {
@@ -472,7 +472,8 @@ export class BeginVisitMapComponent {
 
   goDistributorPage(){
     const payload = {
-      outletdistance: (this.distance * 1000).toFixed(2)
+      outletdistance: (this.distance * 1000).toFixed(2),
+      orderType: 'Physical Visit'
     }
 
     const navigationExtras : NavigationExtras = {
@@ -481,9 +482,9 @@ export class BeginVisitMapComponent {
 
     console.log('Payload-->> ', navigationExtras);
     
-    setTimeout(() => {
+    // setTimeout(() => {
       this.router.navigate(['/main/retailing/distributor-list'], navigationExtras);
-    }, 1000);
+    // }, 1000);
   }
 
   async goToBackPage(){

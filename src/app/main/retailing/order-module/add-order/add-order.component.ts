@@ -613,6 +613,7 @@ export class AddOrderComponent implements OnInit {
     payload.orderId = orderId;
     payload.orderValue = this.grandTotal;
     payload.endTimeDate = new Date().toISOString();
+    payload.dailyActivityId = {"id": this.routerState['orderType'] === 'Physical Visit' ? 1 : 7}
     if(payload){
       this.retailService.saveSoActivity(payload).subscribe((res:any)=> {
         if(res.status === 200){

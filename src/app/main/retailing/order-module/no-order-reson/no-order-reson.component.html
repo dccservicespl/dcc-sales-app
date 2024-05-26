@@ -11,8 +11,8 @@
   <div *ngIf="!showSubReason">
     <ion-list *ngFor="let reason of noOrderReason">
       <ion-row>
-        <ion-button (click)="noResonSubCategory(reason.id)">
-          <h6>{{reason.name}}</h6>
+        <ion-button (click)="noResonSubCategory(reason.id, reason.noOrderReason)">
+          <h6>{{reason.noOrderReason}}</h6>
         </ion-button>
       </ion-row>
     </ion-list>
@@ -21,7 +21,7 @@
     <p>Which out of the following best describes the reason for {{rootreasonName}}?</p>
     <ion-list *ngFor="let subreason of reasonList">
       <ion-row>
-        <ion-button>
+        <ion-button (click)="submitNoOrder(subreason)">
           <h6>{{subreason.noOrderReason}}</h6>
         </ion-button>
       </ion-row>

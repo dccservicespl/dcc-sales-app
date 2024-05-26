@@ -66,6 +66,7 @@ export class DistributorListComponent   {
   goToOrderPage(data:any){
     const payload = {
       outletdistance: this.routerState['outletdistance'],
+      orderType: this.routerState['orderType'],
       distributorId: data?.distributorId?.id
     }
     const navigationExtras : NavigationExtras = {

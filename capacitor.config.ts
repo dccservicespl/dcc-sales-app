@@ -11,7 +11,7 @@ const config: CapacitorConfig = {
     cleartext: true,
     allowNavigation: [
       "http://13.234.149.108/ismsapi/*", "http://43.205.100.83/ismsapi/*",
-      "http://65.1.214.209/ismsapi/*"
+      "http://65.1.214.209/ismsapi/*", "http://localhost:9092/*"
       
     ]
   }

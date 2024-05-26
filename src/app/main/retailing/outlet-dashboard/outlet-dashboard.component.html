@@ -17,34 +17,34 @@
 
       <ion-row class="Beat-section" style="padding:10px 10px 0 10px;">
         <ion-col size="3">
-          <ion-thumbnail>
+          <ion-thumbnail id="open-modal-outlet">
             <ion-icon name="expand-outline" class="expand_icon"></ion-icon>
             <img src="assets/images/0e39.jpeg" alt="" />
           </ion-thumbnail>
         </ion-col>
         <ion-col size="9" >
-          <h1 style="padding: 0 0 0px 10px;">{{outlet.outletName}}<br>
+          <h1 style="padding: 0 0 0px 10px;">{{outletDtl?.outlet_name}}<br>
           <!-- <b> 49-5, Karl Marx Sarani Rd, Babu Bazar, Khidirpur, Kolkata, West Bengal 700023</b> -->
-          <b>{{outlet.address}}</b>
+          <b>{{outletDtl?.outlet_address}}</b>
           </h1>
         </ion-col>
       </ion-row>
 
       <ion-row class="Beat-section" style="margin-top: 15px;"> 
         <ion-col size="6" >
-          <h3>Code<br><b>(C01839)</b></h3>
+          <h3>Code<br><b>({{outletDtl?.outlet_code}})</b></h3>
         </ion-col>        
         <ion-col size="6" >
-          <h3>Beat Name <br><b>Coochbehar</b> </h3>
+          <h3>Beat Name <br><b>{{outletDtl?.beat_name}}</b> </h3>
         </ion-col>   
       </ion-row> 
 
       <ion-row class="Beat-section" style="padding-bottom: 10px;">
         <ion-col size="6" >
-          <h3>Last Visited <br><b><strong>15th April, 2024</strong> </b>    </h3>
+          <h3>Last Visited <br><b><strong>{{outletDtl?.last_visited_date !== null ? (outletDtl?.last_visited_date | date: 'dd-MMM, YYYY') : 'NA'}}</strong> </b>    </h3>
         </ion-col>        
         <ion-col size="6" >
-          <h3>Order Value <br><b><strong>₹ 15,000.00</strong> </b>   </h3>
+          <h3>Order Value <br><b><strong>₹ {{outletDtl?.last_order_value !== null ? outletDtl?.last_order_value  : 'NA'}}</strong> </b>   </h3>
         </ion-col>          
       </ion-row>
 
@@ -63,11 +63,11 @@
         </ion-col>  -->
 
         <ion-col size="6" >
-          <ion-button (click)="gotoBeginVisit()" fill="clear" class="button4 color_box5"><ion-icon name="location-outline"></ion-icon>&nbsp;Begin Visit</ion-button>
+          <ion-button [disabled]="attendance === null" (click)="gotoBeginVisit()" fill="clear" class="button4 color_box5"><ion-icon name="location-outline"></ion-icon>&nbsp;Begin Visit</ion-button>
         </ion-col>        
         <ion-col size="6" >
           <ion-button fill="clear" class="button4 color_box4"  
-          [routerLink]="['/main/retailing/outlet-dashboard/distributor-list']"><ion-icon name="call-outline"></ion-icon>&nbsp;By Call</ion-button>
+          (click)="byCallOrder()"><ion-icon name="call-outline"></ion-icon>&nbsp;By Call</ion-button>
         </ion-col>    
       </ion-row>
 
@@ -82,10 +82,10 @@
 
       <ion-row class="Beat-section" style="text-align: center;">      
         <ion-col size="6" >
-          <h3> <b> ₹ 0.00 </b> <br> Total Order Value</h3>
+          <h3> <b> {{outletDtl?.order_value_till_date !== null ? '₹ ' + outletDtl?.order_value_till_date : 'NA'}} </b> <br> Total Order Value</h3>
         </ion-col>        
         <ion-col size="6" >
-          <h3><b>0  </b> <br>  Total Order QTY</h3>
+          <h3><b>{{outletDtl?.order_qty_till_date !== null ? outletDtl?.order_qty_till_date : 'NA'}}  </b> <br>  Total Order QTY</h3>
         </ion-col>         
       </ion-row>
     
@@ -100,59 +100,48 @@
           <h3><b><strong>Last 5 Order</strong> </b> </h3>
         </ion-col>        
         <ion-col size="6" >
-          <h3><b>₹ 100000.00 </b> <br>  Order Value </h3>
+          <h3><b>₹ {{totalOfLastFiveOrders}} </b> <br>  Order Value </h3>
         </ion-col>         
       </ion-row>
 
-      <ion-row class="Beat-section">      
-        <ion-col size="6" >
-          <h3><b>15th April, 2024</b></h3>
-        </ion-col>        
-        <ion-col size="6" >
-          <h3><b>₹ 15,000.00</b></h3>
-        </ion-col>         
-      </ion-row>
-      <ion-row class="Beat-section">      
-        <ion-col size="6" >
-          <h3><b>15th April, 2024</b></h3>
-        </ion-col>        
-        <ion-col size="6" >
-          <h3><b>₹ 15,000.00</b></h3>
-        </ion-col>         
-      </ion-row>
-      <ion-row class="Beat-section">      
-        <ion-col size="6" >
-          <h3><b>15th April, 2024</b></h3>
-        </ion-col>        
-        <ion-col size="6" >
-          <h3><b>₹ 15,000.00</b></h3>
-        </ion-col>         
-      </ion-row>
-      <ion-row class="Beat-section">      
-        <ion-col size="6" >
-          <h3><b>15th April, 2024</b></h3>
-        </ion-col>        
-        <ion-col size="6" >
-          <h3><b>₹ 15,000.00</b></h3>
-        </ion-col>         
-      </ion-row>
-      <ion-row class="Beat-section">      
-        <ion-col size="6" >
-          <h3><b>15th April, 2024</b></h3>
-        </ion-col>        
-        <ion-col size="6" >
-          <h3><b>₹ 15,000.00</b></h3>
-        </ion-col>         
-      </ion-row>      
-    
-
+      <ng-container *ngFor="let data of outletDtl?.last_5_orders">
+        <ion-row class="Beat-section">      
+          <ion-col size="6" >
+            <h3><b>{{data?.createdOn | date: 'dd-MMM, YYYY'}}</b></h3>
+          </ion-col>        
+          <ion-col size="6" >
+            <h3><b>₹ {{+data?.totalAmountOfItem}}</b></h3>
+          </ion-col>         
+        </ion-row>
+      </ng-container>    
     </section>
 
 
   </div>
 </ion-content>
 
-
+<!-- Modal -->
+<ion-modal #modal trigger="open-modal-outlet" [enterAnimation]="enterAnimation" [leaveAnimation]="leaveAnimation">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Modal</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="modal.dismiss()">Close</ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <div class="modal-body">
+        <img
+        src="assets/images/0e39.jpeg"
+        style="max-width:100%;cursor:pointer"
+        class="modal-hover-opacity"
+      /> 
+        </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>
 
 <footer class="footer-section">
    
@@ -166,3 +155,5 @@
 </section>
 
 </footer>
+
+

@@ -17,6 +17,8 @@ log.txt
 /.versions
 /coverage
 
+/.nx
+
 # Ionic
 /.ionic
 /www
