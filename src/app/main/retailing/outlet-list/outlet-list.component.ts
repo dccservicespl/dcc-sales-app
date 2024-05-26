@@ -10,6 +10,7 @@ import { OutletDetailService } from 'src/app/shared/service/outlet-detail.servic
   styleUrls: ['./outlet-list.component.scss'],
 })
 export class OutletListComponent {
+  outletListTotal: any = [];
   constructor(
     private route: Router,
     private activateRoute: ActivatedRoute,
@@ -62,12 +63,22 @@ export class OutletListComponent {
         map((res: any) => {
           if (res.status === 200) {
             console.log(res?.data);
-            this.outletList = res?.data;
-            this.loaded = true;
+            this.outletListTotal = res?.data;
+            this.arrangeTabsData(res?.data);
+            
+            
           } else {
             this.outletList = [];
             this.loaded = false;
           }
+        }),
+        map((res:any)=> {
+          this.segmentsList = [...new Set(this.segmentsList)];
+          console.log(this.segmentsList);
+        }),
+        map((res:any)=> {
+          this.segmentChangedDefault('Not Visited');
+          this.loaded = true;
         }),
         catchError((err: any) => {
           console.log(err);
@@ -77,5 +88,24 @@ export class OutletListComponent {
         })
       );
     return response;
+  }
+
+  segmentsList:any = [];
+  arrangeTabsData(outlets: any) {
+    outlets.forEach((element:any) => {
+      this.segmentsList.push(element?.soOutletvisitType)
+    });
+  }
+
+  segmentChangedDefault(event:any){
+    this.outletList = this.outletListTotal.filter((element:any)=>{
+       return element?.soOutletvisitType === event
+    })
+  }
+
+  segmentChanged(event:any){
+    this.outletList = this.outletListTotal.filter((element:any)=>{
+      return element?.soOutletvisitType === event?.detail.value
+    })
   }
 }

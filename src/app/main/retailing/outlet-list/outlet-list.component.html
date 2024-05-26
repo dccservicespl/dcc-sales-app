@@ -25,13 +25,13 @@
 
 
 
-<ion-segment value="default">
-  <ion-segment-button value="default">
-    <ion-label>Not Visited</ion-label>
+<ion-segment (ionChange)="segmentChanged($event)"  value="Not Visited" [scrollable]="true">
+  <ion-segment-button *ngFor="let data of segmentsList" [value]="data">
+    <ion-label>{{data}}</ion-label>
   </ion-segment-button>
-  <ion-segment-button value="segment">
+  <!-- <ion-segment-button value="segment">
     <ion-label>Visited</ion-label>
-  </ion-segment-button>
+  </ion-segment-button> -->
 </ion-segment>
 
 

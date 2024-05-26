@@ -44,7 +44,7 @@ export class BeginVisitMapComponent {
     private androidPermissions: AndroidPermissions,
     private activatedRoute: ActivatedRoute
   ) {
-    this.fetchOutlets();
+    // this.fetchOutlets();
     this.outlet = JSON.parse(localStorage.getItem('outlet') || '');
   }
 

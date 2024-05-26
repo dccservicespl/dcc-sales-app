@@ -22,25 +22,15 @@
 
     <div class="card-section" style="padding:10px !important;">
 
-      <ng-container>
-
-        <ion-list class="card-section2">
-          <ion-row class="Beat-section">
-            <ion-col size="10" [routerLink]="'/main/joint-work/join-work-comment'">
-              <h2>ccc</h2>
-            </ion-col>
-            <ion-col size="2">
-              <div class="chevron-section">
-                <ion-icon name="chevron-forward-outline"></ion-icon>
-              </div>
-            </ion-col>
-          </ion-row>
-        </ion-list>
-
-        <ion-list class="card-section2">
-          <ion-row class="Beat-section">
+      <ng-container *ngIf="loaded">
+        <ion-list class="card-section2" *ngFor="let data of distributorList; let i = index"> 
+          <ion-row
+            class="Beat-section"
+          >
+          <!-- {{ beat?.beatName }} 
+            (click)="goToOrderPage(data)"-->
             <ion-col size="10">
-              <h2>ccc</h2>
+              <h2>{{data?.soId?.fullName}}</h2>
             </ion-col>
             <ion-col size="2">
               <div class="chevron-section">
@@ -49,38 +39,32 @@
             </ion-col>
           </ion-row>
         </ion-list>
-
-        <ion-list class="card-section2">
-          <ion-row class="Beat-section">
-            <ion-col size="10">
-              <h2>ccc</h2>
-            </ion-col>
-            <ion-col size="2">
-              <div class="chevron-section">
-                <ion-icon name="chevron-forward-outline"></ion-icon>
-              </div>
-            </ion-col>
-          </ion-row>
+      </ng-container>
+  
+      <ng-container *ngIf="!loaded">
+        <ion-list
+          class="card-section"
+          [inset]="true"
+          *ngFor="let beat of distributorListArr"
+        >
+          <ion-item [button]="true" [detail]="true" >
+            <ion-label  class="ion-text-nowrap">
+              <ion-col>
+                <h2>
+                  <ion-skeleton-text style="width: 60%;"
+                    [animated]="true"
+                  ></ion-skeleton-text>
+                </h2>
+              </ion-col>
+              
+            </ion-label>
+          </ion-item>
         </ion-list>
-
-        <ion-list class="card-section2">
-          <ion-row class="Beat-section">
-            <ion-col size="10">
-              <h2>ccc</h2>
-            </ion-col>
-            <ion-col size="2">
-              <div class="chevron-section">
-                <ion-icon name="chevron-forward-outline"></ion-icon>
-              </div>
-            </ion-col>
-          </ion-row>
-        </ion-list>
-
       </ng-container>
 
     </div>
 
-    <div class="no-data-found">
+    <div class="no-data-found" *ngIf="distributorList.length < 1">
       <ion-row>
         <ion-col>
           <img src="assets/images/no-data-found.png" alt="">
