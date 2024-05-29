@@ -17,7 +17,7 @@
   <div class="ion-container">
 
     <section class="card-searchbar">
-      <ion-searchbar id="form1" class="form-control" placeholder="Search Beat"></ion-searchbar>
+      <ion-searchbar id="form1" class="form-control" placeholder="Search distributor"></ion-searchbar>
     </section>
 
     <div class="card-section" style="padding:10px !important;">
@@ -45,7 +45,7 @@
         <ion-list
           class="card-section"
           [inset]="true"
-          *ngFor="let beat of distributorListArr"
+          *ngFor="let data of distributorListArr"
         >
           <ion-item [button]="true" [detail]="true" >
             <ion-label  class="ion-text-nowrap">

@@ -148,8 +148,9 @@ export class MainLayoutComponent {
     //   });
     // }
 
-    this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
-    this.soId = this.userDetails?.userId;
+    this.userDetails = JSON.parse(localStorage.getItem('userDetails') || 'null');
+    if(this.userDetails != null)
+        this.soId = this.userDetails?.userId;
 
   }
 

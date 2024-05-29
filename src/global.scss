@@ -27,8 +27,12 @@ body {
    font-size: 17px;
    background: transparent;
 }
+
+.body-container {
+  background: transparent;
+}
 // ion-content {
-//   --background: #ffffff;
+//   --background: tra;
 // }
 .error {
   font-size: 0.75rem;
@@ -65,6 +69,8 @@ body {
   color: #ffffff;
 }
 
+
+
 .body-section {
   // --background: #ecedff;
   // width: 100%;
@@ -79,10 +85,10 @@ body {
   padding: 15px;
   margin: 0 auto;
 }
-.ion-container {
-  padding: 15px;
-  margin: 0 auto;
-}
+// .ion-container {
+//   padding: 15px;
+//   margin: 0 auto;
+// }
 .box-section {
   background: #f8f9fe;
   margin: 10px;

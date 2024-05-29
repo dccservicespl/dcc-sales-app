@@ -5,11 +5,12 @@ import { AttendanceRoutingModule } from './attendance-routing.module';
 import { AddAttendanceComponent } from './add-attendance/add-attendance.component';
 import { IonicModule } from '@ionic/angular';
 import { AttendancePage } from './attendance.page';
+import { AttendanceMapComponent } from './attendance-map/attendance-map.component';
 
 
 @NgModule({
   declarations: [
-    AddAttendanceComponent,AttendancePage
+    AddAttendanceComponent,AttendancePage, AttendanceMapComponent
   ],
   imports: [
     CommonModule,
