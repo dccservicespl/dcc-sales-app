@@ -20,12 +20,12 @@ const routes: Routes = [
     component: OutletListComponent,
 
   },
-  {
-    // retailing-dashboard
-    path: '',
-    component: RetailingDashboardComponent,
+  // {
+  //   // retailing-dashboard
+  //   path: '',
+  //   component: RetailingDashboardComponent,
 
-  },
+  // },
   {
     path:'outlet-dashboard/:id',
     component: OutletDashboardComponent

@@ -99,7 +99,7 @@ export class JointWorkWithComponent  implements OnInit {
             {
               text: 'Cancel',
               handler: (data: any) => {
-                console.log('Canceled', data);
+                console.log('Canceled', data); 
               }
             },
             {
@@ -139,6 +139,10 @@ export class JointWorkWithComponent  implements OnInit {
         res.present();
       });
     }
+  }
+
+  ngOnDestroy() {
+    localStorage.setItem('jointWorkUserId', JSON.stringify(null));
   }
 
 }
