@@ -22,15 +22,14 @@
 
     <div class="card-section" style="padding:10px !important;">
 
-      <ng-container *ngIf="loaded">
-        <ion-list class="card-section2" *ngFor="let data of distributorList; let i = index"> 
+      <ng-container *ngIf="loaded"> 
+        <ion-list class="card-section2" *ngFor="let data of userList; let i = index"> 
           <ion-row
-            class="Beat-section"
-          >
+            class="Beat-section"(click)="gotBeatList()">
           <!-- {{ beat?.beatName }} 
             (click)="goToOrderPage(data)"-->
             <ion-col size="10">
-              <h2>{{data?.soId?.fullName}}</h2>
+              <h2>{{data?.fullName}}</h2>
             </ion-col>
             <ion-col size="2">
               <div class="chevron-section">
@@ -64,7 +63,7 @@
 
     </div>
 
-    <div class="no-data-found" *ngIf="distributorList.length < 1">
+    <div class="no-data-found" *ngIf="userList.length < 1">
       <ion-row>
         <ion-col>
           <img src="assets/images/no-data-found.png" alt="">

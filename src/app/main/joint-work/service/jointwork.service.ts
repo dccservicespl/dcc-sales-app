@@ -31,6 +31,10 @@ export class JointWorkService {
   fetchDistributorDetails(soId: any):Observable<Object> {
     return this.httpService.get(`/so/activity/fetchDistributorOfUser?soId=${soId}`);
   }
+  
+  fetchJointsWorkUserList(id : any):Observable<Object> {
+    return this.httpService.get(`/api/user/getSrUserList?soId=${id}`);
+  }
 
   
   

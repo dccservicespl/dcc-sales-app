@@ -22,7 +22,7 @@ export class DashboardPageComponent {
     private datePipe: DatePipe, private retailingService: RetailingService,
   ) {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
-    this.checkTodaysTourPlan()?.subscribe({});
+    
    }
 
 
@@ -35,6 +35,7 @@ export class DashboardPageComponent {
     }).then((loading)=>{
       loading.present();
     })
+    this.checkTodaysTourPlan()?.subscribe({});
   }
 
   checkTodaysTourPlan(){
