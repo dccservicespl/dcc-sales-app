@@ -125,6 +125,11 @@ export class AddAttendanceComponent implements OnInit {
             localStorage.setItem('day_outlet_checkin', JSON.stringify(true));
             localStorage.setItem('outlet_checkin_date', JSON.stringify(this.datePipe.transform(new Date(), 'dd-MM-yyyy')));
             localStorage.setItem('profile_pic_name', JSON.stringify(res.data?.imagePath));
+            const activeTab = {
+              date: this.datePipe.transform(new Date(), 'dd-MM-yyyy') || '',
+              activity: 'Attendance',
+            };
+            localStorage.setItem('activeTab', JSON.stringify(activeTab));
             
           }
         }),

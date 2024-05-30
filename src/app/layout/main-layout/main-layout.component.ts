@@ -44,6 +44,7 @@ export class MainLayoutComponent {
   soId!: number;
   startDateTime:any
   showButton:boolean=true
+  activeTab:any
 
   constructor(
     private refreshService: RefreshService,
@@ -54,9 +55,6 @@ export class MainLayoutComponent {
     private backbuttonAlert:AppComponent,
     private alertController: AlertController,
   ) {
-
-    this.startDateTime = new Date().toISOString()
-    console.log("startDateTime",this.startDateTime);
     
     //   this.updateService.appCurrentVersion.subscribe(res => {
     //     console.log('App version-->> ', res);
@@ -152,15 +150,32 @@ export class MainLayoutComponent {
     if(this.userDetails != null)
         this.soId = this.userDetails?.userId;
 
+    this.activeTab= JSON.parse(localStorage.getItem('activeTab') ||'null');
+    console.log(this.activeTab);
+    
+    if(this.activeTab!=null){
+      this.startDateTime = this.activeTab.date
+      this.showButton=true;
+    }else{
+      this.showButton=false;
+    }
+
+    
+
   }
 
 
   updateEndDatetime(){
+
+    // this.startDateTime=this.activeTab.date;
+    // console.log("startDateTime",this.startDateTime);
+
     const payload:any={
       soId:{
         id:this.soId
       },
       startTimeDate:this.startDateTime
+      // startTimeDate:"2024-05-17"
     }
     console.log("Palyload",payload); 
     

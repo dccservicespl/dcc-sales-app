@@ -3,6 +3,7 @@ import { JointWorkService } from '../service/jointwork.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AlertController, ModalController, ToastController } from '@ionic/angular';
 import { map, catchError, throwError } from 'rxjs';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-joint-work-with',
@@ -25,7 +26,8 @@ export class JointWorkWithComponent  implements OnInit {
     private activateRoute: ActivatedRoute,
     private modalControll : ModalController,
     private toastController: ToastController,
-    private alertController: AlertController
+    private alertController: AlertController,
+    private datePipe: DatePipe,
   ) { 
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
     this.tourplanDetails = JSON.parse(localStorage.getItem('tourPlanDtlId') || '');
@@ -81,7 +83,7 @@ export class JointWorkWithComponent  implements OnInit {
     await toast.present();
   }
 
-  gotBeatList(){
+  goToBeatList(){
     console.log('Tour Plan Details--->',this.tourplanDetails);
     this.jointWorkUserId = JSON.parse(localStorage.getItem('jointWorkUserId')||'');
     console.log(this.jointWorkUserId);
