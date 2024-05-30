@@ -16,6 +16,7 @@ export class DashboardPageComponent {
   currDate !: Date;
   userDetails: any;
   todaysTourPlan: any;
+  soName:any
   // new: any;
 
   constructor(private router : Router, private loadingControler : LoadingController,
@@ -36,6 +37,8 @@ export class DashboardPageComponent {
       loading.present();
     })
     this.checkTodaysTourPlan()?.subscribe({});
+    this.soName=this.userDetails.userName;
+    console.log(this.soName)
   }
 
   checkTodaysTourPlan(){

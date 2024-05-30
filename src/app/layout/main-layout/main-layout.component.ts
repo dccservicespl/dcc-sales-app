@@ -44,7 +44,7 @@ export class MainLayoutComponent {
   soId!: number;
   startDateTime:any
   showButton:boolean=true
-  activeTab:any
+attendance:any
 
   constructor(
     private refreshService: RefreshService,
@@ -150,12 +150,16 @@ export class MainLayoutComponent {
     if(this.userDetails != null)
         this.soId = this.userDetails?.userId;
 
-    this.activeTab= JSON.parse(localStorage.getItem('activeTab') ||'null');
-    console.log(this.activeTab);
+    this.attendance= JSON.parse(localStorage.getItem('attendance') ||'null');
+    console.log(this.attendance);
     
-    if(this.activeTab!=null){
-      this.startDateTime = this.activeTab.date
+    if(this.attendance!=null){
+      {
+        if(this.attendance.attendance == true)
+          this.startDateTime = this.attendance.date
       this.showButton=true;
+      }
+      
     }else{
       this.showButton=false;
     }
@@ -181,7 +185,9 @@ export class MainLayoutComponent {
         if(res.status === 200){ 
           console.log("Updated Successfully");
           this.showButton=false
-          localStorage.setItem('activeTab', JSON.stringify(null));
+          // localStorage.setItem('attendance', JSON.stringify(null));
+          this.attendance = { date: '', attendance: false };
+          this.refreshService.setRefresh(true);
           
         }else if(res.status === 302){
           console.log("Date End Time Already update");
