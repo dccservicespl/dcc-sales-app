@@ -7,7 +7,7 @@ import { DatePipe } from '@angular/common';
   templateUrl: './timeline.component.html',
   styleUrls: ['./timeline.component.scss'],
 })
-export class TimelineComponent   {
+export class TimelineComponent  implements OnInit {
 
   userDtl: any;
   soId:any

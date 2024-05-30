@@ -3,7 +3,7 @@ import { RetailingService } from '../../service/retailing.service';
 import { catchError, map, throwError } from 'rxjs';
 import { REACTIVE_NODE } from '@angular/core/primitives/signals';
 import { Router } from '@angular/router';
-import { AlertController, ToastController } from '@ionic/angular';
+import { AlertController, Platform, ToastController } from '@ionic/angular';
 
 @Component({
   selector: 'app-no-order-reson',
@@ -15,13 +15,18 @@ export class NoOrderResonComponent {
   beatId: any;
   outletId: any;
   constructor(private retailingService: RetailingService, private router: Router,
-    private toastController: ToastController, private alertController: AlertController
+    private toastController: ToastController, private alertController: AlertController,
+    private platform: Platform
   ) {
     this.noResonSubCategory(0);
     this.existingOutletActivity = JSON.parse(localStorage.getItem('outletActivity') || '');
     console.log('this.existingOutletActivity-->> ', this.existingOutletActivity);
     this.outletId = JSON.parse(localStorage.getItem('outlet') || '');
     this.beatId = JSON.parse(localStorage.getItem('beatId') || '');
+
+    this.platform.backButton.subscribeWithPriority(10, () => {
+      this.goToBackPage();
+    });
   }
 
   noOrderReason: any[] = [

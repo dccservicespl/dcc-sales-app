@@ -3,7 +3,7 @@ import { TourService } from '../service/tour.service';
 import { map } from 'rxjs';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { DatePipe } from '@angular/common';
-import { AlertController, LoadingController, ModalController } from '@ionic/angular';
+import { AlertController, LoadingController, ModalController, Platform } from '@ionic/angular';
 import { Router } from '@angular/router';
 
 @Component({
@@ -41,7 +41,8 @@ export class CreateTourplanComponent implements OnInit{
     private alertController: AlertController,
     private router: Router,
     private modalController: ModalController,
-    private loadingController: LoadingController
+    private loadingController: LoadingController,
+    private platform: Platform
   ) { 
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
     this.minDate = new Date();
@@ -49,6 +50,10 @@ export class CreateTourplanComponent implements OnInit{
     const sixtyDaysFromToday = this.minDate.setDate(this.minDate .getDate() + 60);
     this.maxDate = new Date(sixtyDaysFromToday);
     console.log(new Date(sixtyDaysFromToday));
+
+    this.platform.backButton.subscribeWithPriority(10, () => {
+      this.goToBackPage();
+    });
   }
 
   ionViewDidEnter(){

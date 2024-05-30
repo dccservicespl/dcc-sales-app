@@ -7,6 +7,8 @@ import { OutletDetailService } from 'src/app/shared/service/outlet-detail.servic
 import { OfficialWorkService } from '../service/official-work.service';
 import { ToastController } from '@ionic/angular';
 
+// import { BackgroundRunner } from '@capacitor/background-runner';
+
 @Component({
   selector: 'app-office-work-start-end',
   templateUrl: './office-work-start-end.component.html',
@@ -47,6 +49,16 @@ export class OfficeWorkStartEndComponent {
     this.officeWorkDetail=JSON.parse(localStorage.getItem('officeWorkSubReason') || '');
   }
 
+  // async testSave() {
+  //   const result = await BackgroundRunner.dispatchEvent({
+  //     label: 'com.dcc.osheasales.stopwatch',
+  //     event: 'testStopwatch',
+  //     details: {},
+  //   });
+  //   console.log('save testStopwatch result', result);
+  // }
+
+  // eslint-disable-next-line @angular-eslint/use-lifecycle-interface
   ngOnInit() {
     this.outletDetailService.getDataList().subscribe((data) => {
       this.reasonData = data;

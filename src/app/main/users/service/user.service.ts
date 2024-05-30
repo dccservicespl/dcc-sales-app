@@ -15,4 +15,8 @@ export class UserService {
    fetchTimeLine(payload:any):Observable<Object>|undefined{
     return this.httpService.post('/so/activity/timeLine',payload);
    }
+
+   fetchTodaysActivity(soId:any):Observable<Object>|undefined{
+    return this.httpService.get(`/so/activity/getSOActivitySummary?soId=${soId}`);
+   }
 }

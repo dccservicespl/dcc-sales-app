@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, NavigationExtras, Router } from '@angular/router';
-import { AlertController, AnimationController, LoadingController } from '@ionic/angular';
+import { AlertController, AnimationController, LoadingController, Platform } from '@ionic/angular';
 import { map } from 'rxjs';
 import { RetailingService } from '../service/retailing.service';
 import { DatePipe } from '@angular/common';
@@ -27,11 +27,13 @@ export class OutletDashboardComponent  {
     private loadingController: LoadingController,
     private datePipe: DatePipe,
     private alertController: AlertController,
-    private animationCtrl: AnimationController
+    private animationCtrl: AnimationController,
+    private platform: Platform
   ) { 
     this.outlet = JSON.parse(localStorage.getItem('outlet') || '');
     this.beatId = JSON.parse(localStorage.getItem('beatId') || '');
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
+    this.hardWareBackPress();
   }
 
 
@@ -135,6 +137,13 @@ export class OutletDashboardComponent  {
   }
   goToOutletList(){
     this.route.navigate(['/main/retailing/outlet-list',this.beatId]);
+  }
+
+  hardWareBackPress(){
+    this.platform.backButton.subscribeWithPriority(10, () => {
+      this.goToBackPage();
+      // processNextHandler();
+    });
   }
 
   goToBackPage(){

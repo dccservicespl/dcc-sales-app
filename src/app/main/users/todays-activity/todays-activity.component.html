@@ -28,20 +28,20 @@
     <div class="card-section" style="padding: 10px !important">
   
       <ion-row class="performance-section">
-        <ion-col> <div class="performance_box color-out-line8">100</div><p>SC</p> </ion-col>
-        <ion-col> <div class="performance_box color-out-line6">100</div><p>TC</p> </ion-col>
-        <ion-col> <div class="performance_box color-out-line5">100</div><p>PC</p> </ion-col>
-        <ion-col> <div class="performance_box color-out-line4">100</div><p>OVC</p> </ion-col>
+        <ion-col> <div class="performance_box color-out-line8">{{todaysActivityDtl?.sc}}</div><p>SC</p> </ion-col>
+        <ion-col> <div class="performance_box color-out-line6">{{todaysActivityDtl?.tc}}</div><p>TC</p> </ion-col>
+        <ion-col> <div class="performance_box color-out-line5">{{todaysActivityDtl?.pc}}</div><p>PC</p> </ion-col>
+        <ion-col> <div class="performance_box color-out-line4">{{todaysActivityDtl?.ovc}}</div><p>OVC</p> </ion-col>
       </ion-row>
 
 
       <ion-row class="Value_box">
-        <ion-col size="6"><p>Net Value</p><h4>₹19,623.75</h4> </ion-col>
-        <ion-col size="6" style="text-align: center;"><p>QTY</p><h4>59.5</h4> </ion-col>
+        <ion-col size="6"><p>Net Value</p><h4>₹{{todaysActivityDtl?.orderNetValue !== null ? todaysActivityDtl?.orderNetValue : 0}}</h4> </ion-col>
+        <ion-col size="6" style="text-align: center;"><p>QTY</p><h4>{{todaysActivityDtl?.orderNetQty !== null ? todaysActivityDtl?.orderNetQty : 0}}</h4> </ion-col>
       </ion-row>
 
 
-      <ion-segment value="Primary">
+      <ion-segment value="Primary" (ionChange)="segmentChanged($event)" [scrollable]="true">
         <ion-segment-button value="Primary">
           <ion-label>Primary</ion-label>
         </ion-segment-button>
@@ -53,15 +53,22 @@
         </ion-segment-button>        
       </ion-segment>
 
-      <div class="table4">
+      <div class="table4" *ngIf="showPrimary">
 
       <ion-row>
-        <ion-col size="4"><strong>Net Value </strong></ion-col>
+        <ion-col size="4"><strong></strong></ion-col>
+        <ion-col size="4"><strong> Net Value  </strong></ion-col>
         <ion-col size="4"><strong>Qty (Unit) </strong></ion-col>
-        <ion-col size="4"><strong>Qty (Std Unit) </strong></ion-col>
       </ion-row>
 
-      <ion-row class="table4-background">
+      <ion-row class="table4-background" *ngFor="let data of primaryCatArr">
+        <ion-col  size="4"><span>{{data?.desciption}}</span> </ion-col>
+        <ion-col size="4">₹ {{data?.orderNetValue}}</ion-col>
+        <ion-col size="4">{{data?.orderNetQty}} PCS</ion-col>
+        <!-- <ion-col size="4">59.5 BOX</ion-col>         -->
+      </ion-row>
+
+      <!-- <ion-row class="table4-background">
         <ion-col  size="12"><span>Body Care</span> </ion-col>
         <ion-col size="4">₹ 19,623.75</ion-col>
         <ion-col size="4">241.0 PCS</ion-col>
@@ -75,13 +82,6 @@
         <ion-col size="4">59.5 BOX</ion-col>        
       </ion-row>
 
-      <ion-row class="table4-background">
-        <ion-col  size="12"><span>Body Care</span> </ion-col>
-        <ion-col size="4">₹ 19,623.75</ion-col>
-        <ion-col size="4">241.0 PCS</ion-col>
-        <ion-col size="4">59.5 BOX</ion-col>        
-      </ion-row>
-
 
       <ion-row class="table4-background">
         <ion-col  size="12"><span>Body Care</span> </ion-col>
@@ -95,10 +95,42 @@
         <ion-col size="4">₹ 19,623.75</ion-col>
         <ion-col size="4">241.0 PCS</ion-col>
         <ion-col size="4">59.5 BOX</ion-col>        
-      </ion-row>
+      </ion-row> -->
       
 
 
+      </div>
+
+      <div class="table4" *ngIf="showSecondary">
+
+        <ion-row>
+          <ion-col size="4"><strong>Sub-Category name</strong></ion-col>
+          <ion-col size="4"><strong> Net Value  </strong></ion-col>
+          <ion-col size="4"><strong>Qty (Unit) </strong></ion-col>
+        </ion-row>
+  
+        <ion-row class="table4-background" *ngFor="let data of secondaryCatArr">
+          <ion-col  size="4"><span>{{data?.desciption}}</span> </ion-col>
+          <ion-col size="4">₹ {{data?.orderNetValue}}</ion-col>
+          <ion-col size="4">{{data?.orderNetQty}} PCS</ion-col>
+          <!-- <ion-col size="4">59.5 BOX</ion-col>         -->
+        </ion-row>
+      </div>
+
+      <div class="table4" *ngIf="showSku">
+
+        <ion-row>
+          <ion-col size="4"><strong>Product</strong></ion-col>
+          <ion-col size="4"><strong> Net Value  </strong></ion-col>
+          <ion-col size="4"><strong>Qty (Unit) </strong></ion-col>
+        </ion-row>
+  
+        <ion-row class="table4-background" *ngFor="let data of skuCatArr">
+          <ion-col  size="4"><span>{{data?.desciption}}</span> </ion-col>
+          <ion-col size="4">₹ {{data?.orderNetValue}}</ion-col>
+          <ion-col size="4">{{data?.orderNetQty}} PCS</ion-col>
+          <!-- <ion-col size="4">59.5 BOX</ion-col>         -->
+        </ion-row>
       </div>
 
 

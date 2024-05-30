@@ -14,7 +14,17 @@ const config: CapacitorConfig = {
       "http://65.1.214.209/ismsapi/*", "http://localhost:9092/*"
       
     ]
-  }
+  },
+  // plugins: {
+  //   BackgroundRunner: {
+  //     label: 'com.dcc.osheasales.task',
+  //     src: 'runners/runner.js',
+  //     event: 'myCustomEvent',
+  //     repeat: true,
+  //     interval: 2,
+  //     autoStart: true,
+  //   },
+  // }
   
 };
 
