@@ -101,11 +101,11 @@ export class AuthenticationService {
         localStorage.setItem('profile_pic_name', JSON.stringify(''));
         localStorage.setItem('userDetails', JSON.stringify(''));
 
-        const activeTab = {
-          date: '',
-          activity: '',
-        };
-        localStorage.setItem('activeTab', JSON.stringify(activeTab));
+        // const activeTab = {
+        //   date: '',
+        //   activity: '',
+        // };
+        // localStorage.setItem('activeTab', JSON.stringify(activeTab));
         return res;
       }),
       catchError((err) => {

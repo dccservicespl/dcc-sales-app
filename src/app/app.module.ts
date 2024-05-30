@@ -15,7 +15,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ComponentsModule } from './components/components.module';
 import { DatePipe } from '@angular/common';
 import { MainLayoutComponent } from './layout/main-layout/main-layout.component';
-import { NgxIonicImageViewerModule } from 'ngx-ionic-image-viewer';
+// import { NgxIonicImageViewerModule } from 'ngx-ionic-image-viewer';
 // import { CalendarModule } from 'ion2-calendar';
 
 

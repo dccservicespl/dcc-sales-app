@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { JointWorkService } from '../service/jointwork.service';
 import { Router, ActivatedRoute } from '@angular/router';
-import { ModalController, ToastController } from '@ionic/angular';
+import { AlertController, ModalController, ToastController } from '@ionic/angular';
 import { map, catchError, throwError } from 'rxjs';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-joint-work-with',
@@ -15,15 +16,22 @@ export class JointWorkWithComponent  implements OnInit {
   distributorList: any = [];
   userDetails: any;
   distributorListArr = new Array(10);
-
+  userList: any = [];
+  tourplanDetails:any
+  jointWorkUserId: any
+  joitWorkUserId:any=[]
   constructor(
     private jointWorkService: JointWorkService,
     private route: Router,
     private activateRoute: ActivatedRoute,
     private modalControll : ModalController,
-    private toastController: ToastController
+    private toastController: ToastController,
+    private alertController: AlertController,
+    private datePipe: DatePipe,
   ) { 
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
+    this.tourplanDetails = JSON.parse(localStorage.getItem('tourPlanDtlId') || '');
+
   }
 
   ngOnInit() {
@@ -32,21 +40,27 @@ export class JointWorkWithComponent  implements OnInit {
   }
 
   ionViewDidEnter() {
-    this.callDistributorList()?.subscribe({});
+    this.callUserList()?.subscribe({});
   }
 
-  callDistributorList() {
+  callUserList() {
     // const soId = this.activateRoute.snapshot.params['id'];
     const soId = this.userDetails?.userId;
     this.loaded = false;
-    const response = this.jointWorkService.fetchDistributorDetails(soId)?.pipe(
+    const response = this.jointWorkService.fetchJointsWorkUserList(soId)?.pipe(
       map((res: any) => {
         if (res.status === 200) {
-          console.log(res?.data);
-          this.distributorList = res?.data;
+          console.log("userList-->",res?.data);
+          this.jointWorkUserId={
+            id:res?.data[0]?.id,
+            activityId:5,
+          }
+          // localStorage.setItem('joitWorkUserId', res?.data[0]?.id)
+          localStorage.setItem('jointWorkUserId',JSON.stringify(this.jointWorkUserId))
+          this.userList = res?.data;
           this.loaded = true;
         } else {
-          this.distributorList = [];
+          this.userList = [];
           this.loaded = true;
         }
       }),
@@ -67,6 +81,70 @@ export class JointWorkWithComponent  implements OnInit {
     });
   
     await toast.present();
+  }
+
+  goToBeatList(){
+    console.log('Tour Plan Details--->',this.tourplanDetails);
+    this.jointWorkUserId = JSON.parse(localStorage.getItem('jointWorkUserId')||'');
+    console.log(this.jointWorkUserId);
+    if(this.tourplanDetails.tourPlanActivityMstId.tourPlanActivityName === "Joint Working"){
+      console.log("First if condition");
+      console.log(this.tourplanDetails.joinWorkUserId.id);
+      console.log(this.jointWorkUserId.id);
+      if(this.tourplanDetails.joinWorkUserId.id === this.jointWorkUserId.id){
+        console.log("Inner if condition satisfied");
+        this.route.navigate(['main/retailing/beat-list']);
+      }else{
+        this.alertController.create({
+          message: 'Activity is not same as tour plan! Do you want to continue?',
+          buttons: [
+            {
+              text: 'Cancel',
+              handler: (data: any) => {
+                console.log('Canceled', data); 
+              }
+            },
+            {
+              text: 'Ok',
+              handler: async (data: any) => {
+                // this.call
+                this.route.navigate(['main/retailing/beat-list']);
+              }
+            }
+          ]
+        }).then((res:any) => {
+          res.present();
+        });
+
+      }
+       
+    }
+    else{
+      this.alertController.create({
+        message: 'Activity is not same as tour plan! Do you want to continue?',
+        buttons: [
+          {
+            text: 'Cancel',
+            handler: (data: any) => {
+              console.log('Canceled', data);
+            }
+          },
+          {
+            text: 'Ok',
+            handler: async (data: any) => {
+              // this.call
+              this.route.navigate(['main/retailing/beat-list']);
+            }
+          }
+        ]
+      }).then((res:any) => {
+        res.present();
+      });
+    }
+  }
+
+  ngOnDestroy() {
+    localStorage.setItem('jointWorkUserId', JSON.stringify(null));
   }
 
 }

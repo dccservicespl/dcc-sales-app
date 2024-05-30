@@ -44,6 +44,7 @@ export class AddOrderComponent implements OnInit {
   beatId: any;
   showNextButton: boolean = true;
   existingOutletActivity: any;
+  joinWork:any
 
   constructor(
     private retailService: RetailingService,
@@ -608,12 +609,25 @@ export class AddOrderComponent implements OnInit {
   }
 
   saveActivity(orderId:any){
+    const jointWorkUserString = localStorage.getItem('jointWorkUserId');  
+
+    if (jointWorkUserString) {
+      this.joinWork = JSON.parse(jointWorkUserString);
+    } else {
+      this.joinWork = null;
+    }
     const payload = this.existingOutletActivity;
     payload.systemRemarks = 'Distance from outlet is: '+ this.routerState['outletdistance'] + ' m';
     payload.orderId = orderId;
     payload.orderValue = this.grandTotal;
     payload.endTimeDate = new Date().toISOString();
-    payload.dailyActivityId = {"id": this.routerState['orderType'] === 'Physical Visit' ? 1 : 7}
+    if(this.joinWork !== null){
+      payload.dailyActivityId = {id:this.joinWork.activityId}
+    }
+    else {
+      payload.dailyActivityId = {"id": this.routerState['orderType'] === 'Physical Visit' ? 1 : 7}
+    }
+    // payload.dailyActivityId = {"id": this.routerState['orderType'] === 'Physical Visit' ? 1 : 7}
     if(payload){
       this.retailService.saveSoActivity(payload).subscribe((res:any)=> {
         if(res.status === 200){

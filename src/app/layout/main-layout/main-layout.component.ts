@@ -44,6 +44,7 @@ export class MainLayoutComponent {
   soId!: number;
   startDateTime:any
   showButton:boolean=true
+attendance:any
 
   constructor(
     private refreshService: RefreshService,
@@ -54,9 +55,6 @@ export class MainLayoutComponent {
     private backbuttonAlert:AppComponent,
     private alertController: AlertController,
   ) {
-
-    this.startDateTime = new Date().toISOString()
-    console.log("startDateTime",this.startDateTime);
     
     //   this.updateService.appCurrentVersion.subscribe(res => {
     //     console.log('App version-->> ', res);
@@ -152,15 +150,33 @@ export class MainLayoutComponent {
     if(this.userDetails != null)
         this.soId = this.userDetails?.userId;
 
+    this.attendance= JSON.parse(localStorage.getItem('attendance') ||'null');
+    console.log(this.attendance);
+    
+    if(this.attendance!=null){
+      {
+        if(this.attendance.attendance == true)
+          this.startDateTime = this.attendance.date
+      this.showButton=true;
+      }
+      
+    }else{
+      this.showButton=false;
+    }
   }
 
 
   updateEndDatetime(){
+
+    // this.startDateTime=this.activeTab.date;
+    // console.log("startDateTime",this.startDateTime);
+
     const payload:any={
       soId:{
         id:this.soId
       },
       startTimeDate:this.startDateTime
+      // startTimeDate:"2024-05-17"
     }
     console.log("Palyload",payload); 
     
@@ -169,6 +185,9 @@ export class MainLayoutComponent {
         if(res.status === 200){ 
           console.log("Updated Successfully");
           this.showButton=false
+          // localStorage.setItem('attendance', JSON.stringify(null));
+          this.attendance = { date: '', attendance: false };
+          this.refreshService.setRefresh(true);
           
         }else if(res.status === 302){
           console.log("Date End Time Already update");
@@ -209,6 +228,11 @@ export class MainLayoutComponent {
   closeApp() {
     (navigator as any).app.exitApp();
   }
+
+
+  // ngOnDestroy() {
+  //   localStorage.setItem('ActiveTab', JSON.stringify(null));
+  // }
 
   
 }
