@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { OfficialWorkService } from '../../official-work/service/official-work.service';
 import { Router } from '@angular/router';
 import { ToastController } from '@ionic/angular';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-mark-leave',
@@ -10,7 +11,7 @@ import { ToastController } from '@ionic/angular';
 })
 export class MarkLeaveComponent   {
 
-currDate = new Date();
+currDate:any
 comment:string=''
 userDetails: any;
 activityId: any;
@@ -20,7 +21,8 @@ event:any
 chipId:any
 tourPlanId:any;
 
-  constructor( private officialWorkService : OfficialWorkService,private router: Router,private toastController: ToastController) {
+  constructor( private officialWorkService : OfficialWorkService,private router: Router,private toastController: ToastController,
+    private datePipe:DatePipe) {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
     this.leaveActiType = [
       
@@ -31,6 +33,12 @@ tourPlanId:any;
     this.selctedChip=2
     const tourPlanIdString = localStorage.getItem('tourPlanDtlId');
     this.tourPlanId = tourPlanIdString ? JSON.parse(tourPlanIdString) : null;
+   
+
+    this.currDate = new Date().toISOString();
+
+    console.log("CURRENT DATE FOR LEAVE",this.currDate);
+    
    }
    ngOnInit() {
    
@@ -102,7 +110,6 @@ tourPlanId:any;
   
     showToast(){
       this.presentToast('Your Mark Leave Submitted Successfully.');
-      this.presentToast('Please Enter Comment.');
     }
   
     showToast1(){

@@ -159,9 +159,6 @@ export class MainLayoutComponent {
     }else{
       this.showButton=false;
     }
-
-    
-
   }
 
 
@@ -184,6 +181,7 @@ export class MainLayoutComponent {
         if(res.status === 200){ 
           console.log("Updated Successfully");
           this.showButton=false
+          localStorage.setItem('activeTab', JSON.stringify(null));
           
         }else if(res.status === 302){
           console.log("Date End Time Already update");
@@ -224,6 +222,11 @@ export class MainLayoutComponent {
   closeApp() {
     (navigator as any).app.exitApp();
   }
+
+
+  // ngOnDestroy() {
+  //   localStorage.setItem('ActiveTab', JSON.stringify(null));
+  // }
 
   
 }

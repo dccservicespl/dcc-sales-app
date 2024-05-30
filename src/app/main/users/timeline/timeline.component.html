@@ -114,44 +114,55 @@
         <!-- end time not present then show in red color box -->
         <div class="red">
           <div class="card-section red" *ngIf="!item.end_time_date">
-            <h2><span>Switched To {{item.daily_activity}}</span> 
-              <!-- <font>{{item.daily_activity_sub}}</font>  -->
-            </h2>
-            <div class="timecard">
-              <h4>{{item.outlet_name}}</h4>
-              <h5>{{item.beat_name}}</h5>
+            <div *ngIf="item.daily_activity==='Leave'">
+
+              <h2><span>Switched To {{item.daily_activity}}</span> 
+                <!-- <font>{{item.daily_activity_sub}}</font>  -->
+              </h2>
             </div>
-            <div class="table">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Start Time</th>
-                    <th>End Time</th>
-                    <th>Total Time</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>{{item.start_time_date | date: 'HH:mm:ss a'}}</td>
-                    <td>{{item.end_time_date | date: 'HH:mm:ss a'}}</td>
-                    <td>0 Min</td>
-                  </tr>
-                </tbody>
-              </table>
+
+            <div *ngIf="item.daily_activity!=='Leave'">
+              <h2><span>Switched To {{item.daily_activity}}</span> 
+                <!-- <font>{{item.daily_activity_sub}}</font>  -->
+              </h2>
+              <div class="timecard">
+                <h4>{{item.outlet_name}}</h4>
+                <h5>{{item.beat_name}}</h5>
+              </div>
+              <div class="table">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Start Time</th>
+                      <th>End Time</th>
+                      <th>Total Time</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>{{item.start_time_date | date: 'HH:mm:ss a'}}</td>
+                      <td>{{item.end_time_date | date: 'HH:mm:ss a'}}</td>
+                      <td>0 Min</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="table2" *ngIf="item.end_time_date">
+                <ion-row>
+                  <ion-col>Order Value</ion-col>
+                  <ion-col> </ion-col>
+                  <ion-col style="text-align: center;">Order Qty</ion-col>
+                </ion-row>
+                <div style="height:3px;">&nbsp; </div>
+                <ion-row>
+                  <ion-col><b> ₹ {{item.order_value}}</b></ion-col>
+                  <ion-col> </ion-col>
+                  <ion-col style="text-align: center;"><b>{{item.total_no_of_item}}</b></ion-col>
+                </ion-row>
+              </div>
+            
             </div>
-            <div class="table2" *ngIf="item.end_time_date">
-              <ion-row>
-                <ion-col>Order Value</ion-col>
-                <ion-col> </ion-col>
-                <ion-col style="text-align: center;">Order Qty</ion-col>
-              </ion-row>
-              <div style="height:3px;">&nbsp; </div>
-              <ion-row>
-                <ion-col><b> ₹ {{item.order_value}}</b></ion-col>
-                <ion-col> </ion-col>
-                <ion-col style="text-align: center;"><b>{{item.total_no_of_item}}</b></ion-col>
-              </ion-row>
-            </div>  
+  
           </div>
 
         </div>
