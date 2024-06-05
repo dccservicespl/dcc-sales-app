@@ -3,7 +3,7 @@ import { TourService } from '../service/tour.service';
 import { map } from 'rxjs';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { DatePipe } from '@angular/common';
-import { AlertController, LoadingController, ModalController, Platform } from '@ionic/angular';
+import { AlertController, LoadingController, ModalController, Platform, ToastController } from '@ionic/angular';
 import { Router } from '@angular/router';
 
 @Component({
@@ -34,6 +34,7 @@ export class CreateTourplanComponent implements OnInit{
   displayRemarksModal: any = '';
   displaySrUserModal: any = '';
   srUserList: any;
+  showValidationMessage:boolean=false
 
   constructor(private tourService : TourService,
     private fb: FormBuilder,
@@ -42,7 +43,8 @@ export class CreateTourplanComponent implements OnInit{
     private router: Router,
     private modalController: ModalController,
     private loadingController: LoadingController,
-    private platform: Platform
+    private platform: Platform,
+    private toastController: ToastController
   ) { 
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
     this.minDate = new Date();
@@ -396,6 +398,14 @@ export class CreateTourplanComponent implements OnInit{
 
 
   submitTourPlan(){
+
+    // if (!this.tourForm?.get('tourPlanActivityName')?.value || !this.tourForm?.get('planDetails')?.value) {
+    //   // Display a message indicating that the form is not valid
+    //   this.showValidationMessage = true;
+    //   console.log('Form Not Valid!!!');
+    //   return; // Exit the method without submitting the form
+    // }
+  
     
     const payload = this.tourForm.value;
 
@@ -455,6 +465,20 @@ export class CreateTourplanComponent implements OnInit{
   //       return 'defaultColor'; // Default color if no match found
   //   }
   // }
+
+  async presentToast(msg: any) {
+    const toast = await this.toastController.create({
+      message: `${msg}`,
+      duration: 2500,
+      position: 'top',
+    });
+
+    await toast.present();
+  }
+
+  showToast1(){
+    this.presentToast('Please Enter All Field.');
+  }
 }
 
 

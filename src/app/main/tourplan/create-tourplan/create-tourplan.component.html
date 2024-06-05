@@ -74,9 +74,14 @@
           <section  class="card-section" >
             <ion-row  class="Beat-section"  >
               <ion-col size="4" >
-                  <div class="tourPlan_box1" id="{{'open-modal' + i}}" expand="block" [ngClass]="{'filled-row': areBothColumnsFilled(tourPlan.value)}">
+                  <div class="tourPlan_box1" id="{{'open-modal' + i}}" expand="block" [ngClass]='tourPlan.value?.color'>
                     <div class="button3"> {{tourPlan.value?.tourPlanActivityName}} </div>
                    <div class="icon-small"><ion-icon name="chevron-down-outline"></ion-icon></div>
+                  </div>
+                  <div *ngIf="showValidationMessage && !tourForm.get('tourPlanActivityName')?.value" class="validation-message">
+                    <ion-text color="danger">
+                      Please fill in this field.
+                    </ion-text>
                   </div>
                   <!-- <ion-input class="button3" placeholder="Activity" formControlName="tourPlanActivityName" 
                   id="{{'open-modal' + i}}" [readonly]="true" ></ion-input> -->
@@ -168,8 +173,13 @@
                   </ion-modal>
               </ion-col>
               <ion-col size="8">
-                <div class="tourPlan_box2" [ngClass]="{'filled-row': areBothColumnsFilled(tourPlan.value)}">
+                <div class="tourPlan_box2" [ngClass]='tourPlan.value?.color'>
                     <ion-textarea  placeholder="Beat / Joints User / Remarks" formControlName="planDetails" [readonly]="true"></ion-textarea>
+                </div>
+                <div *ngIf="showValidationMessage && !tourForm.get('tourPlanActivityName')?.value" class="validation-message">
+                  <ion-text color="danger">
+                    Please fill in this field.
+                  </ion-text>
                 </div>
               </ion-col>      
             </ion-row>
@@ -231,9 +241,16 @@
   <section class="footer-box-button">
   <ion-row>  
     <ion-col size="12" >
-        <ion-button [disabled]="!tourForm.valid" fill="clear" class="button5 color_box10" (click)="submitTourPlan()"> 
-          {{!tourForm.valid ? 'Fill For All Days' : 'Submit'}}</ion-button>
+        <!-- <ion-button   [disabled]="!tourForm.valid" fill="clear" class="button5 color_box10" (click)="submitTourPlan()"> 
+          {{!tourForm.valid ? 'Fill For All Days' : 'Submit'}}</ion-button> -->
+          <ion-button *ngIf="!tourForm.valid" fill="clear" class="button5 color_box11" (click)="showToast1()">
+            Submit
+          </ion-button>
+          <ion-button *ngIf="tourForm.valid"  fill="clear" class="button5 color_box1"  (click)="submitTourPlan()">
+            Submit
+          </ion-button>
     </ion-col>  
+    
   </ion-row>
 </section>
 </footer>
