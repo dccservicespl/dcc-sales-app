@@ -69,7 +69,7 @@ export class CreateTourplanComponent implements OnInit{
   ngOnInit(): void {
    this.fetchAllTourActivity().subscribe();
    this.createTourForm();
-   this.addTourPlanDetails('');
+   this.addTourPlanDetails('','');
    this.patchSelectedDateRangeData('', '');
    this.fetchBeatList()?.subscribe();
    this.fetchSrUserList()?.subscribe();
@@ -137,7 +137,7 @@ export class CreateTourplanComponent implements OnInit{
     return this.tourForm.controls["tourPlanDtlVo"] as FormArray;
   }
 
-  addTourPlanDetails(planDate:any) {
+  addTourPlanDetails(planDate:any,color:any) {
     return this.fb.group({
         id: [''],
         planDate: [this.datePipe.transform(planDate, 'YYYY-MM-dd')],
@@ -148,26 +148,74 @@ export class CreateTourplanComponent implements OnInit{
         tourPlanActivityName: ['Activity'],
         userReason: [''],
         planDetails: ['', Validators.required],
-        userSelected: [false]
+        userSelected: [false],
+        color: ''
+        
     });
   }
 
+  // fetchAllTourActivity() {
+  //   const response$ = this.tourService.fetchTourActivityList()?.pipe(
+  //     map((res:any)=> {
+  //       if(res?.status === 200){
+  //         console.log(res?.data);
+  //         this.activityList = res?.data;
+  //         return res?.data;
+  //       }
+  //     }
+  //   ),
+  //   map((res:any)=>{
+      
+  //   }))
+  //   return response$;
+  // }
+
   fetchAllTourActivity() {
     const response$ = this.tourService.fetchTourActivityList()?.pipe(
-      map((res:any)=> {
-        if(res?.status === 200){
+      map((res: any) => {
+        if (res?.status === 200) {
           console.log(res?.data);
-          this.activityList = res?.data;
-          return res?.data;
+          this.activityList = res?.data.map((activity: any) => ({
+            ...activity,
+            color: this.getColorForActivity(activity) // or use a default color like 'color: 'blue''
+          }));
+          console.log("check data---->",this.activityList);
+          
+          return this.activityList;
         }
-      }
-    ),
-    map((res:any)=>{
-      
-    }))
+        return [];
+      })
+    );
     return response$;
   }
 
+
+  getColorForActivity(activity: any) {
+    // Add logic to determine the color based on activity properties
+    // For example:
+    switch (activity.tourPlanActivityName) {
+      case 'Retailing':
+        return 'Plan1';
+      case 'Leave':
+        return 'Plan4';
+      case 'Holiday':
+        return 'Plan8';
+      case 'Weekly Off':
+          return 'Plan9';
+      case 'Distributor Search':
+        return 'Plan5';
+      case 'Head Office Visit':
+        return 'Plan6';
+      case 'Meeting':
+        return 'Plan7';
+      case 'Joint Working':
+        return 'Plan3';
+      case 'Distributor Visit':
+        return 'Plan2';
+      default:
+        return 'grey';
+    }
+  }
   fetchBeatList() {
     const soId = this.userDetails?.userId;
     const response$ = this.tourService.fetchBeatList(soId)?.pipe(
@@ -218,10 +266,15 @@ export class CreateTourplanComponent implements OnInit{
 
     
     
-    // Tour Details Patch Code -->> 
-    for (let index = 0; index < staeRangeArr.length; index++) {
-      this.tourPlanDtlVo.push(this.addTourPlanDetails(staeRangeArr[index]))
+    // // Tour Details Patch Code -->> 
+    // for (let index = 0; index < staeRangeArr.length; index++) {
+    //   this.tourPlanDtlVo.push(this.addTourPlanDetails(staeRangeArr[index]))
 
+    // }
+
+    for (let index = 0; index < staeRangeArr.length; index++) {
+      const activity = staeRangeArr[index];
+      this.tourPlanDtlVo.push(this.addTourPlanDetails(activity.planDate, activity.color || ''));
     }
   }
 
@@ -229,12 +282,16 @@ export class CreateTourplanComponent implements OnInit{
   presentingElement:any = null;
   selectActivity(index:any, activity:any){
     console.log(index, activity);
+
+    // const color = this.getColorForActivity(activity?.color);
     this.displayBeatModal = '';
     this.tourPlanDtlVo.at(index).patchValue({
       tourPlanActivityMstId: {id:activity?.id},
       tourPlanActivityName: activity?.tourPlanActivityName,
-      userSelected: false
+      userSelected: false,
+      color:activity?.color
     })
+    console.log(this.tourPlanDtlVo.at(index).value);
     if(activity?.tourPlanActivityName === 'Retailing'){
       this.openBeatListModal = true;
       this.modalController.dismiss('open-modal'+index);
@@ -370,6 +427,34 @@ export class CreateTourplanComponent implements OnInit{
   }
 
 
+  areBothColumnsFilled(tourPlan: any): boolean {
+    return tourPlan?.tourPlanActivityName && tourPlan?.planDetails;
+  }
+
+  // getColorForActivity(activityName: string): string {
+  //   switch (activityName) {
+  //     case 'Retailing':
+  //       return 'plan1'; // Replace with the actual color value
+  //     case 'Leave':
+  //       return 'plan4'; // Replace with the actual color value
+  //     case 'Holiday':
+  //       return 'plan8'; // Replace with the actual color value
+  //     case 'Weekly Off':
+  //       return 'plan9'; // Replace with the actual color value
+  //     case 'Distributor Search':
+  //       return 'plan5'; // Replace with the actual color value
+  //     case 'Head Office Visit':
+  //       return 'plan6'; // Replace with the actual color value
+  //     case 'Meeting':
+  //       return 'plan7'; // Replace with the actual color value
+  //     case 'Joint Working':
+  //       return 'plan3'; // Replace with the actual color value
+  //     case 'Distributor Visit':
+  //       return 'plan2'; // Replace with the actual color value
+  //     default:
+  //       return 'defaultColor'; // Default color if no match found
+  //   }
+  // }
 }
 
 

@@ -72,9 +72,9 @@
         <section class="Plan-Details-section">
           <h2>{{tourPlan?.get('planDateDisplay')?.value | date:'EE, MMMM d, y'}}</h2>
           <section  class="card-section" >
-            <ion-row  class="Beat-section">
-              <ion-col size="4">
-                  <div class="tourPlan_box1" id="{{'open-modal' + i}}" expand="block">
+            <ion-row  class="Beat-section"  >
+              <ion-col size="4" >
+                  <div class="tourPlan_box1" id="{{'open-modal' + i}}" expand="block" [ngClass]="{'filled-row': areBothColumnsFilled(tourPlan.value)}">
                     <div class="button3"> {{tourPlan.value?.tourPlanActivityName}} </div>
                    <div class="icon-small"><ion-icon name="chevron-down-outline"></ion-icon></div>
                   </div>
@@ -93,17 +93,10 @@
                       <div class="Plan-Details-box">
                         <ion-list>
                           <ion-item *ngFor="let data of activityList" button (click)="selectActivity(i, data)">
-                            <ion-label> <span class="Plan-Details Plan1"><ion-icon name="ellipse"></ion-icon></span> 
+                            <ion-label> <span class="Plan-Details" [ngClass]="data.color"><ion-icon name="ellipse"></ion-icon></span> 
                               {{data?.tourPlanActivityName}} 
                             </ion-label>
                           </ion-item>
-                          <!-- <ion-item button><ion-label> <span class="Plan-Details Plan2"><ion-icon name="ellipse"></ion-icon></span> Leave</ion-label></ion-item>
-                          <ion-item button><ion-label> <span class="Plan-Details Plan2"><ion-icon name="ellipse"></ion-icon></span> Holiday</ion-label></ion-item>
-                          <ion-item><ion-label> <span class="Plan-Details Plan2"><ion-icon name="ellipse"></ion-icon></span> Weekly Off</ion-label></ion-item>
-                          <ion-item><ion-label> <span class="Plan-Details Plan3"><ion-icon name="ellipse"></ion-icon></span> Distributor Search</ion-label></ion-item>
-                          <ion-item><ion-label> <span class="Plan-Details Plan3"><ion-icon name="ellipse"></ion-icon></span> Head Office Visit</ion-label></ion-item>
-                          <ion-item><ion-label> <span class="Plan-Details Plan3"><ion-icon name="ellipse"></ion-icon></span> Meeting</ion-label></ion-item>
-                          <ion-item><ion-label> <span class="Plan-Details Plan1"><ion-icon name="ellipse"></ion-icon></span> Joint Working</ion-label></ion-item>  -->
                         </ion-list>
                       </div>
                     </ng-template>
@@ -175,7 +168,7 @@
                   </ion-modal>
               </ion-col>
               <ion-col size="8">
-                <div class="tourPlan_box2">
+                <div class="tourPlan_box2" [ngClass]="{'filled-row': areBothColumnsFilled(tourPlan.value)}">
                     <ion-textarea  placeholder="Beat / Joints User / Remarks" formControlName="planDetails" [readonly]="true"></ion-textarea>
                 </div>
               </ion-col>      
