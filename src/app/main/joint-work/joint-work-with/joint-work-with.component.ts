@@ -20,6 +20,8 @@ export class JointWorkWithComponent  implements OnInit {
   tourplanDetails:any
   jointWorkUserId: any
   joitWorkUserId:any=[]
+  noDataFound=false;
+
   constructor(
     private jointWorkService: JointWorkService,
     private route: Router,
@@ -58,6 +60,8 @@ export class JointWorkWithComponent  implements OnInit {
           // localStorage.setItem('joitWorkUserId', res?.data[0]?.id)
           localStorage.setItem('jointWorkUserId',JSON.stringify(this.jointWorkUserId))
           this.userList = res?.data;
+          if(this.userList?.length === 0)
+            this.noDataFound =  true
           this.loaded = true;
         } else {
           this.userList = [];

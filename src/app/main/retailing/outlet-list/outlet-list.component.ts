@@ -26,6 +26,7 @@ export class OutletListComponent {
   outletList: any = [];
   outletListArr = new Array(10);
   loaded = false;
+  noDataFound=false;
   searchText:any
   beat:any;
   beatName:any
@@ -65,6 +66,9 @@ export class OutletListComponent {
             console.log(res?.data);
             this.outletListTotal = res?.data;
             this.arrangeTabsData(res?.data);
+            if(this.outletListTotal?.length === 0)
+              this.noDataFound =  true
+            
             
             
           } else {

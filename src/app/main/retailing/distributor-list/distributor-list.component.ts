@@ -31,6 +31,7 @@ export class DistributorListComponent   {
   beatListArr = new Array(10);
   beatName: any;
   toastMsg: any;
+  noDataFound=false;
   // gotoOutlet(){
   //   this.route.navigate(['main/retailing/outlet-list']);
   // }
@@ -48,6 +49,8 @@ export class DistributorListComponent   {
         if (res.status === 200) {
           console.log(res?.data);
           this.beatList = res?.data;
+          if(this.beatList?.length === 0)
+            this.noDataFound =  true
           this.loaded = true;
         } else {
           this.beatList = [];
