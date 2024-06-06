@@ -56,6 +56,16 @@
       </ion-list>
     </ng-container>
 
+
+    </div>
+    <div class="no-data-found" *ngIf="beatList?.length === 0">
+      <ion-row>
+        <ion-col>
+          <img src="assets/images/no-data-found.png" alt="">
+          <ion-label>Data not found!</ion-label>
+  
+        </ion-col>
+      </ion-row>
     </div>
 
   </div>

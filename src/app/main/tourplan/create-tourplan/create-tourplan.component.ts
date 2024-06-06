@@ -140,6 +140,8 @@ export class CreateTourplanComponent implements OnInit{
   }
 
   addTourPlanDetails(planDate:any,color:any) {
+    console.log('planDate-->', planDate);
+    
     return this.fb.group({
         id: [''],
         planDate: [this.datePipe.transform(planDate, 'YYYY-MM-dd')],
@@ -276,7 +278,7 @@ export class CreateTourplanComponent implements OnInit{
 
     for (let index = 0; index < staeRangeArr.length; index++) {
       const activity = staeRangeArr[index];
-      this.tourPlanDtlVo.push(this.addTourPlanDetails(activity.planDate, activity.color || ''));
+      this.tourPlanDtlVo.push(this.addTourPlanDetails(activity, activity.color || ''));
     }
   }
 
@@ -477,7 +479,7 @@ export class CreateTourplanComponent implements OnInit{
   }
 
   showToast1(){
-    this.presentToast('Please Enter All Field.');
+    this.presentToast('Please Fill up All Fields.');
   }
 }
 

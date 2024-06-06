@@ -26,6 +26,7 @@ export class MyTourplanComponent  {
 
   planListArr = new Array(10);
   loaded = false;
+  noDataFoundShow:boolean=false
 
    openCalendar(event: any) {
     console.log(this.calendar);
@@ -81,6 +82,7 @@ export class MyTourplanComponent  {
     }),
     catchError((err: any) => {
       console.log(err);
+      this.noDataFoundShow=true
       this.loaded = true
       return throwError(() => err);
       

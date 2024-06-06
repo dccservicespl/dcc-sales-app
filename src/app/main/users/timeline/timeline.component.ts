@@ -46,12 +46,13 @@ export class TimelineComponent  implements OnInit {
           this.timelineData = data.data;
           console.log("After store data ",this.timelineData);
         } else if(data.status === 404) {
-          this.noDataFoundShow=true 
+          
         }else{
           console.error('Failed to fetch:', data.status, data.message);
         }
       },
       error: (error: any) => {
+        this.noDataFoundShow=true 
         console.error("Error fetching timeline:", error);
       },
     });

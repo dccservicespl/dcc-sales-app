@@ -14,7 +14,7 @@
 </ion-header>
 
 <ion-content [fullscreen]="true" fullscreen class="body-section">
-  <div class="ion-container">
+  <div class="ion-container" *ngIf="!noDataFoundShow">
     <ng-container *ngIf="loaded">
       <ion-list  class="card-section" *ngFor="let data of tourPlanList">
         <ion-row  class="Beat-section" >
@@ -74,11 +74,21 @@
     </div>
   </div>
 
+  <div class="no-data-found" *ngIf="noDataFoundShow">
+    <ion-row>
+      <ion-col>
+        <img src="assets/images/no-data-found.png" alt="">
+        <ion-label>Data not found!</ion-label>
+
+      </ion-col>
+    </ion-row>
+  </div>
+
   
 
 </ion-content>
 
-<footer class="footer-section">
+<footer class="footer-section" *ngIf="!noDataFoundShow">
 
   <section class="footer-box-button">
     <ion-row>
@@ -90,3 +100,4 @@
     </ion-row>
   </section>
 </footer>
+
