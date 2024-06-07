@@ -1,31 +1,49 @@
+
 <ion-header class="header-section">
   <ion-toolbar class="header-section-bg">
     <ion-buttons slot="start" (click)="toggleShowReason()">
-      <ion-icon size="large" name="arrow-back-outline"></ion-icon>
+      <ion-back-button> </ion-back-button>
       <ion-title>No Order Reason</ion-title>
     </ion-buttons>
   </ion-toolbar>
 </ion-header> 
 
-<ion-content>
-  <div *ngIf="!showSubReason">
-    <ion-list *ngFor="let reason of noOrderReason">
-      <ion-row>
-        <ion-button (click)="noResonSubCategory(reason.id, reason.noOrderReason)">
-          <h6>{{reason.noOrderReason}}</h6>
-        </ion-button>
-      </ion-row>
-    </ion-list>
+<ion-content [fullscreen]="true" fullscreen class="body-section">
+  <div class="ion-container" *ngIf="!showSubReason">
+    <div class="card-section" style="padding:10px !important;">
+      <ng-container>
+        <ion-list class="card-section2" *ngFor="let reason of noOrderReason">
+          <ion-row class="Beat-section" (click)="noResonSubCategory(reason.id, reason.noOrderReason)">
+            <ion-col size="10">
+              <h2>{{reason.noOrderReason}}</h2>
+            </ion-col>
+            <ion-col size="2">
+              <div class="chevron-section">
+                <ion-icon name="chevron-forward-outline"></ion-icon>
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-list>
+
+      </ng-container>
+    </div> 
   </div>
-  <div *ngIf="showSubReason">
+  <div  class="ion-container" *ngIf="showSubReason">
     <p>Which out of the following best describes the reason for {{rootreasonName}}?</p>
-    <ion-list *ngFor="let subreason of reasonList">
-      <ion-row>
-        <ion-button (click)="submitNoOrder(subreason)">
-          <h6>{{subreason.noOrderReason}}</h6>
-        </ion-button>
-      </ion-row>
-    </ion-list>
+    <div  class="card-section" style="padding:10px !important;">
+     <ng-container>
+      <ion-list class="card-section2" *ngFor="let subreason of reasonList">
+        <ion-row class="Beat-section" (click)="submitNoOrder(subreason)">
+          <ion-col>
+            <h2>{{subreason.noOrderReason}}</h2>
+          </ion-col>
+            
+        </ion-row>
+      </ion-list>
+
+     </ng-container>
+     
+    </div>
   </div>
 </ion-content>
 
