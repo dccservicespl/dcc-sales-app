@@ -42,14 +42,20 @@ export class DashboardPageComponent {
   }
 
   checkTodaysTourPlan(){
+    console.log("Enter in tourplan save in local storage");
     const soId = this.userDetails?.userId;
     const currDate = this.datePipe.transform(new Date(), 'YYYY-MM-dd');
+    console.log("soId--->",soId);
+    console.log("currDate--->",currDate);
+    
 
     const response$ = this.retailingService.fetchTourPlanDtlByDate(soId, currDate)?.pipe(
       map((res:any) => {
         if(res.status === 200){
           console.log(res?.data);
           this.todaysTourPlan = res?.data;
+          
+          
           const tourPlanDetails=
             {
               id: res?.data?.id,
