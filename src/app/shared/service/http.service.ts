@@ -9,8 +9,8 @@ export class HttpService {
   constructor(private client: HttpClient) {}
 
   // baseUrl = BASE_URL_LOCAL 
-    baseUrl = BASE_URL_DEV
-      // baseUrl = BASE_URL_UAT  
+    // baseUrl = BASE_URL_DEV
+      baseUrl = BASE_URL_UAT  
       // baseUrl = BASE_URL_PROD
 
   get(url: string) {
