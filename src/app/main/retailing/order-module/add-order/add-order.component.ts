@@ -550,7 +550,8 @@ export class AddOrderComponent implements OnInit {
               if (res.status === 200) {
                 this.modal.dismiss();
                 loading.dismiss();
-
+                this.presentToast("Order Place Successfully");
+                this.router.navigate([`main/retailing/outlet-dashboard/${this.outlet1.id}`])
                 this.saveActivity(res?.data?.id);
                 
                 this.productForm.reset();
@@ -716,12 +717,13 @@ export class AddOrderComponent implements OnInit {
   async presentToast(smg: any) {
     const toast = await this.toastController.create({
       message: `${smg}`,
-      duration: 1500,
-      position: 'bottom',
+      duration: 2500,
+      position: 'top',
     });
 
     await toast.present();
   }
+
 
   targetEvent: any = '';
   noItemInSummary() {

@@ -96,7 +96,7 @@ export class CreateOutletComponent  implements OnInit {
       market: ['', Validators.required],
       pin: [''],
       ownerFullName: ['', Validators.required],
-      ownerContactNumber: ['', Validators.required],
+      ownerContactNumber: ['', Validators.required,],
       ownerEmail: ['',Validators.email],
       gstNumber: [''],
       latitude: [''],
@@ -136,20 +136,20 @@ export class CreateOutletComponent  implements OnInit {
   // }
   // }
 
-  limitInputLength(event: any, maxLength: number): void {
-    const inputValue = event.target.value;
-    const currentLength = inputValue.length;
+  // limitInputLength(event: any, maxLength: number): void {
+  //   const inputValue = event.target.value;
+  //   const currentLength = inputValue.length;
   
-    if (currentLength >= maxLength) {
-      event.preventDefault();
-      return;
-    }
+  //   if (currentLength >= maxLength) {
+  //     event.preventDefault();
+  //     return;
+  //   }
   
-    if (event.target.formControlName === 'ownerContactNumber' && currentLength >= 10) {
-      event.preventDefault();
-      return;
-    }
-  }
+  //   if (event.target.formControlName === 'ownerContactNumber' && currentLength >= 10) {
+  //     event.preventDefault();
+  //     return;
+  //   }
+  // }
 
 
   async goToBackPage(){
