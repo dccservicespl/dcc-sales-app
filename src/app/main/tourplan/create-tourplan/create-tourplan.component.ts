@@ -35,6 +35,7 @@ export class CreateTourplanComponent implements OnInit{
   displaySrUserModal: any = '';
   srUserList: any;
   showValidationMessage:boolean=false
+  currDate:any=null
 
   constructor(private tourService : TourService,
     private fb: FormBuilder,
@@ -48,6 +49,7 @@ export class CreateTourplanComponent implements OnInit{
   ) { 
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
     this.minDate = new Date();
+    this.currDate = this.datePipe.transform(new Date(), 'YYYY-MM-dd');
 
     const sixtyDaysFromToday = this.minDate.setDate(this.minDate .getDate() + 60);
     this.maxDate = new Date(sixtyDaysFromToday);
@@ -81,14 +83,38 @@ export class CreateTourplanComponent implements OnInit{
   }
 
   getDateRange(event:any){
-    console.log(this.rangeDates,event);
+    console.log("Curr Date",this.currDate);
+    
+    console.log("date-->",this.rangeDates,event);
     console.log('rangeDates-->> ', this.rangeDates?.length);
     if(this.rangeDates?.length > 1){
       this.selectedMinDate = this.datePipe.transform(this.rangeDates[0], 'YYYY-MM-dd');
       this.selectedMaxDate = this.datePipe.transform(this.rangeDates[1], 'YYYY-MM-dd');
       console.log(this.selectedMinDate, this.selectedMaxDate);
       if(this.selectedMinDate !== null && this.selectedMaxDate !== null){
-        const selectedDateRangeSize = this.getDateArray(new Date(this.selectedMinDate), new Date(this.selectedMaxDate));
+        if(this.selectedMinDate < this.currDate){
+          this.alertController.create({
+            message: 'Tour Plan can not be create on Previous Date',
+            buttons: [
+              {
+                text: 'Cancel',
+                handler: (data: any) => {
+                  console.log('Canceled', data);
+                }
+              },
+              {
+                text: 'Ok',
+                handler: async (data: any) => {
+                  // this.router.navigate(['/main/retailing/outlet-list', localStorage.getItem('beatId'), 'test dcc'])
+                }
+              }
+            ]
+          }).then((res:any) => {
+            res.present();
+          });
+
+        }else{
+          const selectedDateRangeSize = this.getDateArray(new Date(this.selectedMinDate), new Date(this.selectedMaxDate));
         if(selectedDateRangeSize.length < 21){
           this.alertController.create({
             message: 'Please select minimum 21 days date range!',
@@ -113,6 +139,9 @@ export class CreateTourplanComponent implements OnInit{
           this.displayDateInput = false;
           this.patchSelectedDateRangeData(this.selectedMinDate, this.selectedMaxDate);
         }
+
+        }
+        
       }
       
     }

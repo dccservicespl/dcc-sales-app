@@ -52,7 +52,7 @@ export class DashboardPageComponent {
     const response$ = this.retailingService.fetchTourPlanDtlByDate(soId, currDate)?.pipe(
       map((res:any) => {
         if(res.status === 200){
-          console.log(res?.data);
+          console.log( "check tourplan ->",res?.data);
           this.todaysTourPlan = res?.data;
           
           
@@ -67,6 +67,9 @@ export class DashboardPageComponent {
               planDetails: res?.data?.planDetails,
           }
           localStorage.setItem('tourPlanDtlId',JSON.stringify(tourPlanDetails))
+        }
+        else {
+          localStorage.setItem('tourPlanDtlId',JSON.stringify(''))
         }
       })
     )

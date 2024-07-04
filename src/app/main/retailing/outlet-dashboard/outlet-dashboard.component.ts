@@ -20,6 +20,7 @@ export class OutletDashboardComponent  {
   attendanceButton: boolean = true;
   outletDtl: any;
   totalOfLastFiveOrders = 0;
+  outletImglink:any
 
   constructor(private route : Router,
     private activatedRoute : ActivatedRoute,
@@ -38,6 +39,9 @@ export class OutletDashboardComponent  {
 
 
   ionViewDidEnter(){
+    // this.outletImglink = this.outlet?.outletImageLink
+    // console.log("Img url",this.outletImglink);
+    
     this.attendance = JSON.parse(localStorage?.getItem('attendance') || 'null');
     console.log(this.attendance);
     
@@ -132,7 +136,7 @@ export class OutletDashboardComponent  {
 
   }
 
-  gotoBeginVisit(){
+  gotoBeginVisitmap(){
     this.route.navigate(['/main/retailing/outlet-dashboard/begin-visit-map',this.outlet.id]);
   }
   goToOutletList(){

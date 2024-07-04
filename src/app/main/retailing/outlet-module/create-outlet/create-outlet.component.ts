@@ -149,7 +149,28 @@ export class CreateOutletComponent  implements OnInit {
   //     event.preventDefault();
   //     return;
   //   }
+    
   // }
+
+  limitInputLength(event: any, maxLength: number): void {
+    const inputValue = event.target.value;
+    const currentLength = inputValue.length;
+
+    if (currentLength >= maxLength) {
+      event.preventDefault();
+    }
+
+    if (event.target.formControlName === 'ownerContactNumber' && currentLength >= 10) {
+      event.preventDefault();
+    }
+  }
+
+  preventSpaces(event: KeyboardEvent): void {
+    const inputElement = event.target as HTMLInputElement;
+    if (inputElement.value.length === 0 && event.key === ' ') {
+      event.preventDefault();
+    }
+  }
 
 
   async goToBackPage(){

@@ -31,19 +31,19 @@
       </ion-row>
 
       <ion-item>
-        <ion-input labelPlacement="floating" formControlName="outletName" >
+        <ion-input labelPlacement="floating" formControlName="outletName" (keypress)="preventSpaces($event)">
           <div slot="label">Outlets Name <ion-text color="danger">*</ion-text></div>
         </ion-input>
       </ion-item>
 
       <ion-item>
-        <ion-input labelPlacement="floating" formControlName="address" >
+        <ion-input labelPlacement="floating" formControlName="address" (keypress)="preventSpaces($event)">
           <div slot="label">Address <ion-text color="danger">*</ion-text></div>
         </ion-input>
       </ion-item>
 
       <ion-item>
-        <ion-input labelPlacement="floating" formControlName="market">
+        <ion-input labelPlacement="floating" formControlName="market" (keypress)="preventSpaces($event)">
           <div slot="label">Market Name <ion-text color="danger">*</ion-text></div>
         </ion-input>
       </ion-item>
@@ -58,7 +58,7 @@
       </ion-list>
 
       <ion-item>
-        <ion-input type="number"  labelPlacement="floating" formControlName="pin" maxlength="6">
+        <ion-input type="number"  labelPlacement="floating" formControlName="pin" maxlength="6" (keypress)="limitInputLength($event, 6)">
           <div slot="label">Pin Code </div>
         </ion-input>
       </ion-item>
@@ -84,19 +84,20 @@
       <h1>Contact Information</h1>
 
       <ion-item>
-        <ion-input labelPlacement="floating" formControlName="ownerFullName">
+        <ion-input labelPlacement="floating" formControlName="ownerFullName" (keypress)="preventSpaces($event)">
           <div slot="label">Name <ion-text color="danger">*</ion-text></div>
         </ion-input>
       </ion-item>
 
       <ion-item>
-        <ion-input labelPlacement="floating" formControlName="ownerContactNumber" maxlength="10">
-          <div slot="label">Phone No.<ion-text color="danger">*</ion-text></div>
+        <ion-input labelPlacement="floating" formControlName="ownerContactNumber"
+        type="number"  (keypress)="limitInputLength($event, 10)">
+          <div  slot="label">Phone No.<ion-text color="danger">*</ion-text></div>
         </ion-input>
       </ion-item> 
 
       <ion-item>
-        <ion-input labelPlacement="floating" formControlName="ownerEmail">
+        <ion-input labelPlacement="floating" formControlName="ownerEmail" placeholder="email@domain.com" (keypress)="preventSpaces($event)">
           <div slot="label">Email </div>
         </ion-input>
       </ion-item>

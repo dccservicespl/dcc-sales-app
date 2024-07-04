@@ -465,7 +465,7 @@ export class BeginVisitMapComponent {
     if (this.distance * 1000 > 200) {
       this.procceedButton = false;
     } else {
-      this.goDistributorPage();
+      // this.goDistributorPage();
       this.procceedButton = true;
     }
   }
