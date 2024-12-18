@@ -360,7 +360,7 @@ export class CreateTourplanComponent implements OnInit{
       this.displaySrUserModal = index;
       this.modalController.dismiss('open-modal'+index);
     }else{
-      
+
       this.displayRemarksModal = index;
       this.modalController.dismiss('open-modal'+index);
       // this.modalController.create('open-modal-remarks' + index);
@@ -408,7 +408,7 @@ export class CreateTourplanComponent implements OnInit{
   onBeatTypeChange(index: number, event: any) {
     const selectedBeatType = event.detail.value;
     console.log("beat type object---> ",selectedBeatType);
-    
+
     this.tourPlanDtlVo.at(index).patchValue({
 
       beatTypeId: {id : selectedBeatType?.id }, // Set the beat type ID
@@ -436,6 +436,7 @@ export class CreateTourplanComponent implements OnInit{
       userSelected: false,
       joinWorkUserId: null,
       beatId: null,
+      beatTypeId : null
     });
     this.activityReason = '';
 
