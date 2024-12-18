@@ -333,8 +333,15 @@ export class CreateTourplanComponent implements OnInit{
 
   presentingElement:any = null;
   selectActivity(index:any, activity:any){
-    console.log(index, activity);
-
+    console.log('index--->> ',index);
+    console.log(activity);
+    if((this.tourPlanDtlVo.at(index).get('tourPlanActivityName')?.value !== '' && this.tourPlanDtlVo.at(index).get('tourPlanActivityName')?.value !== null)){
+      this.tourPlanDtlVo.at(index).patchValue({
+        planDetails: '',
+        beatTypeId: '',
+        joinWorkUserId: ''
+      });
+    }
     // const color = this.getColorForActivity(activity?.color);
     this.displayBeatModal = '';
     this.tourPlanDtlVo.at(index).patchValue({
@@ -347,22 +354,24 @@ export class CreateTourplanComponent implements OnInit{
     if(activity?.tourPlanActivityName === 'Retailing'){
       this.openBeatListModal = true;
       this.modalController.dismiss('open-modal'+index);
-      // this.modalController.create({});
       this.displayBeatModal = index;
       this.beatModal = 'open-modal-beat'+index;
     }else if(+activity?.id === +8){
       this.displaySrUserModal = index;
       this.modalController.dismiss('open-modal'+index);
     }else{
+      
       this.displayRemarksModal = index;
       this.modalController.dismiss('open-modal'+index);
+      // this.modalController.create('open-modal-remarks' + index);
+      console.log('in reason..modal-- this.displayRemarksModal -->> ', this.displayRemarksModal);
     }
   }
 
   selectBeatName(index: any, beat: any) {
     //const currentBeatTypeId = this.tourPlanDtlVo.at(index).get('beatTypeId')?.value;
-    const currentBeatType=this.beatTypeArr.find((type:any) => type.id === this.tourPlanDtlVo.at(index).get('beatTypeId')?.value)
-    console.log("in select beat--->",currentBeatType);
+    const currentBeatType=this.beatTypeArr.find((type:any) => type.id === this.tourPlanDtlVo.at(index).get('beatTypeId')?.value?.id)
+    console.log("in select beattype--->",currentBeatType);
     console.log('userName-->> ', this.tourPlanDtlVo.at(index).get('joinWorkUserId')?.value);
 
     // let planDtl = '';
@@ -387,7 +396,7 @@ export class CreateTourplanComponent implements OnInit{
       planDetails:
             this.tourPlanDtlVo.at(index).get('userSelected')?.value
           ? this.tourPlanDtlVo.at(index).get('planDetails')?.value + '-' + beat?.beatName
-          : beat?.beatName + "-" + currentBeatType?.fieldName,
+          :  (currentBeatType?.fieldName != undefined ? beat?.beatName + "-" + currentBeatType?.fieldName : beat?.beatName),
 
       // planDetails: this.tourPlanDtlVo.at(index).get('planDetails')?.value + '-' + beat?.beatName,
     });
@@ -399,30 +408,13 @@ export class CreateTourplanComponent implements OnInit{
   onBeatTypeChange(index: number, event: any) {
     const selectedBeatType = event.detail.value;
     console.log("beat type object---> ",selectedBeatType);
-
-    // if(this.tourPlanDtlVo.at(index).get('joinWorkUserNameDisplay')?.value !== '' &&
-    //   this.tourPlanDtlVo.at(index).get('beatTypeNameDisplay')?.value !== '' &&
-    //   this.tourPlanDtlVo.at(index).get('beatId')?.value){
-
-    //       this.tourPlanDtlVo.at(index).patchValue({
-    //         planDetails: ''
-    //       });
-    // }else if(this.tourPlanDtlVo.at(index).get('beatTypeNameDisplay')?.value !== '' &&
-    //          this.tourPlanDtlVo.at(index).get('beatId')?.value){
-    //       this.tourPlanDtlVo.at(index).patchValue({
-    //         planDetails: ''
-    //       });
-    // }
-
+    
     this.tourPlanDtlVo.at(index).patchValue({
 
-      beatTypeId: selectedBeatType?.id, // Set the beat type ID
+      beatTypeId: {id : selectedBeatType?.id }, // Set the beat type ID
       beatTypeNameDisplay: selectedBeatType?.fieldName,
-      // planDetails: this.tourPlanDtlVo.at(index).get('beatId')?.value
-      //   ? this.tourPlanDtlVo.at(index).get('beatId')?.value.id + '-' + selectedBeatType?.fieldName
-      //   : selectedBeatType?.fieldName,
 
-      planDetails: this.tourPlanDtlVo.at(index).get('planDetails')?.value ? + '-' + selectedBeatType?.fieldName : selectedBeatType?.fieldName,
+      planDetails: this.tourPlanDtlVo.at(index).get('planDetails')?.value !== '' ? this.tourPlanDtlVo.at(index).get('planDetails')?.value + '-' + selectedBeatType?.fieldName : selectedBeatType?.fieldName,
     });
 
     console.log(
@@ -437,6 +429,7 @@ export class CreateTourplanComponent implements OnInit{
   // @Output() exit: EventEmitter<any> = new EventEmitter();
   activityReason = '';
   submitReason(index: any, comments: any) {
+    this.displayRemarksModal = -1;
     this.modalController.dismiss('open-modal' + index);
     this.tourPlanDtlVo.at(index).patchValue({
       planDetails: comments,
@@ -452,17 +445,17 @@ export class CreateTourplanComponent implements OnInit{
 
   selectSrUser(index: any, user: any) {
 
-    if(this.tourPlanDtlVo.at(index).get('joinWorkUserNameDisplay')?.value !== '' &&
-    this.tourPlanDtlVo.at(index).get('beatId')?.value !== ''){
-      this.tourPlanDtlVo.at(index).patchValue({
-        planDetails: ''
-      });
-    }
+    // if(this.tourPlanDtlVo.at(index).get('joinWorkUserNameDisplay')?.value !== '' &&
+    // this.tourPlanDtlVo.at(index).get('beatId')?.value !== ''){
+    //   this.tourPlanDtlVo.at(index).patchValue({
+    //     planDetails: ''
+    //   });
+    // }
 
     this.tourPlanDtlVo.at(index).patchValue({
       // planDetails: user?.fullName,
-      joinWorkUserNameDisplay: user?.fullName,
-      planDetails:   user?.fullName,
+      joinWorkUserNameDisplay:  user?.fullName,
+      planDetails:  this.tourPlanDtlVo.at(index).get('planDetails')?.value ? + '-' + user?.fullName : user?.fullName,
       userSelected: true,
       joinWorkUserId: {id: user?.id}
     });

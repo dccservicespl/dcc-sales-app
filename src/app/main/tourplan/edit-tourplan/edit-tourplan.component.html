@@ -39,8 +39,9 @@
             <section  class="card-section">
               <ion-row  class="Beat-section">
                 <ion-col size="4">
-                  <div class="tourPlan_box1" id="{{'open-modal-edit' + i}}" expand="block"> 
-                  <ion-button  class="button3">{{tourPlan.value?.tourPlanActivityName}}</ion-button>
+                  <div class="tourPlan_box1" > 
+                  <ion-button id="{{'open-modal-edit' + i}}" expand="block" [disabled]="tourplanDtl?.planStatus === 'Approval Pending' ? true : false"  
+                  class="button3">{{tourPlan.value?.tourPlanActivityName}}</ion-button>
                   <div class="icon-small"><ion-icon name="chevron-down-outline"></ion-icon></div>
                    </div>
                     <!-- <ion-input class="button3" placeholder="Activity" formControlName="tourPlanActivityName" 
@@ -84,6 +85,17 @@
                             </ion-buttons>
                           </ion-toolbar>
                         </ion-header>
+                        <div style="margin-left: 20px;">
+                          <ion-buttons >
+                            <ion-select
+                              placeholder="Select Beat Type"
+                              (ionChange)="onBeatTypeChange(i, $event)">
+                              <ion-select-option *ngFor="let beatType of beatTypeArr" [value]="beatType">
+                                {{ beatType?.fieldName }}
+                              </ion-select-option>
+                            </ion-select>
+                          </ion-buttons>
+                        </div>
                         <div class="Plan-Details-box">
                           <ion-list>
                             <ion-item *ngFor="let data of beatList" button (click)="selectBeatName(i, data)">
