@@ -30,12 +30,13 @@ export class CreateTourplanComponent implements OnInit{
   userDetails: any;
   beatList: any;
   beatModal: string = '';
-  displayBeatModal:any;
+  displayBeatModal: any;
   displayRemarksModal: any = '';
   displaySrUserModal: any = '';
   srUserList: any;
-  showValidationMessage:boolean=false
-  currDate:any=null
+  showValidationMessage: boolean = false;
+  currDate: any = null;
+  beatTypeArr: any;
 
   constructor(private tourService : TourService,
     private fb: FormBuilder,
@@ -46,7 +47,7 @@ export class CreateTourplanComponent implements OnInit{
     private loadingController: LoadingController,
     private platform: Platform,
     private toastController: ToastController
-  ) { 
+  ) {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
     this.minDate = new Date();
     this.currDate = this.datePipe.transform(new Date(), 'YYYY-MM-dd');
@@ -71,79 +72,94 @@ export class CreateTourplanComponent implements OnInit{
 
 
   ngOnInit(): void {
-   this.fetchAllTourActivity().subscribe();
-   this.createTourForm();
-   this.addTourPlanDetails('','');
-   this.patchSelectedDateRangeData('', '');
-   this.fetchBeatList()?.subscribe();
-   this.fetchSrUserList()?.subscribe();
+    this.fetchAllTourActivity().subscribe();
+    this.createTourForm();
+    this.addTourPlanDetails('', '');
+    this.patchSelectedDateRangeData('', '');
+    this.fetchBeatList()?.subscribe();
+    this.fetchSrUserList()?.subscribe();
+    this.fetchBeatType()?.subscribe();
 
   //  console.log('Date Array-->> ', this.getDateArray(new Date('2024-05-07'), new Date('2024-06-05')));
-   
+
   }
 
-  getDateRange(event:any){
-    console.log("Curr Date",this.currDate);
-    
-    console.log("date-->",this.rangeDates,event);
+  getDateRange(event: any) {
+    console.log('Curr Date', this.currDate);
+
+    console.log('date-->', this.rangeDates, event);
     console.log('rangeDates-->> ', this.rangeDates?.length);
-    if(this.rangeDates?.length > 1){
-      this.selectedMinDate = this.datePipe.transform(this.rangeDates[0], 'YYYY-MM-dd');
-      this.selectedMaxDate = this.datePipe.transform(this.rangeDates[1], 'YYYY-MM-dd');
+    if (this.rangeDates?.length > 1) {
+      this.selectedMinDate = this.datePipe.transform(
+        this.rangeDates[0],
+        'YYYY-MM-dd'
+      );
+      this.selectedMaxDate = this.datePipe.transform(
+        this.rangeDates[1],
+        'YYYY-MM-dd'
+      );
       console.log(this.selectedMinDate, this.selectedMaxDate);
-      if(this.selectedMinDate !== null && this.selectedMaxDate !== null){
-        if(this.selectedMinDate < this.currDate){
-          this.alertController.create({
-            message: 'Tour Plan can not be create on Previous Date',
-            buttons: [
-              {
-                text: 'Cancel',
-                handler: (data: any) => {
-                  console.log('Canceled', data);
-                }
-              },
-              {
-                text: 'Ok',
-                handler: async (data: any) => {
-                  // this.router.navigate(['/main/retailing/outlet-list', localStorage.getItem('beatId'), 'test dcc'])
-                }
-              }
-            ]
-          }).then((res:any) => {
-            res.present();
-          });
-
-        }else{
-          const selectedDateRangeSize = this.getDateArray(new Date(this.selectedMinDate), new Date(this.selectedMaxDate));
-        if(selectedDateRangeSize.length < 21){
-          this.alertController.create({
-            message: 'Please select minimum 21 days date range!',
-            buttons: [
-              {
-                text: 'Cancel',
-                handler: (data: any) => {
-                  console.log('Canceled', data);
-                }
-              },
-              {
-                text: 'Ok',
-                handler: async (data: any) => {
-                  // this.router.navigate(['/main/retailing/outlet-list', localStorage.getItem('beatId'), 'test dcc'])
-                }
-              }
-            ]
-          }).then((res:any) => {
-            res.present();
-          });
-        }else{
-          this.displayDateInput = false;
-          this.patchSelectedDateRangeData(this.selectedMinDate, this.selectedMaxDate);
+      if (this.selectedMinDate !== null && this.selectedMaxDate !== null) {
+        if (this.selectedMinDate <= this.currDate) {
+          this.alertController
+            .create({
+              message: 'Tour Plan can not be create on Previous Date or Same Date',
+              buttons: [
+                {
+                  text: 'Cancel',
+                  handler: (data: any) => {
+                    console.log('Canceled', data);
+                  },
+                },
+                {
+                  text: 'Ok',
+                  handler: async (data: any) => {
+                    // this.router.navigate(['/main/retailing/outlet-list', localStorage.getItem('beatId'), 'test dcc'])
+                  },
+                },
+              ],
+            })
+            .then((res: any) => {
+              res.present();
+            });
+        } else {
+          const selectedDateRangeSize = this.getDateArray(
+            new Date(this.selectedMinDate),
+            new Date(this.selectedMaxDate)
+          );
+          if (selectedDateRangeSize.length < 21) {
+            this.alertController
+              .create({
+                message: 'Please select minimum 21 days date range!',
+                buttons: [
+                  {
+                    text: 'Cancel',
+                    handler: (data: any) => {
+                      console.log('Canceled', data);
+                    },
+                  },
+                  {
+                    text: 'Ok',
+                    handler: async (data: any) => {
+                      // this.router.navigate(['/main/retailing/outlet-list', localStorage.getItem('beatId'), 'test dcc'])
+                    },
+                  },
+                ],
+              })
+              .then((res: any) => {
+                res.present();
+              });
+          } else {
+            this.displayDateInput = false;
+            this.patchSelectedDateRangeData(
+              this.selectedMinDate,
+              this.selectedMaxDate
+            );
+          }
         }
 
-        }
-        
       }
-      
+
     }
   }
 
@@ -170,20 +186,23 @@ export class CreateTourplanComponent implements OnInit{
 
   addTourPlanDetails(planDate:any,color:any) {
     console.log('planDate-->', planDate);
-    
+
     return this.fb.group({
-        id: [''],
-        planDate: [this.datePipe.transform(planDate, 'YYYY-MM-dd')],
-        planDateDisplay: [planDate],
-        beatId: null,
-        joinWorkUserId: null,
-        tourPlanActivityMstId: [null, Validators.required],
-        tourPlanActivityName: ['Activity'],
-        userReason: [''],
-        planDetails: ['', Validators.required],
-        userSelected: [false],
-        color: ''
-        
+      id: [''],
+      planDate: [this.datePipe.transform(planDate, 'YYYY-MM-dd')],
+      planDateDisplay: [planDate],
+      beatId: null,
+      beatNameDisplay: [''],
+      joinWorkUserId: null,
+      joinWorkUserNameDisplay: [''],
+      tourPlanActivityMstId: [null, Validators.required],
+      tourPlanActivityName: ['Activity'],
+      userReason: [''],
+      planDetails: ['', Validators.required],
+      userSelected: [false],
+      color: '',
+      beatTypeId:null,
+      beatTypeNameDisplay: ['']
     });
   }
 
@@ -198,7 +217,7 @@ export class CreateTourplanComponent implements OnInit{
   //     }
   //   ),
   //   map((res:any)=>{
-      
+
   //   }))
   //   return response$;
   // }
@@ -213,7 +232,7 @@ export class CreateTourplanComponent implements OnInit{
             color: this.getColorForActivity(activity) // or use a default color like 'color: 'blue''
           }));
           console.log("check data---->",this.activityList);
-          
+
           return this.activityList;
         }
         return [];
@@ -261,7 +280,7 @@ export class CreateTourplanComponent implements OnInit{
       }
     ),
     map((res:any)=>{
-      
+
     }))
     return response$;
   }
@@ -278,12 +297,12 @@ export class CreateTourplanComponent implements OnInit{
       }
     ),
     map((res:any)=>{
-      
+
     }))
     return response$;
   }
 
-  
+
   patchSelectedDateRangeData(date1:any, date2:any){
     const staeRangeArr = this.getDateArray(new Date(date1), new Date(date2))
     console.log(staeRangeArr.length);
@@ -291,15 +310,15 @@ export class CreateTourplanComponent implements OnInit{
       soId: {
       id: this.userDetails?.userId
       },
-      planStatus: 'Submitted',
+      planStatus: 'Approval Pending',
       tourPlanStartDate: date1,
       tourPlanEndDate: date2,
       tourDays: staeRangeArr.length
     })
 
-    
-    
-    // // Tour Details Patch Code -->> 
+
+
+    // // Tour Details Patch Code -->>
     // for (let index = 0; index < staeRangeArr.length; index++) {
     //   this.tourPlanDtlVo.push(this.addTourPlanDetails(staeRangeArr[index]))
 
@@ -340,38 +359,110 @@ export class CreateTourplanComponent implements OnInit{
     }
   }
 
-  selectBeatName(index:any, beat:any){
+  selectBeatName(index: any, beat: any) {
+    //const currentBeatTypeId = this.tourPlanDtlVo.at(index).get('beatTypeId')?.value;
+    const currentBeatType=this.beatTypeArr.find((type:any) => type.id === this.tourPlanDtlVo.at(index).get('beatTypeId')?.value)
+    console.log("in select beat--->",currentBeatType);
+    console.log('userName-->> ', this.tourPlanDtlVo.at(index).get('joinWorkUserId')?.value);
+
+    // let planDtl = '';
+    // if(this.tourPlanDtlVo.at(index).get('userSelected')?.value &&
+    // this.tourPlanDtlVo.at(index).get('beatTypeId')?.value){
+    //   planDtl = beat?.beatName + "-" + currentBeatType?.fieldName + "-" + this.tourPlanDtlVo.at(index).get('userSelected')?.value?.fullName;
+    // }else if((this.tourPlanDtlVo.at(index).get('userSelected')?.value === null ||
+    // this.tourPlanDtlVo.at(index).get('userSelected')?.value === undefined)  &&
+    // this.tourPlanDtlVo.at(index).get('beatTypeId')?.value){
+    //   planDtl = beat?.beatName + "-" + currentBeatType?.fieldName ;
+    // }
+    // else{
+
+    // }
+
     this.tourPlanDtlVo.at(index).patchValue({
-      joinWorkUserId: this.tourPlanDtlVo.at(index).get('userSelected')?.value ? this.tourPlanDtlVo.at(index).get('joinWorkUserId')?.value  : null,
-      beatId: {id: beat?.beatId},
-      planDetails: 
-      (this.tourPlanDtlVo.at(index).get('planDetails')?.value != '' 
-       && this.tourPlanDtlVo.at(index).get('userSelected')?.value) ? this.tourPlanDtlVo.at(index).get('planDetails')?.value + ' - '+ beat?.beatName : beat?.beatName
+      joinWorkUserId: this.tourPlanDtlVo.at(index).get('userSelected')?.value
+        ? this.tourPlanDtlVo.at(index).get('joinWorkUserId')?.value
+        : null,
+      beatId: { id: beat?.beatId },
+      beatTypeId: {id: this.tourPlanDtlVo.at(index).get('beatTypeId')?.value ? currentBeatType?.id : null},
+      planDetails:
+            this.tourPlanDtlVo.at(index).get('userSelected')?.value
+          ? this.tourPlanDtlVo.at(index).get('planDetails')?.value + '-' + beat?.beatName
+          : beat?.beatName + "-" + currentBeatType?.fieldName,
+
+      // planDetails: this.tourPlanDtlVo.at(index).get('planDetails')?.value + '-' + beat?.beatName,
     });
     this.modalController.dismiss('open-modal'+index);
     this.modalController.dismiss('beat-modal'+index);
     this.displayBeatModal = '';
   }
 
+  onBeatTypeChange(index: number, event: any) {
+    const selectedBeatType = event.detail.value;
+    console.log("beat type object---> ",selectedBeatType);
+
+    // if(this.tourPlanDtlVo.at(index).get('joinWorkUserNameDisplay')?.value !== '' &&
+    //   this.tourPlanDtlVo.at(index).get('beatTypeNameDisplay')?.value !== '' &&
+    //   this.tourPlanDtlVo.at(index).get('beatId')?.value){
+
+    //       this.tourPlanDtlVo.at(index).patchValue({
+    //         planDetails: ''
+    //       });
+    // }else if(this.tourPlanDtlVo.at(index).get('beatTypeNameDisplay')?.value !== '' &&
+    //          this.tourPlanDtlVo.at(index).get('beatId')?.value){
+    //       this.tourPlanDtlVo.at(index).patchValue({
+    //         planDetails: ''
+    //       });
+    // }
+
+    this.tourPlanDtlVo.at(index).patchValue({
+
+      beatTypeId: selectedBeatType?.id, // Set the beat type ID
+      beatTypeNameDisplay: selectedBeatType?.fieldName,
+      // planDetails: this.tourPlanDtlVo.at(index).get('beatId')?.value
+      //   ? this.tourPlanDtlVo.at(index).get('beatId')?.value.id + '-' + selectedBeatType?.fieldName
+      //   : selectedBeatType?.fieldName,
+
+      planDetails: this.tourPlanDtlVo.at(index).get('planDetails')?.value ? + '-' + selectedBeatType?.fieldName : selectedBeatType?.fieldName,
+    });
+
+    console.log(
+      "Selected Beat Type:" +  selectedBeatType?.fieldName +  "for index:"+ index
+    );
+  }
+  // getBeatTypeName(beatTypeId: number | null): string {
+  //   const beatType = this.beatTypeArr.find((type:any) => type.id === beatTypeId);
+  //   return beatType ? beatType.fieldName : 'Unknown';
+  // }
+
   // @Output() exit: EventEmitter<any> = new EventEmitter();
-  activityReason = ''
-  submitReason(index:any, comments:any){
-    this.modalController.dismiss('open-modal'+index);
+  activityReason = '';
+  submitReason(index: any, comments: any) {
+    this.modalController.dismiss('open-modal' + index);
     this.tourPlanDtlVo.at(index).patchValue({
       planDetails: comments,
       userSelected: false,
       joinWorkUserId: null,
-      beatId: null
+      beatId: null,
     });
     this.activityReason = '';
-    
+
     // this.modalController.dismiss('open-modal'+index);
     // this.exit.emit(true)
   }
 
-  selectSrUser(index:any, user:any){
+  selectSrUser(index: any, user: any) {
+
+    if(this.tourPlanDtlVo.at(index).get('joinWorkUserNameDisplay')?.value !== '' &&
+    this.tourPlanDtlVo.at(index).get('beatId')?.value !== ''){
+      this.tourPlanDtlVo.at(index).patchValue({
+        planDetails: ''
+      });
+    }
+
     this.tourPlanDtlVo.at(index).patchValue({
-      planDetails: user?.fullName,
+      // planDetails: user?.fullName,
+      joinWorkUserNameDisplay: user?.fullName,
+      planDetails:   user?.fullName,
       userSelected: true,
       joinWorkUserId: {id: user?.id}
     });
@@ -389,10 +480,10 @@ export class CreateTourplanComponent implements OnInit{
     var day = date.getDate();
     var month = date.getMonth()+1;
     var year = date.getFullYear();
-  
+
     return year + '-' + month + '-' + day;
   }
-  
+
    getDateArray(start:any, end:any) {
       var arr = new Array();
       var dt = new Date(start);
@@ -436,8 +527,8 @@ export class CreateTourplanComponent implements OnInit{
     //   console.log('Form Not Valid!!!');
     //   return; // Exit the method without submitting the form
     // }
-  
-    
+
+
     const payload = this.tourForm.value;
 
     // payload.so.id = this.userDetails?.userId;
@@ -457,14 +548,14 @@ export class CreateTourplanComponent implements OnInit{
       (error:any)=> {
         loading.dismiss();
         console.log(error);
-        
+
       })
       })
     }else{
       console.log('Form Not Valid!!!');
-      
+
     }
-    
+
   }
 
 
@@ -510,14 +601,17 @@ export class CreateTourplanComponent implements OnInit{
   showToast1(){
     this.presentToast('Please Fill up All Fields.');
   }
+  fetchBeatType() {
+    const payload = {
+      fieldType : 'beatType'
+    }
+    return this.tourService.fetchDropdownList(payload)?.pipe(
+      map((res:any)=> {
+        console.log(res);
+        this.beatTypeArr = res?.data;
+
+      })
+    )
+  }
+
 }
-
-
-
-
-
-
-
-
-
-

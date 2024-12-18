@@ -37,5 +37,8 @@ export class TourService {
   updateTourPlanStatus(payload:any):Observable<Object>  {
     return this.httpService.post(`/so/tourplan/updateStatusofTourPlan`, payload);
   }
-  
+  fetchDropdownList(payload:any): Observable<Object> | undefined {
+    return this.httpService.post('/master/fetchAllActiveDropdownValueByFieldType', payload)
+  }
+
 }
