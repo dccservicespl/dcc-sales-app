@@ -37,6 +37,7 @@ export class CreateTourplanComponent implements OnInit{
   showValidationMessage: boolean = false;
   currDate: any = null;
   beatTypeArr: any;
+  TotalDays:any;
 
   constructor(private tourService : TourService,
     private fb: FormBuilder,
@@ -79,7 +80,7 @@ export class CreateTourplanComponent implements OnInit{
     this.fetchBeatList()?.subscribe();
     this.fetchSrUserList()?.subscribe();
     this.fetchBeatType()?.subscribe();
-
+    this.fetchTotalDays();
   //  console.log('Date Array-->> ', this.getDateArray(new Date('2024-05-07'), new Date('2024-06-05')));
 
   }
@@ -127,10 +128,10 @@ export class CreateTourplanComponent implements OnInit{
             new Date(this.selectedMinDate),
             new Date(this.selectedMaxDate)
           );
-          if (selectedDateRangeSize.length < 21) {
+          if (selectedDateRangeSize.length < +this.TotalDays) {
             this.alertController
               .create({
-                message: 'Please select minimum 21 days date range!',
+                message: `Please select minimum ${this.TotalDays} days date range!`,
                 buttons: [
                   {
                     text: 'Cancel',
@@ -606,6 +607,22 @@ export class CreateTourplanComponent implements OnInit{
 
       })
     )
+  }
+
+  fetchTotalDays() {
+    this.tourService.fetchTotalTourplan()?.pipe(
+      map((res: any) => {
+        if (res?.status === 200) {
+          console.log(res?.data);
+          this.TotalDays= res?.data?.noOfDays
+          console.log("check data---->",this.TotalDays);
+
+          // return this.TotalDays;
+        }
+        // return [];
+      })
+    ).subscribe({});
+    // return response$;
   }
 
 }

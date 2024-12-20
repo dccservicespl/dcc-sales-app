@@ -41,4 +41,8 @@ export class TourService {
     return this.httpService.post('/master/fetchAllActiveDropdownValueByFieldType', payload)
   }
 
+  fetchTotalTourplan():Observable<Object> {
+    return this.httpService.get(`/so/tourplan/getTotalTourPlanDays`);
+  }
+
 }
