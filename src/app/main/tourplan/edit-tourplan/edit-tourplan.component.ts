@@ -43,16 +43,16 @@ export class EditTourplanComponent  implements OnInit {
     private modalController: ModalController,
     private loadingController: LoadingController,
     private activateRoute: ActivatedRoute
-  ) { 
+  ) {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
-    
+
   }
 
   ionViewDidEnter(){
     // this.tourForm.reset();
     this.displayDateInput = true;
     this.fetchAllTourActivity().subscribe();
-   
+
     //  this.patchSelectedDateRangeData('', '');
      this.fetchBeatList()?.subscribe();
      this.fetchSrUserList()?.subscribe();
@@ -90,7 +90,7 @@ export class EditTourplanComponent  implements OnInit {
 
   patchTourPlanForm(res: any) {
     // console.log(res);
-    
+
     this.tourForm.patchValue({
       id: res?.id,
       soId: {
@@ -103,7 +103,7 @@ export class EditTourplanComponent  implements OnInit {
     });
 
     // res?.tourPlanDtlVo.array.forEach((element:any) => {
-      
+
     // });
 
     for (let index = 0; index < res?.tourPlanDtlVo.length; index++) {
@@ -126,7 +126,7 @@ export class EditTourplanComponent  implements OnInit {
       planDetails: data?.planDetails,
       userSelected: [false]
     })
-        
+
   }
 
   getDateRange(event:any){
@@ -163,7 +163,7 @@ export class EditTourplanComponent  implements OnInit {
           this.patchSelectedDateRangeData(this.selectedMinDate, this.selectedMaxDate);
         }
       }
-      
+
     }
   }
 
@@ -215,7 +215,7 @@ export class EditTourplanComponent  implements OnInit {
       }
     ),
     map((res:any)=>{
-      
+
     }))
     return response$;
   }
@@ -232,7 +232,7 @@ export class EditTourplanComponent  implements OnInit {
       }
     ),
     map((res:any)=>{
-      
+
     }))
     return response$;
   }
@@ -249,15 +249,15 @@ export class EditTourplanComponent  implements OnInit {
       }
     ),
     map((res:any)=>{
-      
+
     }))
     return response$;
   }
 
 
- 
 
-  
+
+
   patchSelectedDateRangeData(date1:any, date2:any){
     const staeRangeArr = this.getDateArray(new Date(date1), new Date(date2))
     console.log(staeRangeArr.length);
@@ -271,9 +271,9 @@ export class EditTourplanComponent  implements OnInit {
       tourDays: staeRangeArr.length
     })
 
-    
-    
-    // Tour Details Patch Code -->> 
+
+
+    // Tour Details Patch Code -->>
     for (let index = 0; index < staeRangeArr.length; index++) {
       this.tourPlanDtlVo.push(this.addTourPlanDetails(staeRangeArr[index]))
 
@@ -327,7 +327,7 @@ export class EditTourplanComponent  implements OnInit {
   onBeatTypeChange(index: number, event: any) {
     const selectedBeatType = event.detail.value;
     console.log("beat type object---> ",selectedBeatType);
-    
+
     this.tourPlanDtlVo.at(index).patchValue({
 
       beatTypeId: {id : selectedBeatType?.id }, // Set the beat type ID
@@ -353,7 +353,7 @@ export class EditTourplanComponent  implements OnInit {
       beatId: null
     });
     this.activityReason = '';
-    
+
     // this.modalController.dismiss('open-modal-edit'+index);
     // this.exit.emit(true)
   }
@@ -379,10 +379,10 @@ export class EditTourplanComponent  implements OnInit {
     var day = date.getDate();
     var month = date.getMonth()+1;
     var year = date.getFullYear();
-  
+
     return year + '-' + month + '-' + day;
   }
-  
+
    getDateArray(start:any, end:any) {
       var arr = new Array();
       var dt = new Date(start);
@@ -419,10 +419,10 @@ export class EditTourplanComponent  implements OnInit {
 
 
   submitTourPlan(){
-    
+
     const payload = this.tourForm.value;
 
-    payload.planStatus = 'Submitted';
+    payload.planStatus = 'Approval Pending';
     console.log(this.tourForm.value);
     // return
     if(this.tourForm.valid){
@@ -439,14 +439,14 @@ export class EditTourplanComponent  implements OnInit {
       (error:any)=> {
         loading.dismiss();
         console.log(error);
-        
+
       })
       })
     }else{
       console.log('Form Not Valid!!!');
-      
+
     }
-    
+
   }
 
   cancelTourPlan(){
@@ -473,7 +473,7 @@ export class EditTourplanComponent  implements OnInit {
     }).then((res:any) => {
       res.present();
     });
-    
+
   }
 
   callCancellApi() {
@@ -490,12 +490,12 @@ export class EditTourplanComponent  implements OnInit {
       this.tourService.updateTourPlanStatus(payload)?.subscribe((res:any)=>{
         loading.dismiss();
         this.router.navigate(['/main/tourplan/my-tourplan'])
-        
+
       }),
       (error:any)=>{
         loading.dismiss();
         console.log(error);
-        
+
       }
     })
 
