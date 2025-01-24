@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { TourplanRoutingModule } from './tourplan-routing.module';
@@ -9,17 +9,19 @@ import { IonicModule } from '@ionic/angular';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CalendarModule } from 'primeng/calendar';
 import { EditTourplanComponent } from './edit-tourplan/edit-tourplan.component';
+import { BeatBeatTypeMapComponent } from './beat-beat-type-map/beat-beat-type-map.component';
 
 @NgModule({
-  declarations: [MyTourplanComponent,ViewTourplanComponent,CreateTourplanComponent, EditTourplanComponent],
+  declarations: [MyTourplanComponent,ViewTourplanComponent,CreateTourplanComponent, EditTourplanComponent,BeatBeatTypeMapComponent],
+   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   imports: [
     CommonModule,
     TourplanRoutingModule,
     IonicModule,
     FormsModule,
     ReactiveFormsModule,
-    CalendarModule
-    
+    CalendarModule,
+
   ]
 })
 export class TourplanModule { }

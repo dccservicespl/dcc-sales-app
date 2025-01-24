@@ -1,0 +1,238 @@
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { TourService } from '../service/tour.service';
+import { catchError, map, throwError } from 'rxjs';
+import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { AlertController, LoadingController } from '@ionic/angular';
+
+@Component({
+  selector: 'app-beat-beat-type-map',
+  templateUrl: './beat-beat-type-map.component.html',
+  styleUrls: ['./beat-beat-type-map.component.scss'],
+})
+export class BeatBeatTypeMapComponent   {
+
+  userDetails: any;
+  loaded = false;
+  beatList: any[] = [];
+  beatMapForm !: FormGroup;
+  beatTypeArr: any;
+  soBeatAndBeatType : any[]=[];
+
+
+  constructor( private router: Router,private tourplanService : TourService, private fb: FormBuilder,
+     private loadingController: LoadingController, private alertController: AlertController,
+  ) {
+    this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
+  }
+
+  ngOnInit(): void {
+    this.fetchSoBeatandBEatType()?.subscribe()
+    this.initializeForm();
+
+    // this.callBeatList();
+  }
+
+  ionViewDidEnter() {
+
+    this.callBeatList()?.subscribe({});
+    this.fetchBeatType()?.subscribe({});
+  }
+
+  initializeForm(){
+    this.beatMapForm = this.fb.group({
+      beats: this.fb.array([]) // FormArray to hold beat-related fields
+    });
+  }
+
+  get beats(): FormArray {
+    return this.beatMapForm.get('beats') as FormArray;
+  }
+
+
+  // populateBeats() {
+  //   if (!this.beatList.length) {
+  //     console.warn('No beats available for the SO');
+  //     return;
+  //   }
+  //   this.beatList.forEach((beat) => {
+  //       // Find the corresponding beatTypeId from soActiveBeatAndBeatType
+  //       const activeBeat = this.soBeatAndBeatType.find(
+  //         (active: any) =>{
+  //           active.beatID?.id === beat.beatId
+  //           console.log("beatId-->", active.beatID?.id, "-----" );
+
+  //         }
+  //       );
+  //     const group = this.fb.group({
+  //       soId:this.userDetails,
+  //       beatId: [beat],
+  //       beatName: [beat.beatName, Validators.required],
+  //       // beatTypeId: ['', Validators.required]
+  //       beatTypeId: activeBeat ? activeBeat.id : null,
+  //     });
+  //     this.beats.push(group);
+  //   });
+  // }
+
+  populateBeats() {
+    if (!this.beatList.length) {
+      console.warn('No beats available for the SO');
+      return;
+    }
+    this.beatList.forEach((beat) => {
+      console.log("Processing beat--->", beat);
+      const matchedBeat = this.soBeatAndBeatType?.find(
+        (item: any) => {
+          console.log('Checking item--->', item);
+          console.log('Comparing beatId--->', item.beatId?.id, 'with', beat?.beatId);
+          return item.beatId?.id === beat?.beatId;
+        }
+          // item.beatId?.id === beat?.beatId
+      );
+      console.log("match beat--->", matchedBeat);
+      const group = this.fb.group({
+        soId:this.userDetails,
+        beatId:  [beat],
+        beatName: [beat.beatName, Validators.required],
+        beatTypeId: [matchedBeat?.beatTypeId?.id|| null],
+      });
+      this.beats.push(group);
+    });
+    console.log('Form Array after populate:', this.beatMapForm.value);
+  }
+
+  callBeatList() {
+      // const soId = this.activateRoute.snapshot.params['id'];
+      const soId = this.userDetails?.userId;
+      this.loaded = false;
+      const response = this.tourplanService.fetchBeatList(soId)?.pipe(
+        map((res: any) => {
+          if (res.status === 200) {
+            console.log(res?.data);
+            this.beatList = res?.data;
+            // this.fetchBeatType()?.subscribe();
+            // this.populateBeats();
+            this.loaded = true;
+          } else {
+            this.beatList = [];
+          }
+        }),
+        catchError((err: any) => {
+          console.log(err);
+          this.loaded = true;
+          return throwError(() => err);
+        })
+      );
+      return response;
+    }
+
+  fetchBeatType() {
+      return this.tourplanService.fetchBeatType()?.pipe(
+        map((res:any)=> {
+          console.log(res);
+          this.beatTypeArr = res?.data;
+          this.populateBeats();
+          console.log(this.beatTypeArr);
+        })
+      )
+  }
+  mapBeatWithBEatType(){
+    const payload = this.beatMapForm.value;
+    console.log("BEats--->",payload.beats);
+    const beatTypeMappingList = payload.beats.map((beat: any) => ({
+      soId: {
+        id: beat.soId?.userId,
+      },
+      beatId: {
+        id: beat.beatId?.beatId,
+      },
+      beatTypeId: {
+        id: beat.beatTypeId
+      },
+      beatAndTypeName: beat.beatName+"-"+beat.beatTypeId?.beatType,
+      activeFlag: true,
+    }));
+    console.log('Formatted beatTypeMappingList:', beatTypeMappingList);
+    // if (this.beatMapForm.valid) {
+    //   this.loadingController
+    //     .create({
+    //       message: 'Loading...',
+    //     })
+    //     .then((loading: any) => {
+    //       loading.present();
+    //       this.tourplanService.beatMapWithBeatType({ beatTypeMappingList }).subscribe(
+    //         (res: any) => {
+    //           loading.dismiss();
+    //           if (res.status === 200) {
+    //             this.router.navigate(['/main/tourplan/create-tourplan']);
+    //           }
+    //         },
+    //         (error: any) => {
+    //           loading.dismiss();
+    //           console.error('Error in mapping beats:', error);
+    //         }
+    //       );
+    //     });
+    // } else {
+    //   console.error('Form is not valid!');
+    // }
+  }
+
+  onBeatTypeChange(index: number, event: any){
+  // const beatTypeId = this.beats.at(index).get('beatTypeId')?.value;
+  const selectedType = event.detail.value;
+  const beatTypeId = selectedType?.id;
+  const beatId = this.beats.at(index).get('beatId')?.value;
+  console.log("Beat ID:", beatId);
+  console.log("Beat Type ID:", beatTypeId);
+
+  this.beats.controls.forEach((control) => {
+    if (control.get('beatId')?.value?.id === beatId) {
+        control.patchValue({
+            beatTypeId: { id: beatTypeId },
+        });
+    }
+  });
+
+  // this.beats.at(index).patchValue({
+  //   beatId: { id: beatId },
+  // })
+    console.log("seelct beat type--> ", this.beats);
+  }
+
+  goToBackPage(){
+    this.alertController.create({
+      // header: 'Store Check-Out',
+      // subHeader: 'Enter information requested',
+      message: 'Are you sure you want to Exit? Your Data will be lost!',
+      buttons: [
+        {
+          text: 'Cancel',
+          handler: (data: any) => {
+            console.log('Canceled', data);
+          }
+        },
+        {
+          text: 'Ok',
+          handler: async (data: any) => {
+            this.router.navigate(['/main/tourplan/my-tourplan'])
+          }
+        }
+      ]
+    }).then((res:any) => {
+      res.present();
+    });
+  }
+
+  fetchSoBeatandBEatType() {
+    const soId = this.userDetails?.userId;
+    return this.tourplanService.fetchBeatListOfSO(soId)?.pipe(
+      map((res:any)=> {
+        console.log(res);
+        this. soBeatAndBeatType= res?.data;
+        console.log(this.beatTypeArr);
+      })
+    )
+}
+}

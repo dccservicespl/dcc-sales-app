@@ -13,36 +13,37 @@ export class TourService {
   fetchTourActivityList():Observable<Object> {
     return this.httpService.get(`/so/tourplan/fetchAllTourPlanActivity`);
   }
-
   fetchBeatList(id : any):Observable<Object>  {
     return this.httpService.get(`/api/so/beats/${id}`);
   }
-
   fetchJointsWorkUserList(id : any):Observable<Object> {
     return this.httpService.get(`/api/user/getSrUserList?soId=${id}`);
   }
-
   saveTourPlan(payload : any):Observable<Object>  {
     return this.httpService.post(`/so/tourplan/saveTourPlan`, payload);
   }
-
   fetchTourPlan(id:any):Observable<Object>  {
     return this.httpService.get(`/so/tourplan/fetchUserActiveTourPlan?soId=${id}`);
   }
-
   fetchTourPlanById(id:any):Observable<Object>  {
     return this.httpService.get(`/so/tourplan/plan/${id}`);
   }
-
   updateTourPlanStatus(payload:any):Observable<Object>  {
     return this.httpService.post(`/so/tourplan/updateStatusofTourPlan`, payload);
   }
   fetchDropdownList(payload:any): Observable<Object> | undefined {
     return this.httpService.post('/master/fetchAllActiveDropdownValueByFieldType', payload)
   }
-
   fetchTotalTourplan():Observable<Object> {
     return this.httpService.get(`/so/tourplan/getTotalTourPlanDays`);
   }
-
+  beatMapWithBeatType(payload:any):Observable<Object>  {
+    return this.httpService.post(`/so/tourplan/saveBeatTypeMapping`, payload);
+  }
+  fetchBeatType(): Observable<Object> | undefined {
+    return this.httpService.get('/so/tourplan/fetchAllBeatType')
+  }
+  fetchBeatListOfSO(id:any):Observable<Object>  {
+    return this.httpService.get(`/so/tourplan/fetchBeatDetailsOfSO?soId=${id}`);
+  }
 }

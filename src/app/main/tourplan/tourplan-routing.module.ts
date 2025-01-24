@@ -4,6 +4,7 @@ import { CreateTourplanComponent } from './create-tourplan/create-tourplan.compo
 import { ViewTourplanComponent } from './view-tourplan/view-tourplan.component';
 import { MyTourplanComponent } from './my-tourplan/my-tourplan.component';
 import { EditTourplanComponent } from './edit-tourplan/edit-tourplan.component';
+import { BeatBeatTypeMapComponent } from './beat-beat-type-map/beat-beat-type-map.component';
 
 const routes: Routes = [
   {
@@ -21,7 +22,11 @@ const routes: Routes = [
   {
     path: 'my-tourplan',
     component : MyTourplanComponent
-  }
+  },
+  {
+    path:'beat-beatType',
+    component:BeatBeatTypeMapComponent
+  },
 ];
 
 @NgModule({

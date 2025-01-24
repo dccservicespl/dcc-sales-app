@@ -78,11 +78,6 @@
                     <div class="button3"> {{tourPlan.value?.tourPlanActivityName}} </div>
                    <div class="icon-small"><ion-icon name="chevron-down-outline"></ion-icon></div>
                   </div>
-                  <div *ngIf="showValidationMessage && !tourForm.get('tourPlanActivityName')?.value" class="validation-message">
-                    <ion-text color="danger">
-                      Please fill in this field.
-                    </ion-text>
-                  </div>
                   <!-- <ion-input class="button3" placeholder="Activity" formControlName="tourPlanActivityName"
                   id="{{'open-modal' + i}}" [readonly]="true" ></ion-input> -->
                   <ion-modal #modal trigger="{{'open-modal' + i}}" [initialBreakpoint]="1" [breakpoints]="[0, 1]">
@@ -107,17 +102,17 @@
                     </ng-template>
                   </ion-modal>
                   <ion-modal #modal2 [isOpen]="displayBeatModal === i"
-                  [initialBreakpoint]="1" [breakpoints]="[0, 1]">
+                  [initialBreakpoint]="1" [breakpoints]="[0, 1]" [backdropDismiss]="false">
                     <ng-template>
                       <ion-header>
                         <ion-toolbar>
                           <ion-title>Select Beat</ion-title>
-                          <ion-buttons slot="end">
+                          <!-- <ion-buttons slot="end">
                             <ion-button (click)="modal2.dismiss()"><ion-icon name="close-outline"></ion-icon></ion-button>
-                          </ion-buttons>
+                          </ion-buttons> -->
                         </ion-toolbar>
                       </ion-header>
-                        <div style="margin-left: 20px;">
+                        <!-- <div style="margin-left: 20px;">
                           <ion-buttons >
                             <ion-select
                               placeholder="Select Beat Type"
@@ -127,7 +122,7 @@
                               </ion-select-option>
                             </ion-select>
                           </ion-buttons>
-                        </div>
+                        </div> -->
                       <div class="Plan-Details-box">
                         <ion-list>
                           <ion-item *ngFor="let data of beatList" button (click)="selectBeatName(i, data)">
@@ -141,20 +136,21 @@
                   </ion-modal>
                   <!-- {{displayRemarksModal === i}} -->
                   <ion-modal #modal3 [isOpen]="displayRemarksModal === i"
-                  [initialBreakpoint]="1" [breakpoints]="[0, 1]">
+                  [initialBreakpoint]="1" [breakpoints]="[0, 1]" [backdropDismiss]="false" >
                     <ng-template>
                       <ion-header>
                         <ion-toolbar>
-                          <ion-title>Write reason</ion-title>
-                          <ion-buttons slot="end">
+                          <ion-title>Write reason<span class="error-text"> * </span></ion-title>
+                          <!-- <ion-buttons slot="end">
                             <ion-button (click)="modal3.dismiss()"><ion-icon name="close-outline"></ion-icon></ion-button>
-                          </ion-buttons>
+                          </ion-buttons> -->
                         </ion-toolbar>
                       </ion-header>
                       <div class="Plan-Details-box">
                         <ion-row class="textarea_box">
                           <ion-col size="12">
                             <ion-textarea #activityReason label="Enter reason"  labelPlacement="floating" fill="outline" placeholder="Enter text"  [autoGrow]="true"maxlength="250"></ion-textarea>
+                            <p *ngIf="showValidationMessage" class="error-text">This is a required field</p>
                           </ion-col>
                           <ion-button fill="clear" class="button5 color_box10" (click)="submitReason(i, activityReason?.value)" > Submit </ion-button>
                         </ion-row>
@@ -183,16 +179,35 @@
                       </div>
                     </ng-template>
                   </ion-modal>
+                  <ion-modal #modal5 [isOpen]="displayBeatTypeModal  === i"
+                  [initialBreakpoint]="1" [breakpoints]="[0,1]" [backdropDismiss]="false">
+                  <ng-template>
+                    <ion-header>
+                      <ion-toolbar>
+                        <ion-title>Beat Type</ion-title>
+                        <!-- <ion-buttons slot="end">
+                          <ion-button (click)="modal5.dismiss()">Close</ion-button>
+                        </ion-buttons> -->
+                      </ion-toolbar>
+                    </ion-header>
+                    <div class="Plan-Details-box">
+                      <ion-list>
+                        <ion-item *ngFor="let data of beatTypeArr" button (click)="selectBeatType(i, data)">
+                          <ion-label><span class="Plan-Details Plan1"><ion-icon name="ellipse"></ion-icon></span>
+                            {{data?.fieldName}}
+                          </ion-label>
+                        </ion-item>
+                      </ion-list>
+                    </div>
+                  </ng-template>
+
+                  </ion-modal>
               </ion-col>
               <ion-col size="8">
                 <div class="tourPlan_box2" [ngClass]='tourPlan.value?.color'>
                     <ion-textarea  placeholder="Beat / Joints User / Remarks" formControlName="planDetails" [readonly]="true"></ion-textarea>
                 </div>
-                <div *ngIf="showValidationMessage && !tourForm.get('tourPlanActivityName')?.value" class="validation-message">
-                  <ion-text color="danger">
-                    Please fill in this field.
-                  </ion-text>
-                </div>
+
               </ion-col>
             </ion-row>
           </section>

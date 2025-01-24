@@ -36,7 +36,7 @@ export class MyTourplanComponent  {
      event.stopPropagation();
    }
 
-   
+
 
   constructor(
     private tourService : TourService,
@@ -46,7 +46,7 @@ export class MyTourplanComponent  {
     private router: Router,
     private modalController: ModalController,
     private loadingController: LoadingController
-  ) { 
+  ) {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
     this.minDate = new Date();
 
@@ -78,14 +78,14 @@ export class MyTourplanComponent  {
       }
     ),
     map((res:any)=>{
-      
+
     }),
     catchError((err: any) => {
       console.log(err);
       this.noDataFoundShow=true
       this.loaded = true
       return throwError(() => err);
-      
+
     })
   )
     return response$;
@@ -100,13 +100,14 @@ export class MyTourplanComponent  {
       this.selectedMinDate = this.datePipe.transform(this.rangeDates[0], 'YYYY-MM-dd');
       this.selectedMaxDate = this.datePipe.transform(this.rangeDates[1], 'YYYY-MM-dd');
       console.log(this.selectedMinDate, this.selectedMaxDate);
-      
+
     }
   }
 
 
   gotToCreateTourPlan(){
-    this.router.navigate(['/main/tourplan/create-tourplan'])
+   // this.router.navigate(['/main/tourplan/create-tourplan'])
+   this.router.navigate(['/main/tourplan/beat-beatType'])
   }
 
   gotoPlanDetail(data:any){

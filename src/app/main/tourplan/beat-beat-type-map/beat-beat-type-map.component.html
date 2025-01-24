@@ -1,0 +1,72 @@
+<ion-header class="header-section">
+  <ion-toolbar class="header-section-bg">
+    <ion-buttons slot="start" (click)="goToBackPage()">
+      <ion-back-button> </ion-back-button>
+      <ion-title>Tour Plan</ion-title>
+    </ion-buttons>
+    <ion-text slot="end">
+      <!-- <ion-button class="button3"  expand="block">
+        <ion-icon name="add-circle-outline"></ion-icon>&nbsp;
+        Create Beat
+        </ion-button> -->
+    </ion-text>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" fullscreen class="body-section">
+  <div class="ion-container">
+    <div class="form-section">
+
+      <form [formGroup]="beatMapForm" >
+        <div formArrayName="beats">
+          <!-- <ion-row style="display: flex; align-items: center;">
+            <h3 style="margin-right: 20px;">Beat Name</h3>
+            <h3>Beat Type</h3>
+          </ion-row> -->
+
+          <ion-row>
+            <ion-col><h1 style="padding: 15px 0; margin: 0">Beat Name</h1></ion-col>
+            <ion-col style="text-align: right;">
+              <h1>Beat Type</h1>
+            </ion-col>
+          </ion-row>
+          <div *ngFor="let group of beats.controls; let i = index" [formGroupName]="i" class="beat-group">
+            <ion-item>
+              <ion-row>
+                <ion-col>
+                  <ion-input type="text" formControlName="beatName" readonly />
+                </ion-col>
+                <ion-col>
+                  <ion-select formControlName="beatTypeId" placeholder="Select Beat Type" (ionChange)="onBeatTypeChange(i, $event)">
+                    <ion-select-option *ngFor="let type of beatTypeArr" [value]="type?.id">
+                      {{ type?.beatType }}</ion-select-option>
+                  </ion-select>
+                </ion-col>
+              </ion-row>
+            </ion-item>
+          </div>
+        </div>
+      </form>
+
+    </div>
+
+
+  </div>
+
+</ion-content>
+
+
+<footer class="footer-section">
+
+  <section class="footer-box-button">
+    <ion-row>
+      <ion-col size="12">
+        <!-- [routerLink]="['/main/tourplan/create-tourplan']" -->
+        <ion-button fill="clear" (click)="mapBeatWithBEatType()" class="button5 color_box10" > <ion-icon
+            name="add-circle-outline" ></ion-icon>&nbsp;Submit</ion-button>
+      </ion-col>
+    </ion-row>
+  </section>
+</footer>
+
+
