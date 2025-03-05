@@ -25,12 +25,12 @@ export class ReviewOutletComponent  implements OnInit {
   constructor(private router: Router, private fb: FormBuilder,
     private retailingService: RetailingService,
     public navigation: NavigationService, private httpService: HttpService,
-    private platform: Platform, private loadingController: LoadingController) { 
+    private platform: Platform, private loadingController: LoadingController) {
 
       this.userDtl = JSON.parse(localStorage.getItem('userDetails') || '');
       this.platform.backButton.subscribe(() => {
         console.log('Back Button Pressed!!!');
-        
+
       });
   }
 
@@ -42,7 +42,7 @@ export class ReviewOutletComponent  implements OnInit {
     this.fetchOutletCategory()?.subscribe();
 
     this.patchOutletForm();
-    
+
   }
   patchOutletForm() {
     this.routerState = this.router.getCurrentNavigation()?.extras.state;
@@ -74,7 +74,7 @@ export class ReviewOutletComponent  implements OnInit {
       map((res:any)=> {
         console.log(res);
         this.statesArr = res;
-        
+
       })
     )
   }
@@ -86,7 +86,7 @@ export class ReviewOutletComponent  implements OnInit {
       map((res:any)=> {
         console.log(res);
         this.outletTypeArr = res?.data;
-        
+
       })
     )
   }
@@ -99,7 +99,7 @@ export class ReviewOutletComponent  implements OnInit {
       map((res:any)=> {
         console.log(res);
         this.outletCatArr = res?.data;
-        
+
       })
     )
   }
@@ -136,13 +136,13 @@ export class ReviewOutletComponent  implements OnInit {
       const navigationExtras : NavigationExtras = {
         state : payload
       }
-  
+
       this.router.navigate(['main/retailing/outlet/add-outlet/outlet-location'], navigationExtras);
     }else{
        this.errStatus = true;
        this.errMsgButton = 'Please fill the required fileds!'
     }
-    
+
   }
 
   submitOutleData(){
@@ -154,10 +154,12 @@ export class ReviewOutletComponent  implements OnInit {
       loading.present();
       this.httpService.fileUploadRequest('/api/so/outletSave', this.formData).subscribe( {
         next:(res:any)=>{
-          console.log(res);
+          console.log("print outlet result-->",res);
           loading.dismiss();
-          if(res.status === 200){
-            this.router.navigate(['main/retailing/outlet-list', this.outletForm.value?.beat]);
+          if(res.status === 200 && res.data){
+            // this.router.navigate(['main/retailing/outlet-list', this.outletForm.value?.beat]);
+            const outletId = res.data.id;  // Extract the newly saved outlet ID
+            this.router.navigate(['/main/retailing/outlet-dashboard', outletId]);
           }
         },
         error: (err:any)=> {
@@ -165,7 +167,7 @@ export class ReviewOutletComponent  implements OnInit {
           loading.dismiss();
         }
       })
-      
+
     })
   }
 

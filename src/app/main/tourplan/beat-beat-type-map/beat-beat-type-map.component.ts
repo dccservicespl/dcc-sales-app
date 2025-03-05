@@ -27,15 +27,21 @@ export class BeatBeatTypeMapComponent   {
   }
 
   ngOnInit(): void {
-    this.fetchSoBeatandBEatType()?.subscribe()
+    // this.fetchSoBeatandBEatType()?.subscribe()
     this.initializeForm();
+
+    this.fetchSoBeatandBEatType()?.subscribe(() => {
+      this.callBeatList()?.subscribe(() => {
+        this.populateBeats();
+      });
+    });
 
     // this.callBeatList();
   }
 
   ionViewDidEnter() {
 
-    this.callBeatList()?.subscribe({});
+    // this.callBeatList()?.subscribe({});
     this.fetchBeatType()?.subscribe({});
   }
 
@@ -75,7 +81,7 @@ export class BeatBeatTypeMapComponent   {
   //   });
   // }
 
-  populateBeats() {
+populateBeats() {
     if (!this.beatList.length) {
       console.warn('No beats available for the SO');
       return;
@@ -95,10 +101,11 @@ export class BeatBeatTypeMapComponent   {
         soId:this.userDetails,
         beatId:  [beat],
         beatName: [beat.beatName, Validators.required],
-        beatTypeId: [matchedBeat?.beatTypeId?.id|| null],
+        beatTypeId: [matchedBeat?.beatTypeId?.beatType|| null],
       });
       this.beats.push(group);
     });
+    console.log("patch beat with beat type--->", this.beats);
     console.log('Form Array after populate:', this.beatMapForm.value);
   }
 
@@ -148,35 +155,35 @@ export class BeatBeatTypeMapComponent   {
         id: beat.beatId?.beatId,
       },
       beatTypeId: {
-        id: beat.beatTypeId
+        id: beat.beatTypeId?.id
       },
       beatAndTypeName: beat.beatName+"-"+beat.beatTypeId?.beatType,
       activeFlag: true,
     }));
     console.log('Formatted beatTypeMappingList:', beatTypeMappingList);
-    // if (this.beatMapForm.valid) {
-    //   this.loadingController
-    //     .create({
-    //       message: 'Loading...',
-    //     })
-    //     .then((loading: any) => {
-    //       loading.present();
-    //       this.tourplanService.beatMapWithBeatType({ beatTypeMappingList }).subscribe(
-    //         (res: any) => {
-    //           loading.dismiss();
-    //           if (res.status === 200) {
-    //             this.router.navigate(['/main/tourplan/create-tourplan']);
-    //           }
-    //         },
-    //         (error: any) => {
-    //           loading.dismiss();
-    //           console.error('Error in mapping beats:', error);
-    //         }
-    //       );
-    //     });
-    // } else {
-    //   console.error('Form is not valid!');
-    // }
+    if (this.beatMapForm.valid) {
+      this.loadingController
+        .create({
+          message: 'Loading...',
+        })
+        .then((loading: any) => {
+          loading.present();
+          this.tourplanService.beatMapWithBeatType({ beatTypeMappingList }).subscribe(
+            (res: any) => {
+              loading.dismiss();
+              if (res.status === 200) {
+                this.router.navigate(['/main/tourplan/create-tourplan']);
+              }
+            },
+            (error: any) => {
+              loading.dismiss();
+              console.error('Error in mapping beats:', error);
+            }
+          );
+        });
+    } else {
+      console.error('Form is not valid!');
+    }
   }
 
   onBeatTypeChange(index: number, event: any){
@@ -184,6 +191,8 @@ export class BeatBeatTypeMapComponent   {
   const selectedType = event.detail.value;
   const beatTypeId = selectedType?.id;
   const beatId = this.beats.at(index).get('beatId')?.value;
+  console.log("selected type--->", selectedType);
+
   console.log("Beat ID:", beatId);
   console.log("Beat Type ID:", beatTypeId);
 
