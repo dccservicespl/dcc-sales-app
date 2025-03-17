@@ -1449,3 +1449,47 @@ margin: 0;
 	text-align: center;
 	display: block;
 }
+
+.TourPlansection .Tour1 h6{
+  padding: 0;
+  margin: 0;
+  font-size: 16px;
+}
+
+
+.TourPlansection .Tour1,.TourPlansection .Tour2>.md{
+  padding: 0;
+  margin: 0;
+  border-bottom: 1px solid #f2f2f2;
+}
+.TourPlansection .Tour2{
+  padding: 0;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 300;
+  color: #270046;
+}
+
+.TourPlansection .Tour1 {
+	background: var(--ion-item-background, var(--ion-background-color, #fff));
+	padding: 5px 0;
+	margin: 0 auto;
+}
+
+.TourPlansection .Tour2 h5 {
+	padding: 6px 0 0 0;
+	margin: 0;
+	font-size: 14px;
+	font-weight: 300;
+	color: #270046;
+	min-height: 30px;
+}
+
+.TourPlansection .Tour2 .ng-untouched {
+	padding: 0;
+	margin: 0;
+	font-size: 14px;
+	font-weight: 300;
+	color: #270046;
+	min-height: 30px;
+}
