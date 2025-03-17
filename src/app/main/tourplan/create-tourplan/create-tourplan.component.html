@@ -101,6 +101,7 @@
                       </div>
                     </ng-template>
                   </ion-modal>
+                  <!-- {{displayBeatModal === i}} -->
                   <ion-modal #modal2 [isOpen]="displayBeatModal === i"
                   [initialBreakpoint]="1" [breakpoints]="[0, 1]" [backdropDismiss]="false">
                     <ng-template>
@@ -127,7 +128,7 @@
                         <ion-list>
                           <ion-item *ngFor="let data of beatList" button (click)="selectBeatName(i, data)">
                             <ion-label (click)="modal2.dismiss()"> <span class="Plan-Details Plan1"><ion-icon name="ellipse"></ion-icon></span>
-                              {{data?.beatName}}
+                              {{data?.beatId?.beatName}}
                             </ion-label>
                           </ion-item>
                         </ion-list>
@@ -179,15 +180,12 @@
                       </div>
                     </ng-template>
                   </ion-modal>
-                  <ion-modal #modal5 [isOpen]="displayBeatTypeModal  === i"
+                  <!-- <ion-modal #modal5 [isOpen]="displayBeatTypeModal  === i"
                   [initialBreakpoint]="1" [breakpoints]="[0,1]" [backdropDismiss]="false">
                   <ng-template>
                     <ion-header>
                       <ion-toolbar>
                         <ion-title>Beat Type</ion-title>
-                        <!-- <ion-buttons slot="end">
-                          <ion-button (click)="modal5.dismiss()">Close</ion-button>
-                        </ion-buttons> -->
                       </ion-toolbar>
                     </ion-header>
                     <div class="Plan-Details-box">
@@ -201,7 +199,7 @@
                     </div>
                   </ng-template>
 
-                  </ion-modal>
+                  </ion-modal> -->
               </ion-col>
               <ion-col size="8">
                 <div class="tourPlan_box2" [ngClass]='tourPlan.value?.color'>

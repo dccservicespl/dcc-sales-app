@@ -38,12 +38,16 @@ export class TourService {
     return this.httpService.get(`/so/tourplan/getTotalTourPlanDays`);
   }
   beatMapWithBeatType(payload:any):Observable<Object>  {
-    return this.httpService.post(`/so/tourplan/saveBeatTypeMapping`, payload);
+    return this.httpService.post(`/so/beat/saveBeatTypeMapping`, payload);
   }
   fetchBeatType(): Observable<Object> | undefined {
-    return this.httpService.get('/so/tourplan/fetchAllBeatType')
+    return this.httpService.get('/so/beat/fetchAllBeatType')
   }
   fetchBeatListOfSO(id:any):Observable<Object>  {
-    return this.httpService.get(`/so/tourplan/fetchBeatDetailsOfSO?soId=${id}`);
+    return this.httpService.get(`/so/beat/fetchBeatDetailsOfSO?soId=${id}`);
+  }
+
+  fetchActiveBeatMappingListSO(id:any):Observable<Object>  {
+    return this.httpService.get(`/so/beat/getActiveBeatMapping/${id}`);
   }
 }

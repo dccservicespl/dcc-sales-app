@@ -10,9 +10,12 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CalendarModule } from 'primeng/calendar';
 import { EditTourplanComponent } from './edit-tourplan/edit-tourplan.component';
 import { BeatBeatTypeMapComponent } from './beat-beat-type-map/beat-beat-type-map.component';
+import { DraftTourPlanComponent } from './draft-tour-plan/draft-tour-plan.component';
 
 @NgModule({
-  declarations: [MyTourplanComponent,ViewTourplanComponent,CreateTourplanComponent, EditTourplanComponent,BeatBeatTypeMapComponent],
+  declarations: [MyTourplanComponent,ViewTourplanComponent,CreateTourplanComponent, EditTourplanComponent,BeatBeatTypeMapComponent,
+    DraftTourPlanComponent
+  ],
    schemas: [CUSTOM_ELEMENTS_SCHEMA],
   imports: [
     CommonModule,

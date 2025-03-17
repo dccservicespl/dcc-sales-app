@@ -20,7 +20,20 @@
         <ion-row  class="Beat-section" >
           <ion-col size="10" (click)="gotoPlanDetail(data)">
             <h2 style="font-size: 12px;">Tour plan found for : <b>{{data?.tourPlanStartDate | date: 'MMM'}}</b> &nbsp;
-              <span class="Tour1"><ion-chip color="success">{{ data?.planStatus }}</ion-chip></span>
+              <span class="Tour1">
+                <ion-chip *ngIf="data?.planStatus === 'Approved'" color="success">
+                  {{ data?.planStatus }}
+                </ion-chip>
+                <ion-chip *ngIf="data?.planStatus === 'Approval Pending'" >
+                  {{ data?.planStatus }}
+                </ion-chip>
+                <ion-chip *ngIf="data?.planStatus === 'Draft'" color="secondary">
+                  {{ data?.planStatus }}
+                </ion-chip>
+                <ion-chip *ngIf="data?.planStatus === 'Rejected'" color="danger">
+                  {{ data?.planStatus }}
+                </ion-chip>
+              </span>
             </h2>
             
             <h3>Tour plan date range: {{data?.tourPlanStartDate | date: 'dd-MMM-YY'}} - {{ data?.tourPlanEndDate | date: 'dd-MMM-YY'}}</h3>
@@ -30,6 +43,42 @@
             
           </ion-col> -->
           <ion-col size="2" (click)="gotoPlanDetail(data)">
+            <div class="chevron-section">
+              <ion-icon name="chevron-forward-outline"></ion-icon>
+            </div>
+          </ion-col>
+  
+        </ion-row>
+  
+      </ion-list>
+
+      <ion-list  class="card-section" *ngIf="tourPlanListDraft !== null">
+        <ion-row  class="Beat-section" >
+          <ion-col size="10" (click)="gotoPlanDetailDraft(tourPlanListDraft)">
+            <h2 style="font-size: 12px;">Tour plan found for : <b>{{tourPlanListDraft?.tourPlanStartDate | date: 'MMM'}}</b> &nbsp;
+              <span class="Tour1">
+                <ion-chip *ngIf="tourPlanListDraft?.planStatus === 'Approved'" color="success">
+                  {{ tourPlanListDraft?.planStatus }}
+                </ion-chip>
+                <ion-chip *ngIf="tourPlanListDraft?.planStatus === 'Approval Pending'" >
+                  {{ tourPlanListDraft?.planStatus }}
+                </ion-chip>
+                <ion-chip *ngIf="tourPlanListDraft?.planStatus === 'Draft'" color="secondary">
+                  {{ tourPlanListDraft?.planStatus }}
+                </ion-chip>
+                <ion-chip *ngIf="tourPlanListDraft?.planStatus === 'Rejected'" color="danger">
+                  {{ tourPlanListDraft?.planStatus }}
+                </ion-chip>
+              </span>
+            </h2>
+            
+            <h3>Tour plan date range: {{tourPlanListDraft?.tourPlanStartDate | date: 'dd-MMM-YY'}} - {{ tourPlanListDraft?.tourPlanEndDate | date: 'dd-MMM-YY'}}</h3>
+            <!-- <h3>Tour plan end date: {{}}</h3> -->
+          </ion-col>
+          <!-- <ion-col size="2">
+            
+          </ion-col> -->
+          <ion-col size="2" (click)="gotoPlanDetailDraft(tourPlanListDraft)">
             <div class="chevron-section">
               <ion-icon name="chevron-forward-outline"></ion-icon>
             </div>
@@ -65,7 +114,7 @@
     <div class="Tour-Plan-img">
       <img src="assets/images/tour-plan.png" alt="">
       
-      <div class="Tour-Plan" *ngIf="tourPlanList.length === 0">
+      <div class="Tour-Plan" *ngIf="(tourPlanList.length === 0 && (tourPlanListDraft === undefined))">
         <h1>No Tour Plan Created</h1>
         <h2>Upload Tour Plan Clicking On Create New</h2>
       </div>

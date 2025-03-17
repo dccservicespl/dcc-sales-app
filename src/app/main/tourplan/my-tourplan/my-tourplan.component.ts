@@ -2,7 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
 import { Route, Router } from '@angular/router';
-import { AlertController, ModalController, LoadingController } from '@ionic/angular';
+import { AlertController, ModalController, LoadingController, ToastController } from '@ionic/angular';
 import { Calendar } from 'primeng/calendar';
 import { TourService } from '../service/tour.service';
 import { catchError, map, throwError } from 'rxjs';
@@ -27,6 +27,7 @@ export class MyTourplanComponent  {
   planListArr = new Array(10);
   loaded = false;
   noDataFoundShow:boolean=false
+  tourPlanListDraft: any = null;
 
    openCalendar(event: any) {
     console.log(this.calendar);
@@ -45,7 +46,8 @@ export class MyTourplanComponent  {
     private alertController: AlertController,
     private router: Router,
     private modalController: ModalController,
-    private loadingController: LoadingController
+    private loadingController: LoadingController,
+    private toastController: ToastController
   ) {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
     this.minDate = new Date();
@@ -64,6 +66,20 @@ export class MyTourplanComponent  {
     this.fetchTourPlanList().subscribe({});
   }
 
+  loadSavedData() {
+    const savedData = localStorage.getItem('savedTourPlanData');
+    console.log(savedData);
+    
+    if (savedData) {
+      const parsedData = JSON.parse(savedData);
+      console.log('parsedData-->> ', parsedData);
+      
+      // parsedData.users.forEach((user: any) => {
+      //   this.usersArray.push(this.fb.group(user));
+      // });
+    }
+  }
+
   fetchTourPlanList() {
     const soId = this.userDetails?.userId;
     this.loaded = false;
@@ -74,16 +90,32 @@ export class MyTourplanComponent  {
           console.log(res?.data);
           this.tourPlanList = res?.data;
           return res?.data;
+        }else{
+          
         }
       }
     ),
     map((res:any)=>{
+      const savedData = localStorage.getItem('savedTourPlanData');
+      console.log('parsedData-->> ', savedData);
+      if (savedData) {
+        const parsedData = JSON.parse(savedData);
+        console.log('parsedData-->> ', parsedData);
+        
+        // parsedData.users.forEach((user: any) => {
+        //   this.usersArray.push(this.fb.group(user));
+        // });
 
+        this.tourPlanListDraft = parsedData;
+        this.noDataFoundShow=false;
+      }
     }),
     catchError((err: any) => {
       console.log(err);
       this.noDataFoundShow=true
       this.loaded = true
+
+      
       return throwError(() => err);
 
     })
@@ -107,12 +139,33 @@ export class MyTourplanComponent  {
 
   gotToCreateTourPlan(){
    // this.router.navigate(['/main/tourplan/create-tourplan'])
-   this.router.navigate(['/main/tourplan/beat-beatType'])
+   if(this.tourPlanListDraft === undefined || this.tourPlanListDraft === '' || this.tourPlanListDraft === null){
+    this.router.navigate(['/main/tourplan/beat-beatType'])
+   }else{
+    this.presentToast('Tour plan Draft Found. Please submit the record first to create a new Plan.')
+   }
+   
   }
 
   gotoPlanDetail(data:any){
     this.router.navigate(['/main/tourplan/edit-tourplan', data?.id])
   }
+
+  gotoPlanDetailDraft(data:any){
+    this.router.navigate(['/main/tourplan/my-tourplan-draft'])
+  }
+
+  async presentToast(msg: any) {
+    const toast = await this.toastController.create({
+      message: `${msg}`,
+      duration: 2500,
+      position: 'top',
+    });
+  
+    await toast.present();
+  }
+  
+ 
 
 
 }

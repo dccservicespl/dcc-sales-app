@@ -397,7 +397,7 @@ export class EditTourplanComponent  implements OnInit {
     this.alertController.create({
       // header: 'Store Check-Out',
       // subHeader: 'Enter information requested',
-      message: 'Are you sure you want to Exit? Your Data will be lost!',
+      message: 'Are you sure you want to Exit?',
       buttons: [
         {
           text: 'Cancel',

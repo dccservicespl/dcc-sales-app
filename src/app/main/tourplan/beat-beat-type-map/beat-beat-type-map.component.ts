@@ -10,7 +10,7 @@ import { AlertController, LoadingController } from '@ionic/angular';
   templateUrl: './beat-beat-type-map.component.html',
   styleUrls: ['./beat-beat-type-map.component.scss'],
 })
-export class BeatBeatTypeMapComponent   {
+export class BeatBeatTypeMapComponent implements OnInit  {
 
   userDetails: any;
   loaded = false;
@@ -35,7 +35,7 @@ export class BeatBeatTypeMapComponent   {
         this.populateBeats();
       });
     });
-
+    
     // this.callBeatList();
   }
 
@@ -43,6 +43,9 @@ export class BeatBeatTypeMapComponent   {
 
     // this.callBeatList()?.subscribe({});
     this.fetchBeatType()?.subscribe({});
+    // setTimeout(() => {
+    //   this.fetchBeatTypeMstBySoId()?.subscribe({});
+    // }, 1000);
   }
 
   initializeForm(){
@@ -86,6 +89,8 @@ populateBeats() {
       console.warn('No beats available for the SO');
       return;
     }
+    
+    this.beats.clear();
     this.beatList.forEach((beat) => {
       console.log("Processing beat--->", beat);
       const matchedBeat = this.soBeatAndBeatType?.find(
@@ -101,10 +106,12 @@ populateBeats() {
         soId:this.userDetails,
         beatId:  [beat],
         beatName: [beat.beatName, Validators.required],
-        beatTypeId: [matchedBeat?.beatTypeId?.beatType|| null],
+        beatTypeId: [null],
+        beatTypeName: ['']
       });
       this.beats.push(group);
     });
+    this.fetchBeatTypeMstBySoId()?.subscribe({});
     console.log("patch beat with beat type--->", this.beats);
     console.log('Form Array after populate:', this.beatMapForm.value);
   }
@@ -144,6 +151,43 @@ populateBeats() {
         })
       )
   }
+
+
+  fetchBeatTypeMstBySoId() {
+    return this.tourplanService.fetchActiveBeatMappingListSO(this.userDetails?.userId)?.pipe(
+      map((res:any)=> {
+        console.log(res);
+        // this.beatTypeArr = res?.data;
+        // this.populateBeats();
+        // console.log(this.beatTypeArr);
+        if(res?.data.length > 0){
+          this.patchBeatTypeForm(res?.data);
+        }
+      })
+    )
+}
+  patchBeatTypeForm(beatTypeMstDtl: any) {
+    // this.beats
+    console.log(this.beats.length);
+    for (let index = 0; index < this.beats.length; index++) {
+      beatTypeMstDtl.forEach((element:any) => {
+        // console.log(element?.beatId?.id, this.beats?.at(index).get('beatId')?.value.beatId);
+        // console.log(this.beats?.at(index).get('beatId')?.value?.beatId === element?.beatId?.id);
+        
+        if(this.beats?.at(index).get('beatId')?.value?.beatId === element?.beatId?.id){
+          console.log(element?.beatTypeId);
+          
+          this.beats.at(index).patchValue({
+            beatTypeId: element?.beatTypeId?.id,
+            beatTypeName: element?.beatTypeId?.beatType
+            
+          })
+        } 
+      });
+    }
+  }
+
+
   mapBeatWithBEatType(){
     const payload = this.beatMapForm.value;
     console.log("BEats--->",payload.beats);
@@ -155,12 +199,13 @@ populateBeats() {
         id: beat.beatId?.beatId,
       },
       beatTypeId: {
-        id: beat.beatTypeId?.id
+        id: beat.beatTypeId
       },
-      beatAndTypeName: beat.beatName+"-"+beat.beatTypeId?.beatType,
+      beatAndTypeName: beat.beatName+"-"+beat.beatTypeName,
       activeFlag: true,
     }));
     console.log('Formatted beatTypeMappingList:', beatTypeMappingList);
+    // return
     if (this.beatMapForm.valid) {
       this.loadingController
         .create({
@@ -244,4 +289,8 @@ populateBeats() {
       })
     )
 }
+
+
 }
+
+

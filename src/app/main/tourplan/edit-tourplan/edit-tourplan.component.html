@@ -4,7 +4,7 @@
       <ion-icon name="arrow-back-outline" [size]="'large'"></ion-icon>
       <ion-title>Edit Tour Plan Details</ion-title>
     </ion-buttons>
-    <ion-text slot="end">
+    <ion-text slot="end" *ngIf="tourplanDtl?.planStatus.toLowerCase() !== 'approved'">
       <ion-button class="button3" expand="block" (click)="cancelTourPlan()">
         <ion-icon name="close-circle-outline"></ion-icon>&nbsp;Cancel</ion-button>
     </ion-text>
