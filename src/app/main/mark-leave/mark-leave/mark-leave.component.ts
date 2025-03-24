@@ -9,7 +9,7 @@ import { DatePipe } from '@angular/common';
   templateUrl: './mark-leave.component.html',
   styleUrls: ['./mark-leave.component.scss'],
 })
-export class MarkLeaveComponent   {
+export class MarkLeaveComponent implements OnInit  {
 
 currDate:any
 comment:string=''
@@ -26,9 +26,9 @@ tourPlanId:any;
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
     this.leaveActiType = [
       
-      {id: 2,name: 'Leave', selected: true},
-      {id: 3,name: 'Holiday', selected: false},
-      {id: 4, name: 'Weekly Off', selected: false},
+      {id: 7,name: 'Leave', selected: true},
+      {id: 8,name: 'Holiday', selected: false},
+      {id: 9, name: 'Weekly Off', selected: false},
     ];
     this.selctedChip=2
     const tourPlanIdString = localStorage.getItem('tourPlanDtlId');
@@ -42,7 +42,7 @@ tourPlanId:any;
    }
    ngOnInit() {
    
-    this.selctedChip = 2; 
+    this.selctedChip = 7; 
     this.comment = '';
   }
 

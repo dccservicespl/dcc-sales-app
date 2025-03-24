@@ -150,8 +150,12 @@
             <div *ngIf="item.daily_activity==='Leave'">
 
               <h2><span>Switched To {{item.daily_activity}}</span> 
-                <!-- <font>{{item.daily_activity_sub}}</font>  -->
+                <font>{{item.daily_activity_sub}}</font> 
               </h2>
+              <h3>
+                <span>Reason:   </span>
+                <font>{{item.user_remarks}}</font>
+              </h3>
             </div>
 
             <div *ngIf="item.daily_activity!=='Leave'">

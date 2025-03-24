@@ -22,6 +22,12 @@ export class MainLayoutComponent {
       image: 'bookmarks-outline.svg',
     },
     {
+      title: 'Change Beat',
+      url: '/main/tourplan/my-tourplan',
+      icon: 'bookmark',
+      image: 'bookmarks-outline.svg',
+    },
+    {
       title: "Today's Activity",
       url: '/main/users/todaysActivity',
       icon: 'bookmark',

@@ -36,8 +36,8 @@
       </div>
 
 
-      <section class="">
-        <ion-row *ngIf="todaysTourPlan !== ''">
+      <section class="" >
+        <ion-row *ngIf="todaysTourPlan !== '' && todaysTourPlan !== null" >
           <ion-col>
             <ion-item color="light">
                   <ion-label><b>{{todaysTourPlan?.tourPlanActivityMstId?.tourPlanActivityName}}</b></ion-label>

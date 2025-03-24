@@ -62,6 +62,30 @@ export class MyTourplanComponent  {
     console.log(new Date(sixtyDaysFromToday));
   }
 
+  goToBackPage(){
+    this.alertController.create({
+      // header: 'Store Check-Out',
+      // subHeader: 'Enter information requested',
+      message: 'Are you sure you want to Exit?',
+      buttons: [
+        {
+          text: 'Cancel',
+          handler: (data: any) => {
+            console.log('Canceled', data);
+          }
+        },
+        {
+          text: 'Ok',
+          handler: async (data: any) => {
+            this.router.navigate(['/main'])
+          }
+        }
+      ]
+    }).then((res:any) => {
+      res.present();
+    });
+  }
+
   ionViewDidEnter(){
     this.fetchTourPlanList().subscribe({});
   }
@@ -100,7 +124,7 @@ export class MyTourplanComponent  {
       console.log('parsedData-->> ', savedData);
       if (savedData) {
         const parsedData = JSON.parse(savedData);
-        console.log('parsedData-->> ', parsedData);
+        // console.log('parsedData-->> ', parsedData);
         
         // parsedData.users.forEach((user: any) => {
         //   this.usersArray.push(this.fb.group(user));
@@ -115,7 +139,19 @@ export class MyTourplanComponent  {
       this.noDataFoundShow=true
       this.loaded = true
 
-      
+      const savedData = localStorage.getItem('savedTourPlanData');
+      console.log('parsedData-->> ', savedData);
+      if (savedData) {
+        const parsedData = JSON.parse(savedData);
+        // console.log('parsedData-->> ', parsedData);
+        
+        // parsedData.users.forEach((user: any) => {
+        //   this.usersArray.push(this.fb.group(user));
+        // });
+
+        this.tourPlanListDraft = parsedData;
+        this.noDataFoundShow=false;
+      }
       return throwError(() => err);
 
     })

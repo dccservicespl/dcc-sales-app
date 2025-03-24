@@ -39,11 +39,21 @@
             <section  class="card-section">
               <ion-row  class="Beat-section">
                 <ion-col size="4">
-                  <div class="tourPlan_box1" >
-                  <ion-button id="{{'open-modal-edit' + i}}" expand="block" [disabled]="tourplanDtl?.planStatus === 'Approval Pending' ? true : false"
+                  <!-- {{tourplanDtl.value?.color}}
+                  <div class="tourPlan_box1" [ngClass]='tourplanDtl.value?.color'>
+                  <ion-button id="{{'open-modal-edit' + i}}" expand="block"  
+                   [disabled]="tourplanDtl?.planStatus === 'Approval Pending' ? true : false"
                   class="button3">{{tourPlan.value?.tourPlanActivityName}}</ion-button>
                   <div class="icon-small"><ion-icon name="chevron-down-outline"></ion-icon></div>
-                   </div>
+                   </div> -->
+
+                   <!-- {{tourPlan.value?.color}} -->
+
+                   <div class="tourPlan_box1" id="{{'open-modal-edit' + i}}" expand="block" [ngClass]='tourPlan.value?.color'>
+                    <div class="button3"> {{tourPlan.value?.tourPlanActivityName}} </div>
+                    <div class="icon-small"><ion-icon name="chevron-down-outline"></ion-icon></div>
+                  </div>
+
                     <!-- <ion-input class="button3" placeholder="Activity" formControlName="tourPlanActivityName"
                     id="{{'open-modal-edit' + i}}" [readonly]="true" ></ion-input> -->
                     <ion-modal #modal trigger="{{'open-modal-edit' + i}}" [initialBreakpoint]="1" [breakpoints]="[0, 1]">
@@ -59,7 +69,7 @@
                         <div class="Plan-Details-box">
                           <ion-list>
                             <ion-item *ngFor="let data of activityList" button (click)="selectActivity(i, data)">
-                              <ion-label> <span class="Plan-Details Plan1"><ion-icon name="ellipse"></ion-icon></span>
+                              <ion-label> <span class="Plan-Details Plan1"><ion-icon name="ellipse" [ngClass]="data.color"></ion-icon></span>
                                 {{data?.tourPlanActivityName}}
                               </ion-label>
                             </ion-item>
@@ -85,7 +95,7 @@
                             </ion-buttons>
                           </ion-toolbar>
                         </ion-header>
-                        <div style="margin-left: 20px;">
+                        <!-- <div style="margin-left: 20px;">
                           <ion-buttons >
                             <ion-select
                               placeholder="Select Beat Type"
@@ -95,12 +105,12 @@
                               </ion-select-option>
                             </ion-select>
                           </ion-buttons>
-                        </div>
+                        </div> -->
                         <div class="Plan-Details-box">
                           <ion-list>
                             <ion-item *ngFor="let data of beatList" button (click)="selectBeatName(i, data)">
                               <ion-label (click)="modal2.dismiss()"> <span class="Plan-Details Plan1"><ion-icon name="ellipse"></ion-icon></span>
-                                {{data?.beatName}}
+                                {{data?.beatId?.beatName}}
                               </ion-label>
                             </ion-item>
                           </ion-list>
@@ -153,7 +163,7 @@
                 </ion-col >
 
                 <ion-col size="8">
-                  <div class="tourPlan_box2">
+                  <div class="tourPlan_box2" [ngClass]='tourPlan.value?.color'>
                    <ion-textarea placeholder="Beat / Joints User / Remarks" formControlName="planDetails" [readonly]="true"></ion-textarea>
                   </div>
                 </ion-col>
@@ -161,6 +171,8 @@
 
               </ion-row>
             </section>
+
+            
           </section>
         </div>
       </ng-container>

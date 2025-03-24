@@ -15,7 +15,7 @@ export class DashboardPageComponent {
   greeting !: string;
   currDate !: Date;
   userDetails: any;
-  todaysTourPlan: any;
+  todaysTourPlan: any = null;
   soName:any
   // new: any;
 

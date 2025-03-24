@@ -94,7 +94,8 @@ export class CreateTourplanComponent implements OnInit{
   }
   autoSave(valuesChangesData: any) {
     console.log('valuesChangesData--->> ', valuesChangesData);
-    if(valuesChangesData?.tourPlanDtlVo.length > 0){
+    if(valuesChangesData?.soId !== null &&
+       valuesChangesData?.tourPlanDtlVo.length > 0){
       localStorage.setItem('savedTourPlanData', JSON.stringify(valuesChangesData));
       this.presentToast('Data drafted successfully.');
     }
@@ -219,7 +220,9 @@ export class CreateTourplanComponent implements OnInit{
       userSelected: [false],
       color: '',
       beatTypeId:null,
-      beatTypeNameDisplay: ['']
+      beatTypeNameDisplay: [''],
+      soBeatTypeMapping: [''],
+      
     });
   }
 
@@ -433,8 +436,9 @@ export class CreateTourplanComponent implements OnInit{
        planDetails: this.tourPlanDtlVo.at(index).get('userSelected')?.value ?
        this.tourPlanDtlVo.at(index).get('planDetails')?.value + '-' + beat?.beatId?.beatName + '-' + beatType :
        (beatType ? beat?.beatId?.beatName+ '-' + beatType : beat?.beatId.beatName), // Always concatenate beat and type
-      beatTypeId: beat?.beatTypeId?.id , //? { id: beatType.id } : null,,,,, Auto-patch beat type if it exists
+      beatTypeId: {id: beat?.beatTypeId?.id} , //? { id: beatType.id } : null,,,,, Auto-patch beat type if it exists
       beatTypeNameDisplay: beatType , //? beatType.fieldName : '' Display beat type
+      soBeatTypeMapping: {id: beat?.id}
   });
     if (!beatType) {
         this.displayBeatTypeModal = index; // Open modal if no beat type is set
@@ -460,7 +464,8 @@ export class CreateTourplanComponent implements OnInit{
       userSelected: false,
       joinWorkUserId: null,
       beatId: null,
-      beatTypeId : null
+      beatTypeId : null,
+      soBeatTypeMapping: null
     });
     this.activityReason = '';
 

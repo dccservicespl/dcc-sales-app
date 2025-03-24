@@ -54,7 +54,8 @@ export class EditTourplanComponent  implements OnInit {
     this.fetchAllTourActivity().subscribe();
 
     //  this.patchSelectedDateRangeData('', '');
-     this.fetchBeatList()?.subscribe();
+    //  this.fetchBeatList()?.subscribe();
+     this.fetchBeatTypeMstBySoId().subscribe();
      this.fetchSrUserList()?.subscribe();
     this.presentingElement = document.querySelector('.ion-page');
     this.fetchTourPlanById().subscribe({});
@@ -114,6 +115,8 @@ export class EditTourplanComponent  implements OnInit {
 
   }
   patchTourPlanDetails(data: any, index:any): any {
+    console.log(this.getColorForActivity(data?.tourPlanActivityMstId));
+    
     return this.fb.group({
       id: data?.id,
       planDate: [this.datePipe.transform(data?.planDate, 'YYYY-MM-dd')],
@@ -124,7 +127,10 @@ export class EditTourplanComponent  implements OnInit {
       tourPlanActivityName: data?.tourPlanActivityMstId?.tourPlanActivityName,
       userReason: [''],
       planDetails: data?.planDetails,
-      userSelected: [false]
+      userSelected: [false],
+      color: [this.getColorForActivity(data?.tourPlanActivityMstId)],
+      beatTypeId:[data?.beatTypeId?.id],
+      beatTypeNameDisplay: [data?.beatTypeId]
     })
 
   }
@@ -200,24 +206,73 @@ export class EditTourplanComponent  implements OnInit {
         tourPlanActivityName: ['Activity'],
         userReason: [''],
         planDetails: ['', Validators.required],
-        userSelected: [false]
+        userSelected: [false],
+        color: ['NULL'],
+        beatTypeId:[''],
+        beatTypeNameDisplay: ['']
     });
   }
 
+  // fetchAllTourActivity() {
+  //   const response$ = this.tourService.fetchTourActivityList()?.pipe(
+  //     map((res:any)=> {
+  //       if(res?.status === 200){
+  //         console.log(res?.data);
+  //         this.activityList = res?.data;
+  //         return res?.data;
+  //       }
+  //     }
+  //   ),
+  //   map((res:any)=>{
+
+  //   }))
+  //   return response$;
+  // }
+
   fetchAllTourActivity() {
     const response$ = this.tourService.fetchTourActivityList()?.pipe(
-      map((res:any)=> {
-        if(res?.status === 200){
+      map((res: any) => {
+        if (res?.status === 200) {
           console.log(res?.data);
-          this.activityList = res?.data;
-          return res?.data;
-        }
-      }
-    ),
-    map((res:any)=>{
+          this.activityList = res?.data.map((activity: any) => ({
+            ...activity,
+            color: this.getColorForActivity(activity) // or use a default color like 'color: 'blue''
+          }));
+          console.log("check data---->",this.activityList);
 
-    }))
+          return this.activityList;
+        }
+        return [];
+      })
+    );
     return response$;
+  }
+
+  getColorForActivity(activity: any) {
+    // Add logic to determine the color based on activity properties
+    // For example:
+    switch (activity.tourPlanActivityName) {
+      case 'Retailing':
+        return 'Plan1';
+      case 'Leave':
+        return 'Plan4';
+      case 'Holiday':
+        return 'Plan8';
+      case 'Weekly Off':
+          return 'Plan9';
+      case 'Distributor Search':
+        return 'Plan5';
+      case 'Head Office Visit':
+        return 'Plan6';
+      case 'Meeting':
+        return 'Plan7';
+      case 'Joint Working':
+        return 'Plan3';
+      case 'Distributor Visit':
+        return 'Plan2';
+      default:
+        return 'grey';
+    }
   }
 
   fetchBeatList() {
@@ -288,7 +343,8 @@ export class EditTourplanComponent  implements OnInit {
     this.tourPlanDtlVo.at(index).patchValue({
       tourPlanActivityMstId: {id:activity?.id},
       tourPlanActivityName: activity?.tourPlanActivityName,
-      userSelected: false
+      userSelected: false,
+      color: this.getColorForActivity(activity)
     })
     if(activity?.tourPlanActivityName === 'Retailing'){
       this.openBeatListModal = true;
@@ -306,18 +362,20 @@ export class EditTourplanComponent  implements OnInit {
   }
 
   selectBeatName(index:any, beat:any){
-    const currentBeatType=this.beatTypeArr.find((type:any) => type.id === this.tourPlanDtlVo.at(index).get('beatTypeId')?.value?.id)
+    // const currentBeatType=this.beatTypeArr.find((type:any) => type.id === this.tourPlanDtlVo.at(index).get('beatTypeId')?.value?.id)
+    const beatId = beat?.beatId?.id;
+    const beatType = beat?.beatTypeId?.beatType;
     this.tourPlanDtlVo.at(index).patchValue({
       joinWorkUserId: this.tourPlanDtlVo.at(index).get('userSelected')?.value
         ? this.tourPlanDtlVo.at(index).get('joinWorkUserId')?.value
         : null,
-      beatId: { id: beat?.beatId },
-      beatTypeId: {id: this.tourPlanDtlVo.at(index).get('beatTypeId')?.value ? currentBeatType?.id : null},
+      beatId: { id: beatId },
+      beatTypeId:  {id: beat?.beatTypeId?.id},
       planDetails:
             this.tourPlanDtlVo.at(index).get('userSelected')?.value
-          ? this.tourPlanDtlVo.at(index).get('planDetails')?.value + '-' + beat?.beatName
-          :  (currentBeatType?.fieldName != undefined ? beat?.beatName + "-" + currentBeatType?.fieldName : beat?.beatName),
-
+          ? this.tourPlanDtlVo.at(index).get('planDetails')?.value + beat?.beatId?.beatName + '-' + beatType 
+          :  (beatType ? beat?.beatId?.beatName+ '-' + beatType : beat?.beatId.beatName),
+      beatTypeNameDisplay: beatType
     });
     this.modalController.dismiss('open-modal-edit'+index);
     this.modalController.dismiss('beat-modal'+index);
@@ -511,6 +569,21 @@ export class EditTourplanComponent  implements OnInit {
         console.log(res);
         this.beatTypeArr = res?.data;
 
+      })
+    )
+  }
+
+  fetchBeatTypeMstBySoId() {
+    return this.tourService.fetchActiveBeatMappingListSO(this.userDetails?.userId)?.pipe(
+      map((res:any)=> {
+        console.log(res);
+        // this.beatTypeArr = res?.data;
+        // this.populateBeats();
+        // console.log(this.beatTypeArr);
+        if(res?.data.length > 0){
+          // this.patchBeatTypeForm(res?.data);
+          this.beatList = res?.data;
+        }
       })
     )
   }

@@ -1,6 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { BASE_URL_UAT } from '../constants/constants';
+import { BASE_URL_LOCAL, BASE_URL_UAT } from '../constants/constants';
 
 @Injectable({
   providedIn: 'root',

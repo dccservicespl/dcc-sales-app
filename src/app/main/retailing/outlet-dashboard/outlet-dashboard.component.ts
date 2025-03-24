@@ -110,7 +110,8 @@ export class OutletDashboardComponent  {
     const payload = {
       soId: this.userDetails?.userId,
       outletId: this.activatedRoute.snapshot.params['id'],
-      beatId: this.beatId
+      beatId: this.beatId,
+      monYr: this.getCurrentMonYr()
     }
     const response$ = this.retailingService.fetchOutletDetails(payload)?.pipe(
       map((res:any) => {
@@ -128,6 +129,12 @@ export class OutletDashboardComponent  {
     )
 
     return response$;
+  }
+  getCurrentMonYr() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = (now.getMonth() + 1).toString().padStart(2, '0'); // Ensure two digits
+    return `${year}-${month}`;
   }
 
 

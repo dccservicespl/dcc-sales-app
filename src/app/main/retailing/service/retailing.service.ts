@@ -65,7 +65,7 @@ export class RetailingService {
   }
 
   fetchOutletDetails(payload: any):Observable<Object> {
-    return this.httpService.get(`/so/activity/getOutletDetails?soId=${payload?.soId}&outletId=${payload?.outletId}&beatId=${payload?.beatId}&monYr=2024-05`);
+    return this.httpService.get(`/so/activity/getOutletDetails?soId=${payload?.soId}&outletId=${payload?.outletId}&beatId=${payload?.beatId}&monYr=${payload?.monYr}`);
   }
 
   

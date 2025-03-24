@@ -529,7 +529,7 @@ export class AddOrderComponent implements OnInit {
     };
 
     console.log('payloadData-->> ', payloadData);
-    
+    // this.saveActivity(1);
     // return
     if (payloadData.orderDtlVo.length > 0) {
       // console.log('Po Date Month-->> ', poMonth.getMonth());
@@ -552,7 +552,10 @@ export class AddOrderComponent implements OnInit {
                 loading.dismiss();
                 this.presentToast("Order Place Successfully");
                 this.router.navigate([`main/retailing/outlet-dashboard/${this.outlet1.id}`])
-                this.saveActivity(res?.data?.id);
+                
+                setTimeout(() => {
+                  this.saveActivity(res?.data?.id);
+                }, 200);
                 
                 this.productForm.reset();
                 this.grandTotal = 0;
@@ -611,23 +614,34 @@ export class AddOrderComponent implements OnInit {
 
   saveActivity(orderId:any){
     const jointWorkUserString = localStorage.getItem('jointWorkUserId');  
+    const tourPlanDtlId = localStorage.getItem('tourPlanDtlId');  
 
     if (jointWorkUserString) {
       this.joinWork = JSON.parse(jointWorkUserString);
     } else {
       this.joinWork = null;
     }
-    const payload = this.existingOutletActivity;
-    payload.systemRemarks = 'Distance from outlet is: '+ this.routerState['outletdistance'] + ' m';
-    payload.orderId = orderId;
-    payload.orderValue = this.grandTotal;
-    payload.endTimeDate = new Date().toISOString();
+
+    console.log(this.existingOutletActivity);
+    
+    // const payload = this.existingOutletActivity === '' ?  this.existingOutletActivity as object : {} as any;
+    const payload = this.existingOutletActivity === '' ? {} : { originalValue: this.existingOutletActivity };
+    (payload as any).systemRemarks = 'Distance from outlet is: '+ this.routerState['outletdistance'] + ' m';
+    (payload as any).orderId = orderId;
+    (payload as any).orderValue = this.grandTotal;
+    (payload as any).endTimeDate = new Date().toISOString();
     if(this.joinWork !== null){
-      payload.dailyActivityId = {id:this.joinWork.activityId}
+      (payload as any).dailyActivityId = {id:this.joinWork.activityId}
     }
     else {
-      payload.dailyActivityId = {"id": this.routerState['orderType'] === 'Physical Visit' ? 1 : 7}
+      (payload as any).dailyActivityId = {"id": this.routerState['orderType'] === 'Physical Visit' ? 1 : 7}
     }
+
+    (payload as any).payload.soBeatTypeMapping = {
+      id: tourPlanDtlId,
+    }
+    console.log(payload);
+    
     // payload.dailyActivityId = {"id": this.routerState['orderType'] === 'Physical Visit' ? 1 : 7}
     if(payload){
       this.retailService.saveSoActivity(payload).subscribe((res:any)=> {

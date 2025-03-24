@@ -110,6 +110,8 @@ export class DraftTourPlanComponent  implements OnInit {
   addTourPlanDetails(planDtl:any, planDate:any,color:any) {
     console.log('planDate-->', planDate);
     console.log('color-->', color);
+    console.log('planDtl--->> ', planDtl);
+    
     return this.fb.group({
       id: [''],
       planDate: [this.datePipe.transform(planDate, 'YYYY-MM-dd')],
@@ -125,7 +127,8 @@ export class DraftTourPlanComponent  implements OnInit {
       userSelected: [false],
       color: [planDtl?.color],
       beatTypeId:[planDtl?.beatTypeId?.id],
-      beatTypeNameDisplay: [planDtl?.beatTypeId]
+      beatTypeNameDisplay: [planDtl?.beatTypeId],
+      soBeatTypeMapping: [{id : planDtl?.soBeatTypeMapping?.id}]
     });
   }
 
@@ -214,8 +217,9 @@ export class DraftTourPlanComponent  implements OnInit {
        planDetails: this.tourPlanDtlVo.at(index).get('userSelected')?.value ?
        this.tourPlanDtlVo.at(index).get('planDetails')?.value + '-' + beat?.beatId?.beatName + '-' + beatType :
        (beatType ? beat?.beatId?.beatName+ '-' + beatType : beat?.beatId.beatName), // Always concatenate beat and type
-      beatTypeId: beat?.beatTypeId?.id , //? { id: beatType.id } : null,,,,, Auto-patch beat type if it exists
+      beatTypeId: {id: beat?.beatTypeId?.id} , //? { id: beatType.id } : null,,,,, Auto-patch beat type if it exists
       beatTypeNameDisplay: beatType , //? beatType.fieldName : '' Display beat type
+      soBeatTypeMapping:  {id: beat?.id} 
   });
     if (!beatType) {
         this.displayBeatTypeModal = index; // Open modal if no beat type is set
@@ -240,7 +244,8 @@ export class DraftTourPlanComponent  implements OnInit {
       userSelected: false,
       joinWorkUserId: null,
       beatId: null,
-      beatTypeId : null
+      beatTypeId : null,
+      soBeatTypeMapping: null
     });
     this.activityReason = '';
 
