@@ -1,41 +1,39 @@
 <ion-header class="header-section">
   <ion-toolbar class="header-section-bg">
-    <ion-buttons slot="start" *ngIf="totalQuantity<=0">
-      <ion-back-button  defaultHref="/main/retailing/distributor-list"> </ion-back-button>
-      <ion-title>Add Order </ion-title>     
+    <ion-buttons slot="start" *ngIf="totalQuantity <= 0">
+      <ion-back-button defaultHref="/main/retailing/distributor-list">
+      </ion-back-button>
+      <ion-title>Add Order</ion-title>
     </ion-buttons>
-    <ion-buttons *ngIf="totalQuantity>0" slot="start" slot="start" (click)="goToBackPage()">
+    <ion-buttons
+      *ngIf="totalQuantity > 0"
+      slot="start"
+      slot="start"
+      (click)="goToBackPage()"
+    >
       <ion-icon name="arrow-back-outline"></ion-icon>
-      <ion-title>Add Order </ion-title>     
+      <ion-title>Add Order</ion-title>
     </ion-buttons>
 
     <ion-text slot="end" (click)="noItemInSummary()" [id]="targetEvent">
-      
-      <div class="assignment_box" >
-       
-          <div class="assignment_no">{{totalQuantity}}</div> 
-          <ion-icon name="list-circle-outline" size="large"></ion-icon>
-        
+      <div class="assignment_box">
+        <div class="assignment_no">{{ totalQuantity }}</div>
+        <ion-icon name="list-circle-outline" size="large"></ion-icon>
       </div>
-
     </ion-text>
-
   </ion-toolbar>
-
 </ion-header>
 
-
-
-
 <ion-content [fullscreen]="true" fullscreen class="body-section">
-
-  <div class="ion-container" *ngIf="showFirstDiv">  
-
+  <div class="ion-container" *ngIf="showFirstDiv">
     <section class="card-searchbar">
-      <ion-searchbar placeholder="search" [(ngModel)]="searchTerm" animated="true" 
-      (ionInput)="setFilteredItems()"></ion-searchbar>
+      <ion-searchbar
+        placeholder="search"
+        [(ngModel)]="searchTerm"
+        animated="true"
+        (ionInput)="setFilteredItems()"
+      ></ion-searchbar>
     </section>
-
 
     <ion-row>
       <ion-col>
@@ -45,227 +43,388 @@
 
           <ion-list *ngIf="searchTerm !== ''">
             <ion-item *ngFor="let data of filteredProductArr">
-
-              <ion-grid id="{{data.value.id}}" expand="block" (click)="setQuantityVal()">
+              <ion-grid
+                id="{{ data.value.id }}"
+                expand="block"
+                (click)="setQuantityVal()"
+              >
                 <ion-row>
-                  <ion-col >
-     
-                    {{data.value.productName + '-' + data.value.size + data.value.unit}}
+                  <ion-col>
+                    {{
+                      data.value.productName +
+                        "-" +
+                        data.value.size +
+                        data.value.unit
+                    }}
                   </ion-col>
                 </ion-row>
-                <ion-row >
+                <ion-row>
                   <ion-col>
-                    <ion-label>&#8377;{{ data.value.productMRP}}</ion-label>
+                    <ion-label>&#8377;{{ data.value.productMRP }}</ion-label>
                   </ion-col>
-                  <ion-col >
-                    <ion-modal class="Purchase-Entry-modal" trigger="{{data.value.id}}" [initialBreakpoint]="1" [breakpoints]="[0, 1]" >
-                       <ng-template class="sheetModalProd">
-                          <div class="block">
-                            <div  class="ion-padding" slot="content">
-                              <div class="accordion-product-box"> 
-                                <h6>{{data.value.productName + '-' + data.value.size + data.value.unit}}</h6>
-                              </div>
-                              <ion-row>
-                                <ion-col>
-                                  <div class="quantity">
-                                    <div class="quantity1">
-                                    <button class="minus-btn" type="button" name="button" (click)="searchAddProduct('-')" >
-                                    </button>
-                                    </div>
-                                    <div class="quantity2">
-                                    <input class="quantityInput" name="name" [(ngModel)]="productQuantity"
-                                    inputmode="numeric" maxlength="3" />
-                                  </div>  
+                  <ion-col>
+                    <ion-modal
+                      class="Purchase-Entry-modal"
+                      trigger="{{ data.value.id }}"
+                      [initialBreakpoint]="1"
+                      [breakpoints]="[0, 1]"
+                    >
+                      <ng-template class="sheetModalProd">
+                        <div class="block">
+                          <div class="ion-padding" slot="content">
+                            <div class="accordion-product-box">
+                              <h6>
+                                {{
+                                  data.value.productName +
+                                    "-" +
+                                    data.value.size +
+                                    data.value.unit
+                                }}
+                              </h6>
+                            </div>
+                            <ion-row>
+                              <ion-col>
+                                <div class="quantity">
+                                  <div class="quantity1">
+                                    <button
+                                      class="minus-btn"
+                                      type="button"
+                                      name="button"
+                                      (click)="searchAddProduct('-')"
+                                    ></button>
+                                  </div>
+                                  <div class="quantity2">
+                                    <input
+                                      class="quantityInput"
+                                      name="name"
+                                      [(ngModel)]="productQuantity"
+                                      inputmode="numeric"
+                                      maxlength="3"
+                                    />
+                                  </div>
                                   <div class="quantity3">
-                                    <button class="plus-btn" type="button" name="button" (click)="searchAddProduct('+')">
-                                    </button>
+                                    <button
+                                      class="plus-btn"
+                                      type="button"
+                                      name="button"
+                                      (click)="searchAddProduct('+')"
+                                    ></button>
                                   </div>
                                   <div class="clear"></div>
-                                  </div>
-                                </ion-col>
+                                </div>
+                              </ion-col>
 
-                                <ion-col style="padding: 0;">
-                                  <h4 class="itemPricesearch"> X <span>&#8377;</span>{{data.value.productMRP}}</h4>
-                                </ion-col>
-                      
-                                <ion-col style="padding: 0;">
-                                  <h5 class="totalPricesearch"><span>&#8377;</span>{{+data.value.productMRP * productQuantity}} </h5>
-                                </ion-col>
-                              </ion-row>
-                              <ion-row>
-                                <ion-button class="custombtn" [disabled]="productQuantity < 1"
-                                (click)="addSearchProduct(data.value.catIndex, data.value.subCatIndex, data.value.prodIndex)"
-                                >Confirm</ion-button>
-                              </ion-row>
-                            </div>
+                              <ion-col style="padding: 0">
+                                <h4 class="itemPricesearch">
+                                  X <span>&#8377;</span
+                                  >{{ data.value.productMRP }}
+                                </h4>
+                              </ion-col>
+
+                              <ion-col style="padding: 0">
+                                <h5 class="totalPricesearch">
+                                  <span>&#8377;</span
+                                  >{{
+                                    +data.value.productMRP * productQuantity
+                                  }}
+                                </h5>
+                              </ion-col>
+                            </ion-row>
+                            <ion-row>
+                              <ion-button
+                                class="custombtn"
+                                [disabled]="productQuantity < 1"
+                                (click)="
+                                  addSearchProduct(
+                                    data.value.catIndex,
+                                    data.value.subCatIndex,
+                                    data.value.prodIndex
+                                  )
+                                "
+                                >Confirm</ion-button
+                              >
+                            </ion-row>
                           </div>
-                        </ng-template>
-                      
+                        </div>
+                      </ng-template>
                     </ion-modal>
                   </ion-col>
                 </ion-row>
               </ion-grid>
-              
-              
-              
             </ion-item>
           </ion-list>
         </div>
       </ion-col>
     </ion-row>
-   
-    
 
-    <ion-row  class="ion-tab">
-
-      <ion-col style="padding: 0;">
-        <ion-segment [scrollable]="true" color="dark" [(ngModel)]="segment"  [value]="segment"
-        (ionChange)="tabChange($event)">
-          <ion-segment-button *ngFor="let category of productList"  [value]="category?.name">{{category?.name}}</ion-segment-button>
+    <ion-row class="ion-tab">
+      <ion-col style="padding: 0">
+        <ion-segment
+          [scrollable]="true"
+          color="dark"
+          [(ngModel)]="segment"
+          [value]="segment"
+          (ionChange)="tabChange($event)"
+        >
+          <ion-segment-button
+            *ngFor="let category of productList"
+            [value]="category?.name"
+            >{{ category?.name }}</ion-segment-button
+          >
         </ion-segment>
         <form [formGroup]="productForm">
           <ng-container formArrayName="categories">
-            <div *ngFor="let category of categories.controls; let i=index" [formGroupName]="i">
+            <div
+              *ngFor="let category of categories.controls; let i = index"
+              [formGroupName]="i"
+            >
               <div [ngSwitch]="segment" class="dd_box">
-                  <ion-accordion-group [multiple]="true" *ngSwitchCase="category.value.name">
-                    <ng-container formArrayName="subcategories">
-                      <div *ngFor="let subcategory of subcategories(i).controls; let j=index"  [formGroupName]="j">
-                        <ion-accordion value="{{subcategory.value.id}}">
-                          <ion-item slot="header" >
+                <ion-accordion-group
+                  [multiple]="true"
+                  *ngSwitchCase="category.value.name"
+                >
+                  <ng-container formArrayName="subcategories">
+                    <div
+                      *ngFor="
+                        let subcategory of subcategories(i).controls;
+                        let j = index
+                      "
+                      [formGroupName]="j"
+                    >
+                      <div class="AddOrderSection">
+                        <ion-accordion value="{{ subcategory.value.id }}">
+                          <ion-item slot="header" class="card-section">
                             <!-- <div class="product-icon-box"><img src="assets/images/product-icon2.png" alt="" width="20"></div> -->
-                            <p style="color: #2c2b2b;"> {{subcategory.value.name}}
-                               <br> 
-                               <!-- <span> {{category.value.name}}</span> -->
-                              </p>
+                            <p style="color: #2c2b2b">
+                              {{ subcategory.value.name }}
+                              <br />
+                              <!-- <span> {{category.value.name}}</span> -->
+                            </p>
                           </ion-item>
                           <div class="ion-padding" slot="content">
                             <ng-container formArrayName="products">
-                              <div *ngFor="let product of products(i,j).controls; let k=index"  [formGroupName]="k">
-                                <div class="accordion-product-box"> 
-                                <!-- <div class="product-icon-box"><img src="assets/images/product-icon.png" alt="" width="20"></div>  -->
-                                <h6> {{product.value.productName + '-' + product.value.size + product.value.unit}} </h6>
-                                <ion-row>
-                                  <ion-col style="padding: 0;">
-                                    <div class="example-button-box">
-                                      <!-- <div class="example-button-container1">
+                              <div
+                                *ngFor="
+                                  let product of products(i, j).controls;
+                                  let k = index
+                                "
+                                [formGroupName]="k"
+                              >
+                                <div class="accordion-product-box">
+                                  <!-- <div class="product-icon-box"><img src="assets/images/product-icon.png" alt="" width="20"></div>  -->
+                                  <h6>
+                                    {{
+                                      product.value.productName +
+                                        "-" +
+                                        product.value.size +
+                                        product.value.unit
+                                    }}
+                                  </h6>
+                                  <ion-row>
+                                    <ion-col style="padding: 0">
+                                      <div class="example-button-box">
+                                        <!-- <div class="example-button-container1">
                                         <button mat-mini-fab color="" (click)="quantityCalculation(k, j, i, 'min')">
                                         </button>
                                       </div> -->
-                                      <div class="example-button-box3"> 
-                                      <ion-input class="custom" formControlName="quantity" (keyup)="quantityCalculation(k, j, i, '')"
-                                      inputmode="numeric" maxlength="3"></ion-input>
-                                      </div>
-                                      <!-- <div class="example-button-container2">
+                                        <div class="example-button-box3">
+                                          <ion-input
+                                            class="custom"
+                                            formControlName="quantity"
+                                            (keyup)="
+                                              quantityCalculation(k, j, i, '')
+                                            "
+                                            inputmode="numeric"
+                                            maxlength="3"
+                                          ></ion-input>
+                                        </div>
+                                        <!-- <div class="example-button-container2">
                                         <button mat-mini-fab color="" (click)="quantityCalculation(k, j, i, 'plus')">
                                         </button>
                                       </div> -->
-                                      <div class="clear"></div>
-                                    </div>
-                                  </ion-col>
-                
-                                  
-                                  <ion-col style="padding: 0;">
-                                    <h4> X <span>&#8377;</span>{{product.value.productMRP}}</h4>
-                                  </ion-col>
-                
-                                  <ion-col style="padding: 0;">
-                                    <h5><span>&#8377;</span>{{product.value.totalPriceProduct}} </h5>
-                                  </ion-col>
-                
-                
-                                </ion-row>
-                                </div>  
-                              </div> 
+                                        <div class="clear"></div>
+                                      </div>
+                                    </ion-col>
+
+                                    <ion-col style="padding: 0">
+                                      <h4>
+                                        X <span>&#8377;</span
+                                        >{{ product.value.productMRP }}
+                                      </h4>
+                                    </ion-col>
+
+                                    <ion-col style="padding: 0">
+                                      <h5>
+                                        <span>&#8377;</span
+                                        >{{ product.value.totalPriceProduct }}
+                                      </h5>
+                                    </ion-col>
+                                  </ion-row>
+                                </div>
+                              </div>
                             </ng-container>
                           </div>
                         </ion-accordion>
                       </div>
-                    </ng-container>
-                  </ion-accordion-group>
-                 </div>
-              </div>
-            </ng-container>
-          </form>
-       
-      </ion-col>
-      
-    </ion-row>
-
-  </div>
-  <div *ngIf="showSecondDiv">
-    
-    <!-- <ion-header>
-      <ion-toolbar>
-        <ion-title style="text-align: center;">Order Summary<br></ion-title>
-      </ion-toolbar>
-    </ion-header> -->
-    <ion-content [fullscreen]="true" class="ion-padding">
-      <form [formGroup]="productForm" class="Purchase_box">
-        <ng-container formArrayName="categories">
-          <div *ngFor="let category of categories.controls; let i=index" [formGroupName]="i">
-            <div>
-              <ng-container formArrayName="subcategories">
-                <div *ngFor="let subcategory of subcategories(i).controls; let j=index"  [formGroupName]="j">
-                  <ion-row class="Purchase_box1" *ngIf="+subcategory.value.totalPriceSub > 0">
-                    <ion-col >
-                      <p>{{subcategory.value.name}}<br> <font style="color:#3b3b3b;font-size: 12px;">{{category.value.name}}</font><br><span>{{subcategory.value.totalQuantitySub}} Pcs</span></p></ion-col>
-                    <ion-col><p style="text-align: right; padding:15px 0; margin: 0;"> ₹{{subcategory.value.totalPriceSub }}</p></ion-col>
-                  </ion-row>
-                  <ng-container formArrayName="products">
-                    <div *ngFor="let product of products(i,j).controls; let k=index"  [formGroupName]="k">
-                      <div *ngIf="+product.value.quantity > 0 || !product.value.isEdit">
-                        <ion-row class="Purchase_box2">
-                          <ion-col><p>{{product.value.productName + '-' + product.value.size + product.value.unit}}</p></ion-col>
-                          <ion-col><p style="text-align: right; padding:3px 0; font-size: 20px;">
-                          </p></ion-col>
-                        </ion-row>
-            
-                        <ion-row class="Purchase_box2">
-                          <ion-col>
-                            
-                            <table style="width: 100%;">
-                              <tbody>
-                                <tr>
-                                  <td width="50"><strong>MRP (₹)</strong></td>
-                                  <td width="50"></td>
-                                  <td width="50" align="center"><strong>PCS</strong></td>
-                                  <td width="50"></td>
-                                  <td width="50"></td>
-                                </tr>
-                                <tr>
-                                  <td align="left"> {{product.value.productMRP}}</td>
-                                  <td align="center">X</td>
-                                  <td align="center"><div class="custom-ion-input">
-                                    <ion-input [ngClass]=" !product.value.isEdit ? 'makeEdit' : ''" 
-                                    formControlName="quantity" (keyup)="quantityCalculation(k, j, i, '')" 
-                                    [readonly]="product.value.isEdit" inputmode="numeric" maxlength="3"></ion-input></div>
-                                  </td>
-                                  <td align="center">=</td>
-                                  <td align="right">{{product.value.totalPriceProduct}}</td>
-                                </tr>
-                              </tbody>
-                            </table>
-                        
-                          </ion-col>
-                        
-                  
-                        </ion-row>
-                      </div>
                     </div>
                   </ng-container>
-                </div>
-              </ng-container>
-  
+                </ion-accordion-group>
+              </div>
             </div>
-          </div>
-        </ng-container>
+          </ng-container>
+        </form>
+      </ion-col>
+    </ion-row>
+  </div>
+  <div *ngIf="showSecondDiv">
+    <ion-content [fullscreen]="true" class="ion-padding AddOrder-padding">
+      <form [formGroup]="productForm" class="card-section Purchase_box">
+        <div class="Purchase_box9">
+          <ng-container formArrayName="categories">
+            <div
+              *ngFor="let category of categories.controls; let i = index"
+              [formGroupName]="i"
+            >
+              <div>
+                <ng-container formArrayName="subcategories">
+                  <div
+                    *ngFor="
+                      let subcategory of subcategories(i).controls;
+                      let j = index
+                    "
+                    [formGroupName]="j"
+                  >
+                    <div
+                      class="Purchase_box1"
+                      *ngIf="+subcategory.value.totalPriceSub > 0"
+                    >
+                      <ion-row class="Purchase_box5">
+                        <ion-col>
+                          <h2>{{ subcategory.value.name }}</h2>
+                        </ion-col>
+                        <ion-col>
+                          <h1 style="text-align: right">
+                            ₹{{ subcategory.value.totalPriceSub }}
+                          </h1>
+                        </ion-col>
+                      </ion-row>
+
+                      <ion-row>
+                        <ion-col>
+                          <p>
+                            <font>{{ category.value.name }}</font>
+                          </p></ion-col
+                        >
+                        <ion-col>
+                          <p style="text-align: right">
+                            <span
+                              >{{
+                                subcategory.value.totalQuantitySub
+                              }}
+                              Pcs</span
+                            >
+                          </p>
+                        </ion-col>
+                      </ion-row>
+                    </div>
+
+                    <ng-container formArrayName="products">
+                      <div
+                        *ngFor="
+                          let product of products(i, j).controls;
+                          let k = index
+                        "
+                        [formGroupName]="k"
+                      >
+                        <div
+                          class="Purchase_box1"
+                          *ngIf="
+                            +product.value.quantity > 0 || !product.value.isEdit
+                          "
+                        >
+                          <ion-row class="Purchase_box2">
+                            <ion-col
+                              ><p>
+                                {{
+                                  product.value.productName +
+                                    "-" +
+                                    product.value.size +
+                                    product.value.unit
+                                }}
+                              </p></ion-col
+                            >
+                            <ion-col
+                              ><p
+                                style="
+                                  text-align: right;
+                                  padding: 3px 0;
+                                  font-size: 20px;
+                                "
+                              ></p
+                            ></ion-col>
+                          </ion-row>
+
+                          <ion-row class="Purchase_box2">
+                            <ion-col>
+                              <table style="width: 100%">
+                                <tbody>
+                                  <tr>
+                                    <td width="70"><strong>MRP (₹)</strong></td>
+                                    <td width="10"></td>
+                                    <td width="50" align="center">
+                                      <strong>PCS</strong>
+                                    </td>
+                                    <td width="50"></td>
+                                    <td width="50"></td>
+                                  </tr>
+                                  <tr>
+                                    <td align="left">
+                                      {{ product.value.productMRP }}
+                                    </td>
+                                    <td align="center">X</td>
+                                    <td align="center">
+                                      <div class="custom-ion-input">
+                                        <ion-input
+                                          [ngClass]="
+                                            !product.value.isEdit
+                                              ? 'makeEdit'
+                                              : ''
+                                          "
+                                          formControlName="quantity"
+                                          (keyup)="
+                                            quantityCalculation(k, j, i, '')
+                                          "
+                                          [readonly]="product.value.isEdit"
+                                          inputmode="numeric"
+                                          maxlength="3"
+                                        ></ion-input>
+                                      </div>
+                                    </td>
+                                    <td align="center">=</td>
+                                    <td align="right">
+                                      ₹{{ product.value.totalPriceProduct }}
+                                    </td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </ion-col>
+                          </ion-row>
+                        </div>
+                      </div>
+                    </ng-container>
+                  </div>
+                </ng-container>
+              </div>
+            </div>
+          </ng-container>
+        </div>
       </form>
     </ion-content>
-    
+
     <ion-content>
       <div class="fixed-bottom">
-        <ion-toolbar style="background-color:red;">
-          <ion-title style="text-align: center;">Order Summary<br></ion-title>
+        <ion-toolbar style="background-color: red">
+          <ion-title style="text-align: center">Order Summary<br /></ion-title>
         </ion-toolbar>
         <!-- Your content here -->
         <ion-row class="underline-row">
@@ -273,7 +432,7 @@
             <p>TOTAL</p>
           </ion-col>
           <ion-col>
-            <p class="align-end">₹{{grandTotal}}</p>
+            <p class="align-end">₹{{ grandTotal }}</p>
           </ion-col>
         </ion-row>
         <ion-row class="underline-row">
@@ -281,7 +440,7 @@
             <p>NET AMOUNT</p>
           </ion-col>
           <ion-col>
-            <p class="align-end">₹{{grandTotal}}</p>
+            <p class="align-end">₹{{ grandTotal }}</p>
           </ion-col>
         </ion-row>
         <ion-row class="underline-row">
@@ -289,160 +448,232 @@
             <p>PAYABLE AMOUNT</p>
           </ion-col>
           <ion-col>
-            <p class="align-end">₹{{grandTotal}}</p>
+            <p class="align-end">₹{{ grandTotal }}</p>
           </ion-col>
         </ion-row>
       </div>
     </ion-content>
-    <!-- <ion-content>
-      <h1>HEading</h1>
-    </ion-content> -->
-
-
   </div>
 </ion-content>
 
-  <ion-modal [trigger]="targetEvent" (willDismiss)="onWillDismiss($event)" class="ion-padding">
-    <ng-template>
-      <ion-header>
-        <ion-toolbar>
-          <ion-buttons slot="start">
-            <ion-button (click)="cancel()">X</ion-button>
-          </ion-buttons>
-          <ion-title>Purchase Summary <br> <p>{{outlet1?.outletName +', '+outlet1?.city}}</p></ion-title>
-          
-        </ion-toolbar>
-      </ion-header>
-      <ion-content class="ion-padding">
-        <div class="ion-container">
-         
-          <div class="Purchase-Received-box">
-    
-            <ion-row>
-              <ion-col size="6"> 
-                <h1 style="text-align: left;"> Qty :<strong>{{totalQuantity}}</strong></h1>
-              </ion-col>              
-               <ion-col size="6"> 
-                <h1>LC :<strong>{{lcQty}}</strong></h1>
-              </ion-col>           
-            </ion-row>
-            <ion-row>   
-               <ion-col> 
-                <h1 style="text-align: left;"> Value : <strong>₹{{grandTotal}} </strong></h1>
-              </ion-col>           
-            </ion-row>
-          </div>
+<ion-modal
+  [trigger]="targetEvent"
+  (willDismiss)="onWillDismiss($event)"
+  class="ion-padding AddOrder-padding"
+>
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>
+          <h6>Order Summary</h6>
+          <p>{{ outlet1?.outletName + ", " + outlet1?.city }}</p></ion-title
+        >
+        <ion-buttons slot="end">
+          <ion-button (click)="cancel()">X</ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="ion-padding">
+      <div class="Purchase-Received-box">
+        <ion-row>
+          <ion-col size="6">
+            <h1 style="text-align: left">
+              Qty : <strong>{{ totalQuantity }}</strong>
+            </h1>
+          </ion-col>
+          <ion-col size="6">
+            <h1 style="text-align: right">
+              LC : <strong>{{ lcQty }}</strong>
+            </h1>
+          </ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col>
+            <h1 style="text-align: left">
+              Value : <strong>₹{{ grandTotal }} </strong>
+            </h1>
+          </ion-col>
+        </ion-row>
+      </div>
 
-          <form [formGroup]="productForm" class="Purchase_box">
-            <ng-container formArrayName="categories">
-              <div *ngFor="let category of categories.controls; let i=index" [formGroupName]="i">
-                <div>
-                  <ng-container formArrayName="subcategories">
-                    <div *ngFor="let subcategory of subcategories(i).controls; let j=index"  [formGroupName]="j">
-                      <ion-row class="Purchase_box1" *ngIf="+subcategory.value.totalPriceSub > 0">
-                        <ion-col>
-                          <p>{{subcategory.value.name}}<br> <font style="color:#3b3b3b;font-size: 12px;">{{category.value.name}}</font> <br><span>{{subcategory.value.totalQuantitySub}} Pcs</span></p></ion-col>
-                        <ion-col><p style="text-align: right; padding:15px 0; margin: 0;"> ₹{{subcategory.value.totalPriceSub }}</p></ion-col>
-                      </ion-row>
-                      <ng-container formArrayName="products">
-                        <div *ngFor="let product of products(i,j).controls; let k=index"  [formGroupName]="k">
-                          <div *ngIf="+product.value.quantity > 0 || !product.value.isEdit">
-                            <ion-row class="Purchase_box2">
-                              <ion-col><p>{{product.value.productName + '-' + product.value.size + product.value.unit}}</p></ion-col>
-                              <ion-col><p style="text-align: right; padding:3px 0; font-size: 20px;"> 
-                              <ion-icon style="color: #206701;" name="create-outline" (click)="makeEditable(i,j,k)"></ion-icon>&nbsp;
-                              <ion-icon style="color: #af0404;" (click)="removeProduct(i,j,k)" name="trash-outline"></ion-icon>
-                              </p></ion-col>
-                            </ion-row>
-                
-                            <ion-row class="Purchase_box2">
-                              <ion-col>
-                                
-                                <table style="width: 100%;">
-                                  <tbody>
-                                    <tr>
-                                      <td width="50"><strong>MRP (₹)</strong></td>
-                                      <td width="50"></td>
-                                      <td width="50" align="center"><strong>PCS</strong></td>
-                                      <td width="50"></td>
-                                      <td width="50"></td>
-                                    </tr>
-                                    <tr>
-                                      <td align="left"> {{product.value.productMRP}}</td>
-                                      <td align="center">X</td>
-                                      <td align="center"><div class="custom-ion-input">
-                                        <ion-input [ngClass]=" !product.value.isEdit ? 'makeEdit' : ''" 
-                                        formControlName="quantity" (keyup)="quantityCalculation(k, j, i, '')" 
-                                        [readonly]="product.value.isEdit" inputmode="numeric" maxlength="3"></ion-input></div>
-                                      </td>
-                                      <td align="center">=</td>
-                                      <td align="right">{{product.value.totalPriceProduct}}</td>
-                                    </tr>
-                                  </tbody>
-                                </table>
-                            
-                              </ion-col>
-                            
-                      
-                            </ion-row>
-                          </div>
-                        </div>
-                      </ng-container>
+      <form [formGroup]="productForm" class="Purchase_box">
+        <ng-container formArrayName="categories">
+          <div
+            *ngFor="let category of categories.controls; let i = index"
+            [formGroupName]="i"
+          >
+            <div>
+              <ng-container formArrayName="subcategories">
+                <div
+                  *ngFor="
+                    let subcategory of subcategories(i).controls;
+                    let j = index
+                  "
+                  [formGroupName]="j"
+                >
+                  <div
+                    class="Purchase_box1"
+                    *ngIf="+subcategory.value.totalPriceSub > 0"
+                  >
+                    <ion-row class="Purchase_box5">
+                      <ion-col>
+                        <h2 style="text-align: left">
+                          {{ subcategory.value.name }}
+                        </h2>
+                      </ion-col>
+                      <ion-col>
+                        <h1 style="text-align: right">
+                          ₹{{ subcategory.value.totalPriceSub }}
+                        </h1>
+                      </ion-col>
+                    </ion-row>
+
+                    <ion-row>
+                      <ion-col>
+                        <p>
+                          <font>{{ category.value.name }}</font>
+                        </p></ion-col
+                      >
+                      <ion-col>
+                        <p style="text-align: right">
+                          <span
+                            >{{ subcategory.value.totalQuantitySub }} Pcs</span
+                          >
+                        </p>
+                      </ion-col>
+                    </ion-row>
+                  </div>
+
+                  <ng-container formArrayName="products">
+                    <div
+                      *ngFor="
+                        let product of products(i, j).controls;
+                        let k = index
+                      "
+                      [formGroupName]="k"
+                    >
+                      <div
+                        class="Purchase_box1"
+                        *ngIf="
+                          +product.value.quantity > 0 || !product.value.isEdit
+                        "
+                      >
+                        <ion-row class="Purchase_box2">
+                          <ion-col
+                            ><p>
+                              {{
+                                product.value.productName +
+                                  "-" +
+                                  product.value.size +
+                                  product.value.unit
+                              }}
+                            </p></ion-col
+                          >
+                          <ion-col
+                            ><p
+                              style="
+                                text-align: right;
+                                padding: 3px 0;
+                                font-size: 20px;
+                              "
+                            >
+                              <ion-icon
+                                style="color: #206701"
+                                name="create-outline"
+                                (click)="makeEditable(i, j, k)"
+                              ></ion-icon
+                              >&nbsp;
+                              <ion-icon
+                                style="color: #af0404"
+                                (click)="removeProduct(i, j, k)"
+                                name="trash-outline"
+                              ></ion-icon></p
+                          ></ion-col>
+                        </ion-row>
+
+                        <ion-row class="Purchase_box2">
+                          <ion-col>
+                            <table style="width: 100%">
+                              <tbody>
+                                <tr>
+                                  <td width="70"><strong>MRP (₹)</strong></td>
+                                  <td width="10"></td>
+                                  <td width="50" align="center">
+                                    <strong>PCS</strong>
+                                  </td>
+                                  <td width="50"></td>
+                                  <td width="50"></td>
+                                </tr>
+                                <tr>
+                                  <td align="left">
+                                    {{ product.value.productMRP }}
+                                  </td>
+                                  <td align="center">X</td>
+                                  <td align="center">
+                                    <div class="custom-ion-input">
+                                      <ion-input
+                                        [ngClass]="
+                                          !product.value.isEdit
+                                            ? 'makeEdit'
+                                            : ''
+                                        "
+                                        formControlName="quantity"
+                                        (keyup)="
+                                          quantityCalculation(k, j, i, '')
+                                        "
+                                        [readonly]="product.value.isEdit"
+                                        inputmode="numeric"
+                                        maxlength="3"
+                                      ></ion-input>
+                                    </div>
+                                  </td>
+                                  <td align="center">=</td>
+                                  <td align="right">
+                                    ₹{{ product.value.totalPriceProduct }}
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </ion-col>
+                        </ion-row>
+                      </div>
                     </div>
                   </ng-container>
-      
                 </div>
-              </div>
-            </ng-container>
-          </form>
-          
-          
+              </ng-container>
+            </div>
+          </div>
+        </ng-container>
+      </form>
+    </ion-content>
+  </ng-template>
+</ion-modal>
 
-          <!-- <ion-button *ngIf="showSubmitButton" class="custombtn2" [disabled]="+totalQuantity < 1" (click)="savePurchase('Draft')" type="submit"  style="width: 100%;"> Save as Draft </ion-button>
-          <ion-button *ngIf="showSubmitButton" class="custombtn" [disabled]="+totalQuantity < 1" (click)="savePurchase('Submitted')" type="submit"  style="width: 100%;"> Submit </ion-button> -->
-       
-      </div>
-      </ion-content>
-    </ng-template>
-  </ion-modal>
-
-
-
-
-  <footer class="footer-section">
-   
-  
-    <section class="footer-box-button">
-    <ion-row>  
-      <ion-col size="12" >
-          <!-- <ion-button expand="full" fill="clear" class="button5 color_box1"
+<footer class="footer-section">
+  <section class="footer-box-button">
+    <ion-row>
+      <ion-col size="12">
+        <!-- <ion-button expand="full" fill="clear" class="button5 color_box1"
           [routerLink]="['/main/retailing/outlet-dashboard/distributor-list']"> Next </ion-button> -->
-          <ion-button *ngIf="showNextButton" expand="full" fill="clear" class="button5 color_box1" (click)="onNextClick('next')" > Next </ion-button>
-          <ion-button *ngIf="!showNextButton" expand="full" fill="clear" class="button5 color_box1" (click)="onNextClick('Submit')"> Submit </ion-button>
-          
-      </ion-col>  
+        <ion-button
+          *ngIf="showNextButton"
+          expand="full"
+          fill="clear"
+          class="button5 color_box1"
+          (click)="onNextClick('next')"
+        >
+          Next
+        </ion-button>
+        <ion-button
+          *ngIf="!showNextButton"
+          expand="full"
+          fill="clear"
+          class="button5 color_box1"
+          (click)="onNextClick('Submit')"
+        >
+          Submit
+        </ion-button>
+      </ion-col>
     </ion-row>
   </section>
-  
-  
-  
-  
-  </footer>
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+</footer>
