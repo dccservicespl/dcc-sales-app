@@ -23,7 +23,7 @@ export class MainLayoutComponent {
     },
     {
       title: 'Change Beat',
-      url: '/main/tourplan/my-tourplan',
+      url: '/main/tourplan/change-beat',
       icon: 'bookmark',
       image: 'bookmarks-outline.svg',
     },
@@ -61,7 +61,7 @@ attendance:any
     private backbuttonAlert:AppComponent,
     private alertController: AlertController,
   ) {
-    
+
     //   this.updateService.appCurrentVersion.subscribe(res => {
     //     console.log('App version-->> ', res);
     //     this.appVersion = res;
@@ -158,14 +158,14 @@ attendance:any
 
     this.attendance= JSON.parse(localStorage.getItem('attendance') ||'null');
     console.log(this.attendance);
-    
+
     if(this.attendance!=null){
       {
         if(this.attendance.attendance == true)
           this.startDateTime = this.attendance.date
       this.showButton=true;
       }
-      
+
     }else{
       this.showButton=false;
     }
@@ -184,17 +184,17 @@ attendance:any
       startTimeDate:this.startDateTime
       // startTimeDate:"2024-05-17"
     }
-    console.log("Palyload",payload); 
-    
+    console.log("Palyload",payload);
+
     this.layoutService.updateEndDatetime(payload)?.subscribe({
       next:(res:any)=>{
-        if(res.status === 200){ 
+        if(res.status === 200){
           console.log("Updated Successfully");
           this.showButton=false
           // localStorage.setItem('attendance', JSON.stringify(null));
           this.attendance = { date: '', attendance: false };
           this.refreshService.setRefresh(true);
-          
+
         }else if(res.status === 302){
           console.log("Date End Time Already update");
         }
@@ -203,8 +203,8 @@ attendance:any
         }
       },
       error: (err:any) => {
-        console.log(err); 
-      } 
+        console.log(err);
+      }
     })
   }
 
@@ -226,11 +226,11 @@ attendance:any
           },
         },
       ],
-      backdropDismiss: false 
+      backdropDismiss: false
     });
     await alert.present();
   }
-  
+
   closeApp() {
     (navigator as any).app.exitApp();
   }
@@ -240,7 +240,7 @@ attendance:any
   //   localStorage.setItem('ActiveTab', JSON.stringify(null));
   // }
 
-  
+
 }
 
 

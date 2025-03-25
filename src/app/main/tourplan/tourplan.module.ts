@@ -11,10 +11,11 @@ import { CalendarModule } from 'primeng/calendar';
 import { EditTourplanComponent } from './edit-tourplan/edit-tourplan.component';
 import { BeatBeatTypeMapComponent } from './beat-beat-type-map/beat-beat-type-map.component';
 import { DraftTourPlanComponent } from './draft-tour-plan/draft-tour-plan.component';
+import { ChangeBeatComponent } from './change-beat/change-beat.component';
 
 @NgModule({
   declarations: [MyTourplanComponent,ViewTourplanComponent,CreateTourplanComponent, EditTourplanComponent,BeatBeatTypeMapComponent,
-    DraftTourPlanComponent
+    DraftTourPlanComponent,ChangeBeatComponent
   ],
    schemas: [CUSTOM_ELEMENTS_SCHEMA],
   imports: [

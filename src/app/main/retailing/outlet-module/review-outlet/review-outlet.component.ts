@@ -156,7 +156,9 @@ export class ReviewOutletComponent  implements OnInit {
         next:(res:any)=>{
           console.log("print outlet result-->",res);
           loading.dismiss();
+
           if(res.status === 200 && res.data){
+            localStorage.setItem('outlet','');
             // this.router.navigate(['main/retailing/outlet-list', this.outletForm.value?.beat]);
             const outletId = res.data.id;  // Extract the newly saved outlet ID
             this.router.navigate(['/main/retailing/outlet-dashboard', outletId]);

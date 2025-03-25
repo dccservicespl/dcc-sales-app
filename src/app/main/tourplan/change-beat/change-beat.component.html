@@ -1,0 +1,220 @@
+<ion-header class="header-section">
+  <ion-toolbar class="header-section-bg">
+    <ion-buttons slot="start" (click)="goToBackPage()">
+      <!-- <ion-back-button > </ion-back-button> -->
+      <ion-icon name="arrow-back-outline"></ion-icon>
+      <ion-title>Beat Change Request </ion-title>
+    </ion-buttons>
+    <ion-text slot="end">
+      <ion-button class="button3" id="open-modal" expand="block">
+        <ion-icon name="add-circle-outline"></ion-icon>&nbsp;
+        Change Request
+        </ion-button>
+    </ion-text>
+  </ion-toolbar>
+</ion-header>
+
+
+<!-- <ion-content class="ion-padding">
+  <ion-grid>
+    <ion-row>
+       <ion-col size="6">
+        <ion-list class="scrollable-list">
+          <ion-item *ngFor="let item of dataList">
+            <ion-label>{{ item.name }}</ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-col>
+      <ion-col size="6">
+        <form [formGroup]="beatForm">
+          <div>
+            <ion-row>
+              <ion-col>
+                <p>Plan Beat</p>
+                <ion-input fill="outline" placeholder="Enter Beat Name" formControlName="planBeat"></ion-input>
+              </ion-col>
+              <ion-col>
+                <p>Change Beat</p>
+                <ion-select fill="outline" placeholder="Select Beat" formControlName="updatedBeat">
+                  <ion-select-option *ngFor="let beat of beatList" [value]="beat.id">
+                    {{ beat.beatName }}
+                  </ion-select-option>
+                </ion-select>
+              </ion-col>
+            </ion-row>
+            <ion-row>
+              <p>Remarks</p>
+              <ion-input fill="outline" placeholder="Enter Remarks" formControlName="remarks"></ion-input>
+            </ion-row>
+          </div>
+        </form>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+</ion-content> -->
+
+<!-- <ion-content class="ion-padding">
+  <ion-grid>
+    <ion-row class="table-header">
+      <ion-col><strong>Plan Beat</strong></ion-col>
+      <ion-col><strong>Requested Beat</strong></ion-col>
+      <ion-col><strong>Status</strong></ion-col>
+    </ion-row>
+
+    <ion-row class="scrollable-content">
+      <ion-col size="12">
+        <ion-list>
+          <ion-item *ngFor="let item of dataReqList">
+            <ion-grid>
+              <ion-row>
+                <ion-col>{{ item.lastBeat?.beatName }}</ion-col>
+                <ion-col>{{ item.updatedBeat?.beatName }}</ion-col>
+                <ion-col>{{ item.status }}</ion-col>
+              </ion-row>
+            </ion-grid>
+          </ion-item>
+        </ion-list>
+      </ion-col>
+    </ion-row>
+
+    <ion-footer class="fixed-footer">
+      <ion-row>
+        <ion-col size="12">
+          <form [formGroup]="beatForm">
+            <ion-grid>
+              <ion-row>
+                <ion-col>
+                  <p>Plan Beat</p>
+                  <ion-input fill="outline" placeholder="Enter Beat Name" formControlName="planBeat"></ion-input>
+                </ion-col>
+                <ion-col>
+                  <p>Change Beat</p>
+                  <ion-select fill="outline" placeholder="Select Beat" formControlName="updatedBeat">
+                    <ion-select-option *ngFor="let beat of beatList" [value]="beat.id">
+                      {{ beat.beatName }}
+                    </ion-select-option>
+                  </ion-select>
+                </ion-col>
+              </ion-row>
+              <ion-row>
+                <ion-col>
+                  <p>Remarks</p>
+                  <ion-input fill="outline" placeholder="Enter Remarks" formControlName="remarks"></ion-input>
+                </ion-col>
+              </ion-row>
+            </ion-grid>
+          </form>
+        </ion-col>
+      </ion-row>
+    </ion-footer>
+
+  </ion-grid>
+</ion-content>
+
+
+
+<ion-footer>
+  <ion-button expand="block" (click)="changeBeat()">Submit</ion-button>
+</ion-footer> -->
+
+<ion-content [fullscreen]="true" fullscreen class="body-section">
+    <!-- Table Header -->
+    <ion-row class="table-header">
+      <ion-col><strong>Plan Beat</strong></ion-col>
+      <ion-col><strong>Requested Beat</strong></ion-col>
+      <ion-col><strong>Plan Date</strong></ion-col>
+      <ion-col><strong>Status</strong></ion-col>
+      <ion-col><strong>Remarks</strong></ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="12">
+        <ion-list>
+          <ion-item *ngFor="let item of dataReqList">
+            <ion-grid>
+              <ion-row>
+                <ion-col>{{ item.lastBeat?.beatName }}</ion-col>
+                <ion-col>{{ item.updatedBeat?.beatName }}</ion-col>
+                <ion-col>{{ item.tourPlanDate | date}}</ion-col>
+                <ion-col>{{ item.status}}</ion-col>
+                <ion-icon
+               name="information-circle-outline"
+              class="action-icon"
+              (click)="onIconClick(item)">
+               </ion-icon>
+              </ion-row>
+            </ion-grid>
+          </ion-item>
+        </ion-list>
+      </ion-col>
+    </ion-row>
+    <ion-modal
+    trigger="open-modal"
+    [initialBreakpoint]="0.4"
+    [breakpoints]="[0, 0.4, 0.75]"
+    handleBehavior="cycle"
+  >
+    <ng-template>
+      <ion-content class="ion-padding">
+        <div class="ion-margin-top">
+          <!-- <ion-row>
+            <p> Create Beat</p>
+              <ion-input
+                fill="outline"
+                placeholder="Enter Beat Name"
+              ></ion-input>
+            </ion-row>
+            <ion-row class="ion-justify-content-end">
+              <ion-button shape="round" class="ion-margin-top" >Add</ion-button>
+            </ion-row> -->
+            <ion-row class="form-container">
+              <ion-col size="12">
+                <form [formGroup]="beatForm">
+                  <ion-grid>
+                    <ion-row>
+                      <ion-col>
+                        <p>Plan Beat</p>
+                        <ion-input fill="outline" placeholder="Enter Beat Name" formControlName="planBeat"></ion-input>
+                      </ion-col>
+                      <ion-col>
+                        <p>Change Beat<ion-text color="danger">*</ion-text></p>
+                        <ion-select fill="outline" placeholder="Select Beat" formControlName="updatedBeat">
+                          <ion-select-option *ngFor="let beat of beatList" [value]="beat.id">
+                            {{ beat.beatName }}
+                          </ion-select-option>
+                        </ion-select>
+                      </ion-col>
+                    </ion-row>
+                    <ion-row>
+                      <ion-col>
+                        <p>Remarks<ion-text color="danger">*</ion-text></p>
+                        <ion-textarea
+                        fill="outline"
+                        placeholder="Enter Remarks"
+                        formControlName="remarks"
+                      ></ion-textarea>
+                      </ion-col>
+                    </ion-row>
+                    <ion-row >
+                      <ion-col size="12">
+                        <ion-button expand="block"  [disabled]="!beatForm.valid" (click)="changeBeat()">Submit</ion-button>
+                      </ion-col>
+
+                    </ion-row>
+                  </ion-grid>
+                </form>
+              </ion-col>
+            </ion-row>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>
+
+<!-- Fixed Submit Button at the Bottom -->
+<!-- <ion-footer >
+  <ion-button expand="block" (click)="changeBeat()">Submit</ion-button>
+</ion-footer> -->
+
+
