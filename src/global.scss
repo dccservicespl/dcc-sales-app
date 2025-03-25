@@ -774,10 +774,10 @@ top: 0 !important;
 
 
 
-.accordion-animated .ion-padding {
-  padding: 5px;
-  margin: 0 auto;
-}
+// .accordion-animated .ion-padding {
+//   padding: 5px;
+//   margin: 0 auto;
+// }
 .accordion-product-box {
   padding: 10px;
   margin: 10px auto;
@@ -1492,4 +1492,136 @@ margin: 0;
 	font-weight: 300;
 	color: #270046;
 	min-height: 30px;
+}
+
+.dd_box .card-section {
+	--background: #ffffff;
+	box-shadow: none;
+	margin: 0 auto 0;
+  padding: 0;
+  border-radius: 10px;
+  position: relative;
+}
+
+.dd_box .AddOrderSection .accordion-animated{
+	--background: #ffffff;
+	background: #ffffff;
+  box-shadow: none;
+	margin: 0 auto 10px;
+  padding: 0;
+  border-radius: 10px;
+  position: relative;
+}
+
+
+.accordion-animated .ion-padding {
+	padding: 0 15px;
+	margin: 0 auto;
+}
+
+.AddOrder-padding h6 {
+	padding: 0 0 5px 0;
+	margin: 0;
+	font-size: 20px;
+	color: #fff;
+}
+
+
+
+
+.Purchase_box p {
+	padding: 0;
+	margin: 0;
+	font-size: 15px;
+	color: #777777;
+}
+
+
+.Purchase_box p font {
+  color: #3b3b3b;
+  font-size: 15px;
+}
+
+
+
+.Purchase-Received-box{
+  border-bottom: 1px solid #ccc;
+}
+
+
+.Purchase-Received-box h1 {
+	padding: 0 0 5px 0;
+	margin: 0;
+	font-size: 20px;
+	color: #969696;
+	font-weight: 400;
+}
+
+.Purchase-Received-box h1 strong{
+  color: #555555;
+}
+
+
+.AddOrder-padding .header-md {
+	-webkit-box-shadow: none;
+	border-bottom: 1px solid #e9e8e8;
+	position: relative;
+	box-shadow: none;
+	padding: 10px 0;
+	margin: 0 auto;
+	background: #82b445;
+}
+
+
+.AddOrder-padding .toolbar-title-default{
+   --background: none; 
+}
+
+.AddOrder-padding .header-md p{
+  padding: 0;
+  margin: 0;
+  font-size: 15px;
+  color: #fff;
+}
+
+.AddOrder-padding .Purchase_box1 {
+	padding: 0 0 10px 0;
+	margin: 0 auto;
+	border-bottom: 1px solid #ccc;
+}
+
+.AddOrder-padding .Purchase_box1 h1 {
+	padding: 0 0 5px 0;
+	margin: 0;
+	font-size: 20px;
+	color: #ffffff;
+	font-weight: 400;
+}
+
+
+.AddOrder-padding .Purchase_box1 h2 {
+	padding: 0 0 5px 0;
+	margin: 0;
+	font-size: 20px;
+	color: #ffffff;
+	font-weight: 400;
+}
+
+.Purchase_box2 strong{
+  font-weight: 400;
+}
+
+
+.AddOrder-padding .sc-ion-buttons-md-s ion-button:not(.button-round) {
+	font-size: 20px;
+  color: #ffffff;
+}
+
+.AddOrder-padding .Purchase_box5 {
+	background: #97ba6d;
+}
+
+.Purchase_box9{
+  padding: 5px;
+  margin: 0 auto;
 }
