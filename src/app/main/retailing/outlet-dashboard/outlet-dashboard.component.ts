@@ -58,7 +58,7 @@ export class OutletDashboardComponent  {
       console.log();
       const outletActivity = JSON.parse(localStorage.getItem('outletActivity') || '');
       if(outletActivity === ''){
-        this.saveLogAndActivity();
+        // this.saveLogAndActivity();
       }
       loading.dismiss()
     })

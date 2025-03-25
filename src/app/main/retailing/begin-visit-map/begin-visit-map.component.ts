@@ -14,11 +14,13 @@ import { AlertController, LoadingController } from '@ionic/angular';
 import { ActivatedRoute, NavigationExtras, Router } from '@angular/router';
 import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions/ngx';
 import { AttendanceService } from '../../attendance/service/attendance.service';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-begin-visit-map',
   templateUrl: './begin-visit-map.component.html',
   styleUrls: ['./begin-visit-map.component.scss'],
+  providers:[DatePipe]
 })
 export class BeginVisitMapComponent {
   coordinates: any;
@@ -42,7 +44,8 @@ export class BeginVisitMapComponent {
     private router: Router,
     private alertController: AlertController,
     private androidPermissions: AndroidPermissions,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
+    private datePipe: DatePipe
   ) {
     // this.fetchOutlets();
     this.outlet = JSON.parse(localStorage.getItem('outlet') || '');
@@ -405,6 +408,7 @@ export class BeginVisitMapComponent {
 
   ionViewDidEnter() {
     // this.fetchOutlets();
+    localStorage.setItem('startTimeStamp', JSON.stringify(new Date().toISOString()));
     this.checkCurrentLocation();
   }
   async requestGeoPermissions() {
