@@ -1625,3 +1625,39 @@ margin: 0;
   padding: 5px;
   margin: 0 auto;
 }
+.BeatChangeRequest h4{
+  font-size: 15px;
+  padding: 0;
+  margin: 0;
+  color: #adabab;
+}
+
+.BeatChangeRequest p{
+  font-size: 14px;
+  padding: 0;
+  margin: 0;
+  color: #302544;
+}
+
+.BeatChangeRequest p>.md {
+  margin: 0;
+
+}
+
+
+.BeatChangeRequest .card-section {
+	margin: 10px auto;
+	padding: 10px;
+  position: relative;
+}
+
+
+.BeatChangeRequest .card-section .action-icon {
+	margin: 0 auto;
+	padding: 0;
+	position: absolute;
+	top: 5px;
+	right: 10px;
+	font-size: 25px;
+	color: #3643ff;
+}
