@@ -151,7 +151,7 @@
   <div class="ion-container BeatChangeRequest">
     <div class="card-section" *ngFor="let item of dataReqList">
       <div class="action-icon">
-        <ion-icon name="information-circle-outline" (click)="onIconClick(item)">
+        <ion-icon name="information-circle-outline"  (click)="onIconClick(item)">
         </ion-icon>
       </div>
       <ion-row>
@@ -172,14 +172,14 @@
         <ion-col>
           <h4>Status</h4>
           <p>
-            <ion-chip color="success"> {{ item.status }}</ion-chip>
-          </p>
-          <!-- <p>
-            <ion-chip color="warning"> {{ item.status }}</ion-chip>
+            <ion-chip *ngIf="item.status === 'Approved'" color="success"> {{ item.status }}</ion-chip>
           </p>
           <p>
-            <ion-chip color="danger"> {{ item.status }}</ion-chip>
-          </p> -->
+            <ion-chip *ngIf="item.status === 'Approval Pending'" color="warning"> {{ item.status }}</ion-chip>
+          </p>
+          <p>
+            <ion-chip *ngIf="item.status === 'Rejected'" color="danger"> {{ item.status }}</ion-chip>
+          </p>
         </ion-col>
       </ion-row>
     </div>
@@ -194,16 +194,6 @@
     <ng-template>
       <ion-content class="ion-padding">
         <div class="ion-margin-top">
-          <!-- <ion-row>
-            <p> Create Beat</p>
-              <ion-input
-                fill="outline"
-                placeholder="Enter Beat Name"
-              ></ion-input>
-            </ion-row>
-            <ion-row class="ion-justify-content-end">
-              <ion-button shape="round" class="ion-margin-top" >Add</ion-button>
-            </ion-row> -->
           <ion-row class="form-container">
             <ion-col size="12">
               <form [formGroup]="beatForm">
@@ -262,8 +252,3 @@
     </ng-template>
   </ion-modal>
 </ion-content>
-
-<!-- Fixed Submit Button at the Bottom -->
-<!-- <ion-footer >
-  <ion-button expand="block" (click)="changeBeat()">Submit</ion-button>
-</ion-footer> -->

@@ -23,6 +23,7 @@ export class ChangeBeatComponent{
   dataReqList : any =[]
 
 
+
   constructor(  private retailingService: RetailingService,private fb: FormBuilder,private alertController: AlertController,private router: Router,
      private loadingController: LoadingController,private modalControll: ModalController,
   ) {
@@ -171,5 +172,5 @@ export class ChangeBeatComponent{
   }
   onIconClick(item: any) {
     console.log("Icon clicked for:", item);
-}
+  }
 }
