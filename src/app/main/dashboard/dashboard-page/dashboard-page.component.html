@@ -18,10 +18,9 @@
 
 <ion-content [fullscreen]="true" fullscreen class="Dashboard-body">
   <div class="Dashboard_tex">
-    <h1>
-      Welcome! <br />{{ greeting }},<br />
-      <span> {{ soName }}</span>
-    </h1>
+    <h1>Welcome!</h1>
+    <h1>{{ greeting }},</h1>
+    <h2>{{ soName }}</h2>
     <p>{{ time | async | date : "dd, MMM-yy hh:mm:ss a" }}</p>
   </div>
 
