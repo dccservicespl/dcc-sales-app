@@ -29,7 +29,10 @@ export class ChangeBeatComponent{
   ) {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
     this.planDetails = JSON.parse(localStorage.getItem('tourPlanDtlId') || '');
-    this.extractedPlanDetail = this.planDetails.planDetails.split('-')[0].trim();
+    // this.extractedPlanDetail = this.planDetails.planDetails.split('-')[0].trim() || '';
+    this.extractedPlanDetail = this.planDetails?.planDetails
+      ? this.planDetails.planDetails.split('-')[0].trim()
+      : '';
     this.beatForm = this.fb.group({
       planBeat: [{ value: this.planDetails?.planDetails?.split('-')[0].trim(), disabled: true }],
       updatedBeat: ['',Validators.required],
