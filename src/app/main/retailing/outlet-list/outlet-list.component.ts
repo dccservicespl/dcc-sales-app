@@ -58,6 +58,7 @@ export class OutletListComponent {
     this.beatId = this.activateRoute.snapshot.params['beatId'];
     console.log("beatid and xone id--->",this.beatId, this.userDetails?.zoneId);
     this.loaded = false;
+    this.segmentsList = [];
     const response = this.retailingService
       .fetchOutletList(this.beatId, this.userDetails?.zoneId)
       ?.pipe(
@@ -69,19 +70,40 @@ export class OutletListComponent {
             if(this.outletListTotal?.length === 0)
               this.noDataFound =  true
             
-            
-            
           } else {
             this.outletList = [];
             this.loaded = false;
           }
+
+          return res?.data;
         }),
         map((res:any)=> {
           this.segmentsList = [...new Set(this.segmentsList)];
           console.log(this.segmentsList);
+          return res;
         }),
         map((res:any)=> {
-          this.segmentChangedDefault('Not Visited');
+          // this.segmentChangedDefault('Not Visited');
+          console.log(res);
+          
+          const soOutletvisitTypes: string[] = res.map((elem:any) => elem?.soOutletvisitType);
+          // if(soOutletvisitTypes?.length === 1){
+          //   this.segmentChangedDefault(soOutletvisitTypes[0]);
+          // }else if(soOutletvisitTypes?.length === 0){
+          //   this.segmentChangedDefault('Not Visited');
+          // }
+          // this.loaded = true;
+          return soOutletvisitTypes;
+        }),
+        map((res:any)=> {
+          console.log(res);
+          
+          this.segmentChangedDefault(res[0]);
+          // if(res?.length === 1){
+          //   this.segmentChangedDefault(res[0]);
+          // }else{
+          //   this.segmentChangedDefault('Not Visited');
+          // }
           this.loaded = true;
         }),
         catchError((err: any) => {
@@ -102,6 +124,8 @@ export class OutletListComponent {
   }
 
   segmentChangedDefault(event:any){
+    console.log(event);
+    
     this.outletList = this.outletListTotal.filter((element:any)=>{
        return element?.soOutletvisitType === event
     })

@@ -25,7 +25,7 @@
 
 
 
-<ion-segment (ionChange)="segmentChanged($event)"  value="Not Visited" [scrollable]="true">
+<ion-segment (ionChange)="segmentChanged($event)"  [value]="outletListTotal[0]?.soOutletvisitType" [scrollable]="true">
   <ion-segment-button *ngFor="let data of segmentsList" [value]="data">
     <ion-label>{{data}}</ion-label>
   </ion-segment-button>

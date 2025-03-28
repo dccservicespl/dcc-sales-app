@@ -14,6 +14,7 @@ export class NoOrderResonComponent {
   existingOutletActivity: any;
   beatId: any;
   outletId: any;
+  userDtl: any;
   constructor(private retailingService: RetailingService, private router: Router,
     private toastController: ToastController, private alertController: AlertController,
     private platform: Platform
@@ -23,6 +24,7 @@ export class NoOrderResonComponent {
     console.log('this.existingOutletActivity-->> ', this.existingOutletActivity);
     this.outletId = JSON.parse(localStorage.getItem('outlet') || '');
     this.beatId = JSON.parse(localStorage.getItem('beatId') || '');
+    this.userDtl = JSON.parse(localStorage.getItem('userDetails') || '');
 
     this.platform.backButton.subscribeWithPriority(10, () => {
       this.goToBackPage();
@@ -106,21 +108,40 @@ export class NoOrderResonComponent {
     }
   }
 
+  
+
+
+  startTimeActivity = JSON.parse(localStorage.getItem('startTimeStamp') || ''); 
+  outlet1 = JSON.parse(localStorage.getItem('outlet') || '');
   saveActivity(reason:any){
-    const payload = this.existingOutletActivity;
-    payload.systemRemarks = 'No Order Reasson: ' + this.rootreasonName + ' --> ' + reason?.noOrderReason;
-    payload.endTimeDate = new Date().toISOString();
-    payload.dailyActivityId = {"id": 11},
-    payload.noOrderReasonId = {"id": reason?.id}
-    if(payload){
-      this.retailingService.saveSoActivity(payload).subscribe((res:any)=> {
+    const tourPlanDtlId:any = localStorage.getItem('tourPlanDtlId');
+
+    const payloadFinal = {
+    systemRemarks : 'No Order Reasson: ' + this.rootreasonName + ' --> ' + reason?.noOrderReason,
+    activityDate: new Date().toISOString(),
+    startTimeDate : this.startTimeActivity,
+    endTimeDate : new Date().toISOString(),
+    dailyActivityId: {id: 6},
+    tourPlanDtlId : (tourPlanDtlId !== '' || tourPlanDtlId !== null) ? { id: +tourPlanDtlId } : null,
+    soId: {
+        id: this.userDtl?.userId
+    },
+    beatId: this.beatId,
+    outletId: this.outlet1?.id
+    }
+    // }
+    console.log('payload', payloadFinal);
+    
+    // payload.dailyActivityId = {"id": this.routerState['orderType'] === 'Physical Visit' ? 1 : 7}
+    // return
+    if(payloadFinal){
+      this.retailingService.saveSoActivity(payloadFinal).subscribe((res:any)=> {
         if(res.status === 200){
           console.log(res?.data);
           localStorage.setItem('outletActivity','');
-          this.presentToast(
-            `No Order Entry saved successfully.`
-          );
-          this.router.navigate(['/main/retailing/outlet-list',this.beatId])
+          localStorage.removeItem('startTimeStamp');
+          this.router.navigate(['/main/retailing/outlet-dashboard',this.outlet1?.id]);
+          this.presentToast('No reason record saved successfully.')
         }
       }),
       (err:any) => {
@@ -129,6 +150,7 @@ export class NoOrderResonComponent {
       }
     }
   }
+
 
   toggleShowReason(){
     if(this.showSubReason)
