@@ -48,12 +48,25 @@ export class AuthenticationService {
   fetchJwt() {
     return localStorage.getItem('accessToken')?.toString();
   }
+  fetchUserId(){
+    let userDetailsString: any = localStorage.getItem('userDetails');
+    if (userDetailsString) {
+      try {
+        const userDetails = JSON.parse(userDetailsString);
+        return userDetails?.userId ?? null; // return userId if exists, otherwise null
+      } catch (error) {
+        console.error('Error parsing userDetails from localStorage:', error);
+        return null;
+      }
+
+  }
+}
 
   checkToken() {
-    let userDetails: any = localStorage.getItem('userDetails'); 
+    let userDetails: any = localStorage.getItem('userDetails');
 
     if (userDetails !== null) {
-      userDetails = JSON.parse(userDetails); 
+      userDetails = JSON.parse(userDetails);
       // JSON.parse(localStorage?.getItem('userDetails') || '')
       this.fetchUesrById(userDetails?.userId).subscribe({
         next: (res: any) => {

@@ -1,16 +1,20 @@
 
 import { CommonModule } from '@angular/common';
-import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
-
 import { IonicModule } from '@ionic/angular';
+import { BeatChangeRequestComponent } from './beat-change-request/beat-change-request.component';
+import { BeatChangeRoutingModule } from './beatchange-routing.module';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { NgModule } from '@angular/core';
 
 
 @NgModule({
-  declarations: [],
+  declarations: [BeatChangeRequestComponent],
   imports: [
     CommonModule,
-    IonicModule
+    IonicModule,
+    BeatChangeRoutingModule,
+    FormsModule,
+    ReactiveFormsModule,
   ],
-  schemas: [ CUSTOM_ELEMENTS_SCHEMA ]
 })
 export class BeatChangeModule { }
