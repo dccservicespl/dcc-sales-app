@@ -7,7 +7,7 @@ import { HttpService } from 'src/app/shared/service/http.service';
   providedIn: 'root'
 })
 export class RetailingService {
-  
+
 
   constructor(private httpService: HttpService, private client: HttpClient) { }
 
@@ -21,7 +21,7 @@ export class RetailingService {
   savePurchase(payload:any): Observable<Object> | undefined {
     return this.httpService.post('/stock/save', payload)
   }
-  
+
   fetchProductList(): Observable<Object> | undefined {
       return this.httpService.get('/product/getproduct')
     }
@@ -42,11 +42,11 @@ export class RetailingService {
 
   fetchNoReasonCategory(id:any):Observable<Object> | undefined {
     return this.httpService.get(`/api/so/fetchNoOrderReasonList?parent=${id}`);
-  } 
+  }
 
   fetchTourPlanDtlByDate(soId:any, ipDate:any):Observable<Object> {
     return this.httpService.get(`/so/tourplan/fetchTourPlanDtlByDate?soId=${soId}&ipDate=${ipDate}`);
-  } 
+  }
 
   // fetchOutletDetails(outletId: any):Observable<Object> {
   //   return this.httpService.get(`/so/fetchOutletDetails?outletId=${outletId}`);
@@ -68,7 +68,14 @@ export class RetailingService {
     return this.httpService.get(`/so/activity/getOutletDetails?soId=${payload?.soId}&outletId=${payload?.outletId}&beatId=${payload?.beatId}&monYr=${payload?.monYr}`);
   }
 
-  
+  changeBeatReq(payload: any) :  Observable<Object>{
+    return this.httpService.post(`/so/beat/beatChangeReq`,payload);
+  }
+  fetchBeactChangeReqList(id : any):Observable<Object> | undefined {
+    return this.httpService.get(`/so/beat/getReqBySoId/${id}`);
+  }
+
+
 
 
 }
