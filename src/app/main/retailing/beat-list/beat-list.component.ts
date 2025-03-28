@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { RetailingService } from '../service/retailing.service';
 import { catchError, map, throwError } from 'rxjs';
-import { AlertController, ModalController, ToastController } from '@ionic/angular';
+import { AlertController, ModalController, Platform, ToastController } from '@ionic/angular';
 import { DatePipe } from '@angular/common';
 
 @Component({
@@ -21,10 +21,15 @@ export class BeatListComponent {
     private toastController: ToastController,
     private datePipe: DatePipe,
     private router: Router,
-    private alertController: AlertController
+    private alertController: AlertController,
+    private platform: Platform
   ) {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
     this.checkTodaysTourPlan()?.subscribe({});
+
+    this.platform.backButton.subscribeWithPriority(10, () => {
+      this.goToBackPage();
+    });
   }
 
   loaded = false;
@@ -162,6 +167,31 @@ export class BeatListComponent {
     )
 
     return response$;
+  }
+
+  async goToBackPage(){
+    this.alertController.create({
+      // header: 'Store Check-Out',
+      // subHeader: 'Enter information requested',
+      message: 'Are you sure you want to Exit?',
+      buttons: [
+        {
+          text: 'Cancel',
+          handler: (data: any) => {
+            console.log('Canceled', data);
+          }
+        },
+        {
+          text: 'Ok',
+          handler: async (data: any) => {
+            // this.saveActivity();
+            this.router.navigate(['/main'])
+          }
+        }
+      ]
+    }).then((res:any) => {
+      res.present();
+    });
   }
 
   async presentToast(msg: any) {

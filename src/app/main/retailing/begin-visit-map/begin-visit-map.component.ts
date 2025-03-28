@@ -10,7 +10,7 @@ import { Geolocation } from '@capacitor/geolocation';
 import { GoogleMap } from '@capacitor/google-maps';
 import { GOOGLE_API_KEY } from 'src/app/shared/constants/constants';
 import { RefreshService } from 'src/app/shared/service/refresh.service';
-import { AlertController, LoadingController } from '@ionic/angular';
+import { AlertController, LoadingController, Platform } from '@ionic/angular';
 import { ActivatedRoute, NavigationExtras, Router } from '@angular/router';
 import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions/ngx';
 import { AttendanceService } from '../../attendance/service/attendance.service';
@@ -52,7 +52,8 @@ export class BeginVisitMapComponent {
     private alertController: AlertController,
     private androidPermissions: AndroidPermissions,
     private activatedRoute: ActivatedRoute,
-    private datePipe: DatePipe
+    private datePipe: DatePipe,
+    private platform: Platform
   ) {
     // this.fetchOutlets();
     
@@ -60,6 +61,10 @@ export class BeginVisitMapComponent {
     this.outlet1 = JSON.parse(localStorage.getItem('outlet') || '');
     this.beatId = JSON.parse(localStorage.getItem('beatId') || '');
     this.outlet = JSON.parse(localStorage.getItem('outlet') || '');
+
+    this.platform.backButton.subscribeWithPriority(10, () => {
+      this.goToBackPage();
+    });
   }
 
   outletsArr: any;

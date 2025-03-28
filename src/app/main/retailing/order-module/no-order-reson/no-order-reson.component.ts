@@ -20,8 +20,8 @@ export class NoOrderResonComponent {
     private platform: Platform
   ) {
     this.noResonSubCategory(0);
-    this.existingOutletActivity = JSON.parse(localStorage.getItem('outletActivity') || '');
-    console.log('this.existingOutletActivity-->> ', this.existingOutletActivity);
+    // this.existingOutletActivity = JSON.parse(localStorage.getItem('outletActivity') || '');
+    // console.log('this.existingOutletActivity-->> ', this.existingOutletActivity);
     this.outletId = JSON.parse(localStorage.getItem('outlet') || '');
     this.beatId = JSON.parse(localStorage.getItem('beatId') || '');
     this.userDtl = JSON.parse(localStorage.getItem('userDetails') || '');
@@ -130,7 +130,7 @@ export class NoOrderResonComponent {
     outletId: this.outlet1?.id
     }
     // }
-    console.log('payload', payloadFinal);
+    console.log('reason', reason);
     
     // payload.dailyActivityId = {"id": this.routerState['orderType'] === 'Physical Visit' ? 1 : 7}
     // return
@@ -142,6 +142,7 @@ export class NoOrderResonComponent {
           localStorage.removeItem('startTimeStamp');
           this.router.navigate(['/main/retailing/outlet-dashboard',this.outlet1?.id]);
           this.presentToast('No reason record saved successfully.')
+          // main/retailing/outlet/add-outlet
         }
       }),
       (err:any) => {

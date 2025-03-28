@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { ActivatedRoute, NavigationExtras, Router } from '@angular/router';
 import { RetailingService } from '../service/retailing.service';
 import { catchError, map, throwError } from 'rxjs';
-import { AlertController, ModalController, ToastController } from '@ionic/angular';
+import { AlertController, ModalController, Platform, ToastController } from '@ionic/angular';
 
 @Component({
   selector: 'app-distributor-list',
@@ -21,11 +21,16 @@ export class DistributorListComponent   {
     private modalControll : ModalController,
     private toastController: ToastController,
     private alertController: AlertController,
+        private platform: Platform
   ) {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
     this.routerState = this.route.getCurrentNavigation()?.extras.state;
     this.outlet = JSON.parse(localStorage.getItem('outlet') || '');
     console.log('routerState-->> ', this.routerState);
+
+    this.platform.backButton.subscribeWithPriority(10, () => {
+      this.goToBackPage();
+    });
   }
   
 
