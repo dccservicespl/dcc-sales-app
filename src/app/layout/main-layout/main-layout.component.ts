@@ -23,7 +23,7 @@ export class MainLayoutComponent {
     },
     {
       title: 'Change Beat',
-      url: '/main/tourplan/change-beat',
+      url: '/main/beat-change/',
       icon: 'bookmark',
       image: 'bookmarks-outline.svg',
     },
