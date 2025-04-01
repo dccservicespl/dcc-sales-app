@@ -220,6 +220,7 @@ export class OutletDashboardComponent  {
 
   byCallOrder(){
     // [routerLink]="['/main/retailing/outlet-dashboard/distributor-list']"
+    localStorage.setItem('startTimeStamp', JSON.stringify(new Date().toISOString()));
     const payload = {
       outletdistance: "",
       orderType: 'Phone Call'
