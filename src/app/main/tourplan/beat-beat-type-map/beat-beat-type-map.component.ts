@@ -196,7 +196,7 @@ populateBeats() {
         id: beat.soId?.userId,
       },
       beatId: {
-        id: beat.beatId?.beatId,
+        id: beat.beatId?.id,
       },
       beatTypeId: {
         id: beat.beatTypeId
