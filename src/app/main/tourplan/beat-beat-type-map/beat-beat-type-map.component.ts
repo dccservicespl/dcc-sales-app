@@ -35,7 +35,7 @@ export class BeatBeatTypeMapComponent implements OnInit  {
         this.populateBeats();
       });
     });
-    
+
     // this.callBeatList();
   }
 
@@ -89,7 +89,7 @@ populateBeats() {
       console.warn('No beats available for the SO');
       return;
     }
-    
+
     this.beats.clear();
     this.beatList.forEach((beat) => {
       console.log("Processing beat--->", beat);
@@ -156,7 +156,7 @@ populateBeats() {
   fetchBeatTypeMstBySoId() {
     return this.tourplanService.fetchActiveBeatMappingListSO(this.userDetails?.userId)?.pipe(
       map((res:any)=> {
-        console.log(res);
+        console.log("fetchBeatTypeMstBySoId",res);
         // this.beatTypeArr = res?.data;
         // this.populateBeats();
         // console.log(this.beatTypeArr);
@@ -168,21 +168,21 @@ populateBeats() {
 }
   patchBeatTypeForm(beatTypeMstDtl: any) {
     // this.beats
-    console.log(this.beats.length);
+    console.log("beats--->",this.beats);
     for (let index = 0; index < this.beats.length; index++) {
       beatTypeMstDtl.forEach((element:any) => {
         // console.log(element?.beatId?.id, this.beats?.at(index).get('beatId')?.value.beatId);
         // console.log(this.beats?.at(index).get('beatId')?.value?.beatId === element?.beatId?.id);
-        
-        if(this.beats?.at(index).get('beatId')?.value?.beatId === element?.beatId?.id){
-          console.log(element?.beatTypeId);
-          
+
+        if(this.beats?.at(index).get('beatId')?.value?.id === element?.beatId?.id){
+          console.log("beat Type---->",element?.beatTypeId);
+
           this.beats.at(index).patchValue({
             beatTypeId: element?.beatTypeId?.id,
             beatTypeName: element?.beatTypeId?.beatType
-            
+
           })
-        } 
+        }
       });
     }
   }
