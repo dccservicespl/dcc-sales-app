@@ -4,6 +4,7 @@ import { AlertController, AnimationController, LoadingController, Platform } fro
 import { map } from 'rxjs';
 import { RetailingService } from '../service/retailing.service';
 import { DatePipe } from '@angular/common';
+import { HttpService } from 'src/app/shared/service/http.service';
 
 @Component({
   selector: 'app-outlet-dashboard',
@@ -21,7 +22,7 @@ export class OutletDashboardComponent  {
   outletDtl: any;
   totalOfLastFiveOrders = 0;
   outletImglink:any
-
+  outletImg:any='';
   constructor(private route : Router,
     private activatedRoute : ActivatedRoute,
     private retailingService: RetailingService,
@@ -29,13 +30,15 @@ export class OutletDashboardComponent  {
     private datePipe: DatePipe,
     private alertController: AlertController,
     private animationCtrl: AnimationController,
-    private platform: Platform
+    private platform: Platform,
+    private httpService: HttpService
   ) { 
     this.outlet = JSON.parse(localStorage.getItem('outlet') || '');
     this.beatId = JSON.parse(localStorage.getItem('beatId') || '');
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
     this.hardWareBackPress();
-  }
+    localStorage.setItem('startTimeStamp','');
+     }
 
 
   ionViewDidEnter(){
@@ -56,14 +59,14 @@ export class OutletDashboardComponent  {
     }).then((loading:any) => {
       loading.present();
       console.log();
-      const outletActivity = JSON.parse(localStorage.getItem('outletActivity') || '');
-      if(outletActivity === ''){
-        this.saveLogAndActivity();
-      }
+      // const outletActivity = JSON.parse(localStorage?.getItem('outletActivity') || '');
+      // if(outletActivity === ''){
+      //   // this.saveLogAndActivity();
+      // }
       loading.dismiss()
     })
     
-    
+  
   }
   checkTodaysAttendance(data:any) {
     if(data?.date === this.datePipe.transform(new Date(), 'YYYY-MM-dd')){
@@ -95,7 +98,7 @@ export class OutletDashboardComponent  {
       this.retailingService.saveSoActivity(payload).subscribe((res:any)=> {
         if(res.status === 200){
           console.log(res?.data);
-          localStorage.setItem('outletActivity',JSON.stringify(res?.data));
+          // localStorage.setItem('outletActivity',JSON.stringify(res?.data));
         }
       }),
       (err:any) => {
@@ -118,6 +121,10 @@ export class OutletDashboardComponent  {
         if(res.status === 200){
           console.log(res?.data);
           this.outletDtl = res?.data;
+          // console.log(this.outlet?.outlet_image.split('outlet\\')[1]);
+    
+          this.outletImg = this.httpService.baseUrl + `/master/showMedia?imageName=${res?.data?.outlet_image.split('outlet/')[1]}&formType=OUTLET`;
+ 
           if(res?.data?.last_5_orders?.length > 0){
             this.totalOfLastFiveOrders = res?.data?.last_5_orders.map((a:any) => +a?.totalAmountOfItem).reduce(function(a:any, b:any)
             {
@@ -172,7 +179,7 @@ export class OutletDashboardComponent  {
         {
           text: 'Ok',
           handler:() => {
-            localStorage.setItem('outletActivity',JSON.stringify(""));
+            // localStorage.setItem('outletActivity',JSON.stringify(""));
             this.route.navigate(['/main/retailing/outlet-list', this.beatId]);
           }
         }
@@ -226,6 +233,12 @@ export class OutletDashboardComponent  {
     
     // setTimeout(() => {
       this.route.navigate(['/main/retailing/distributor-list'], navigationExtras);
+  }
+
+  getImgUri(){
+    console.log(this.outlet?.outlet_image);
+
+    // return this.httpService.baseUrl + `/master/showMedia?imageName=${this.outlet?.outlet_image.split('outlet\\')[0]}&formType=OUTLET`;
   }
   
 }

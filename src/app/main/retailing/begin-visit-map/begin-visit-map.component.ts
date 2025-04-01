@@ -10,15 +10,18 @@ import { Geolocation } from '@capacitor/geolocation';
 import { GoogleMap } from '@capacitor/google-maps';
 import { GOOGLE_API_KEY } from 'src/app/shared/constants/constants';
 import { RefreshService } from 'src/app/shared/service/refresh.service';
-import { AlertController, LoadingController } from '@ionic/angular';
+import { AlertController, LoadingController, Platform } from '@ionic/angular';
 import { ActivatedRoute, NavigationExtras, Router } from '@angular/router';
 import { AndroidPermissions } from '@awesome-cordova-plugins/android-permissions/ngx';
 import { AttendanceService } from '../../attendance/service/attendance.service';
+import { DatePipe } from '@angular/common';
+import { RetailingService } from '../service/retailing.service';
 
 @Component({
   selector: 'app-begin-visit-map',
   templateUrl: './begin-visit-map.component.html',
   styleUrls: ['./begin-visit-map.component.scss'],
+  providers:[DatePipe]
 })
 export class BeginVisitMapComponent {
   coordinates: any;
@@ -35,17 +38,33 @@ export class BeginVisitMapComponent {
   locationAccuracy: any;
   outlet:any
 
+  startTimeActivity:any;
+  userDetails:any;
+  outlet1:any;
+  beatId:any;
+
   constructor(
     private attendanceService: AttendanceService,
+    private retailService: RetailingService,
     private refreshService: RefreshService,
     private loadingController: LoadingController,
     private router: Router,
     private alertController: AlertController,
     private androidPermissions: AndroidPermissions,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
+    private datePipe: DatePipe,
+    private platform: Platform
   ) {
     // this.fetchOutlets();
+    
+    this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
+    this.outlet1 = JSON.parse(localStorage.getItem('outlet') || '');
+    this.beatId = JSON.parse(localStorage.getItem('beatId') || '');
     this.outlet = JSON.parse(localStorage.getItem('outlet') || '');
+
+    this.platform.backButton.subscribeWithPriority(10, () => {
+      this.goToBackPage();
+    });
   }
 
   outletsArr: any;
@@ -405,6 +424,7 @@ export class BeginVisitMapComponent {
 
   ionViewDidEnter() {
     // this.fetchOutlets();
+    localStorage.setItem('startTimeStamp', JSON.stringify(new Date().toISOString()));
     this.checkCurrentLocation();
   }
   async requestGeoPermissions() {
@@ -502,6 +522,7 @@ export class BeginVisitMapComponent {
         {
           text: 'Ok',
           handler: async (data: any) => {
+            this.saveActivity();
             this.router.navigate(['/main/retailing/outlet-dashboard', this.outlet?.id])
           }
         }
@@ -510,4 +531,52 @@ export class BeginVisitMapComponent {
       res.present();
     });
   }
+  
+  
+  saveActivity(){
+    const tourPlanDtlId:any = localStorage.getItem('tourPlanDtlId');
+    this.startTimeActivity = JSON.parse(localStorage.getItem('startTimeStamp') || ''); 
+    const payloadFinal = {
+    systemRemarks : 'Distance from outlet is: '+ this.distance + ' m',
+    activityDate: new Date(),
+    startTimeDate : this.startTimeActivity,
+    endTimeDate : new Date().toISOString(),
+    dailyActivityId: {id: 2},
+    // soBeatTypeMapping : {
+    //   id: +tourPlanDtlId,
+    // },
+    tourPlanDtlId : (tourPlanDtlId !== '' || tourPlanDtlId !== null) ? { id: +tourPlanDtlId } : null,
+    soId: {
+        id: this.userDetails?.userId
+    },
+    beatId: this.beatId,
+    outletId: this.outlet1?.id
+    }
+    // }
+    console.log('payload', payloadFinal);
+    
+    // payload.dailyActivityId = {"id": this.routerState['orderType'] === 'Physical Visit' ? 1 : 7}
+    // return
+    if(payloadFinal){
+      this.retailService.saveSoActivity(payloadFinal).subscribe((res:any)=> {
+        if(res.status === 200){
+          console.log(res?.data);
+          localStorage.setItem('outletActivity','');
+          localStorage.removeItem('startTimeStamp');
+          // this.presentToast(
+          //   `Your order entry saved successfully.`
+          // );
+          // this.grandTotal = 0;
+          // this.totalQuantity = 0;
+          // this.productForm.reset();
+          // this.router.navigate([`main/retailing/outlet-dashboard/${this.outlet1.id}`])
+        }
+      }),
+      (err:any) => {
+        console.log(err);
+        
+      }
+    }
+  }
+
 }

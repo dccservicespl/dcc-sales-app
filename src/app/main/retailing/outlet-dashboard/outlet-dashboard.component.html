@@ -19,7 +19,7 @@
         <ion-col size="3">
           <ion-thumbnail id="open-modal-outlet">
             <ion-icon name="expand-outline" class="expand_icon"></ion-icon>
-            <img src="assets/images/0e39.jpeg" alt="" />
+            <img [src]="outletImg" alt="" />
           </ion-thumbnail>
         </ion-col>
         <ion-col size="9" >
@@ -125,7 +125,7 @@
   <ng-template>
     <ion-header>
       <ion-toolbar>
-        <ion-title>Modal</ion-title>
+        <ion-title>Outlet Image</ion-title>
         <ion-buttons slot="end">
           <ion-button (click)="modal.dismiss()">Close</ion-button>
         </ion-buttons>
@@ -134,7 +134,7 @@
     <ion-content>
       <div class="modal-body">
         <img
-        src="assets/images/0e39.jpeg"
+        src="{{this.outletImg}}"
         style="max-width:100%;cursor:pointer"
         class="modal-hover-opacity"
       /> 

@@ -45,6 +45,7 @@ export class AddOrderComponent implements OnInit {
   showNextButton: boolean = true;
   existingOutletActivity: any;
   joinWork:any
+  startTimeActivity: any
 
   constructor(
     private retailService: RetailingService,
@@ -60,6 +61,7 @@ export class AddOrderComponent implements OnInit {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
     // this.outlet = this.userDetails?.assotiateOutletList[0].outlet;
     this.currentDate = this.datePipe.transform(new Date(), 'yyyy-MM-dd');
+    this.startTimeActivity = JSON.parse(localStorage.getItem('startTimeStamp') || ''); 
 
     this.currentMonth = new Date().getMonth();
     this.outlet1 = JSON.parse(localStorage.getItem('outlet') || '');
@@ -74,8 +76,9 @@ export class AddOrderComponent implements OnInit {
     this.routerState = this.router.getCurrentNavigation()?.extras.state;
     console.log('routerState-->> ', this.routerState);
 
-    this.existingOutletActivity = JSON.parse(localStorage.getItem('outletActivity') || '');
-    console.log('this.existingOutletActivity-->> ', this.existingOutletActivity);
+    // this.existingOutletActivity = JSON.parse(localStorage.getItem('outletActivity') || 'null') || '';
+    // // JSON.parse(localStorage.getItem('outletActivity') || '');
+    // console.log('this.existingOutletActivity-->> ', this.existingOutletActivity);
     
   }
 
@@ -551,15 +554,15 @@ export class AddOrderComponent implements OnInit {
                 this.modal.dismiss();
                 loading.dismiss();
                 this.presentToast("Order Place Successfully");
-                this.router.navigate([`main/retailing/outlet-dashboard/${this.outlet1.id}`])
+                // this.router.navigate([`main/retailing/outlet-dashboard/${this.outlet1.id}`])
                 
                 setTimeout(() => {
                   this.saveActivity(res?.data?.id);
                 }, 200);
                 
-                this.productForm.reset();
-                this.grandTotal = 0;
-                this.totalQuantity = 0;
+                // this.productForm.reset();
+                // this.grandTotal = 0;
+                // this.totalQuantity = 0;
                 
               }
             },
@@ -614,44 +617,68 @@ export class AddOrderComponent implements OnInit {
 
   saveActivity(orderId:any){
     const jointWorkUserString = localStorage.getItem('jointWorkUserId');  
-    const tourPlanDtlId = localStorage.getItem('tourPlanDtlId');  
+    const tourPlanDtlId:any = localStorage.getItem('tourPlanDtlId');
+    // const userDtl:any = localStorage.getItem('userDetails');  
 
-    if (jointWorkUserString) {
-      this.joinWork = JSON.parse(jointWorkUserString);
-    } else {
-      this.joinWork = null;
-    }
+    // if (jointWorkUserString) {
+    //   this.joinWork = JSON.parse(jointWorkUserString);
+    // } else {
+    //   this.joinWork = null;
+    // }
 
-    console.log(this.existingOutletActivity);
+    // console.log(this.existingOutletActivity);
     
     // const payload = this.existingOutletActivity === '' ?  this.existingOutletActivity as object : {} as any;
-    const payload = this.existingOutletActivity === '' ? {} : { originalValue: this.existingOutletActivity };
-    (payload as any).systemRemarks = 'Distance from outlet is: '+ this.routerState['outletdistance'] + ' m';
-    (payload as any).orderId = orderId;
-    (payload as any).orderValue = this.grandTotal;
-    (payload as any).endTimeDate = new Date().toISOString();
-    if(this.joinWork !== null){
-      (payload as any).dailyActivityId = {id:this.joinWork.activityId}
+    // const payload = this.existingOutletActivity === '' ? {} : { originalValue: this.existingOutletActivity };
+    // (payload as any).systemRemarks = 'Distance from outlet is: '+ this.routerState['outletdistance'] + ' m';
+    // (payload as any).orderId = orderId;
+    // (payload as any).orderValue = this.grandTotal;
+    // (payload as any).endTimeDate = new Date().toISOString();
+    const payloadFinal = {
+    systemRemarks : 'Distance from outlet is: '+ this.routerState['outletdistance'] + ' m',
+    orderId : orderId,
+    orderValue : this.grandTotal,
+    activityDate: new Date(),
+    startTimeDate : this.startTimeActivity,
+    endTimeDate : new Date().toISOString(),
+    dailyActivityId: {id: this.routerState['orderType'] === 'Physical Visit' ? 4 : 5},
+    // soBeatTypeMapping : {
+    //   id: +tourPlanDtlId,
+    // },
+    tourPlanDtlId : (tourPlanDtlId !== '' || tourPlanDtlId !== null) ? { id: +tourPlanDtlId } : null,
+    soId: {
+        id: this.userDetails?.userId
+    },
+    beatId: this.beatId,
+    outletId: this.outlet1?.id
     }
-    else {
-      (payload as any).dailyActivityId = {"id": this.routerState['orderType'] === 'Physical Visit' ? 1 : 7}
-    }
+    // if(this.joinWork !== null){
+    //   payloadFinal.dailyActivityId = {id:this.joinWork.activityId}
+    // }
+    // else {
+    //   (payload as any).dailyActivityId = {"id": this.routerState['orderType'] === 'Physical Visit' ? 1 : 7}
+    // }
 
-    (payload as any).payload.soBeatTypeMapping = {
-      id: tourPlanDtlId,
-    }
-    console.log(payload);
+    // (payload as any).payload.soBeatTypeMapping = {
+    //   id: tourPlanDtlId,
+    // }
+    console.log('payload', payloadFinal);
     
     // payload.dailyActivityId = {"id": this.routerState['orderType'] === 'Physical Visit' ? 1 : 7}
-    if(payload){
-      this.retailService.saveSoActivity(payload).subscribe((res:any)=> {
+    // return
+    if(payloadFinal){
+      this.retailService.saveSoActivity(payloadFinal).subscribe((res:any)=> {
         if(res.status === 200){
           console.log(res?.data);
           localStorage.setItem('outletActivity','');
           this.presentToast(
             `Your order entry saved successfully.`
           );
-          this.router.navigate(['/main/retailing/outlet-list',this.beatId])
+          // this.router.navigate(['/main/retailing/outlet-list',this.beatId])
+          this.grandTotal = 0;
+          this.totalQuantity = 0;
+          this.productForm.reset();
+          this.router.navigate([`main/retailing/outlet-dashboard/${this.outlet1.id}`])
         }
       }),
       (err:any) => {
