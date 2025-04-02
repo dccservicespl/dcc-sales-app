@@ -28,7 +28,7 @@ export class MainLayoutComponent {
       image: 'bookmarks-outline.svg',
     },
     {
-      title: "Today's Activity",
+      title: "Today's Sale Summary",
       url: '/main/users/todaysActivity',
       icon: 'bookmark',
       image: 'bookmarks-outline.svg',

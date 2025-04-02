@@ -148,7 +148,7 @@
     </ion-col>
   </ion-row> -->
 
-  <div class="ion-container BeatChangeRequest">
+  <div class="ion-container BeatChangeRequest" *ngIf="!noDataFoundShow">
     <div class="card-section" *ngFor="let item of dataReqList">
       <div class="action-icon">
         <ion-icon name="information-circle-outline"  (click)="onIconClick(item)">
@@ -184,6 +184,15 @@
       </ion-row>
     </div>
   </div>
+  <div class="no-data-found" *ngIf="noDataFoundShow">
+    <ion-row>
+      <ion-col>
+        <img src="assets/images/no-data-found.png" alt="">
+        <ion-label>Data not found!</ion-label>
+
+      </ion-col>
+    </ion-row>
+  </div>
 
   <ion-modal
     trigger="open-modal"
@@ -215,7 +224,7 @@
                         formControlName="updatedBeat"
                       >
                         <ion-select-option
-                          *ngFor="let beat of beatList"
+                          *ngFor="let beat of filteredBeatList"
                           [value]="beat.id"
                         >
                           {{ beat.beatName }}
