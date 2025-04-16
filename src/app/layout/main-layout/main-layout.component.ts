@@ -14,32 +14,32 @@ import { AlertController } from '@ionic/angular';
 })
 export class MainLayoutComponent {
   appPages: any = [];
-  public appPagesArr = [
-    {
-      title: 'Tour plan',
-      url: '/main/tourplan/my-tourplan',
-      icon: 'bookmark',
-      image: 'bookmarks-outline.svg',
-    },
-    {
-      title: 'Change Beat',
-      url: '/main/beat-change/',
-      icon: 'bookmark',
-      image: 'bookmarks-outline.svg',
-    },
-    {
-      title: "Today's Sale Summary",
-      url: '/main/users/todaysActivity',
-      icon: 'bookmark',
-      image: 'bookmarks-outline.svg',
-    },
-    {
-      title: 'Timeline',
-      url: '/main/users/timeline',
-      icon: 'bookmark',
-      image: 'bookmarks-outline.svg',
-    },
-  ];
+  // public appPagesArr = [
+  //   {
+  //     title: 'Tour plan',
+  //     url: '/main/tourplan/my-tourplan',
+  //     icon: 'bookmark',
+  //     image: 'bookmarks-outline.svg',
+  //   },
+  //   {
+  //     title: 'Change Beat',
+  //     url: '/main/beat-change/',
+  //     icon: 'bookmark',
+  //     image: 'bookmarks-outline.svg',
+  //   },
+  //   {
+  //     title: "Today's Sale Summary",
+  //     url: '/main/users/todaysActivity',
+  //     icon: 'bookmark',
+  //     image: 'bookmarks-outline.svg',
+  //   },
+  //   {
+  //     title: 'Timeline',
+  //     url: '/main/users/timeline',
+  //     icon: 'bookmark',
+  //     image: 'bookmarks-outline.svg',
+  //   },
+  // ];
   userDetails: any;
   currentDate: any;
   outlet: any;
@@ -172,68 +172,68 @@ attendance:any
   }
 
 
-  updateEndDatetime(){
+  // updateEndDatetime(){
 
-    // this.startDateTime=this.activeTab.date;
-    // console.log("startDateTime",this.startDateTime);
+  //   // this.startDateTime=this.activeTab.date;
+  //   // console.log("startDateTime",this.startDateTime);
 
-    const payload:any={
-      soId:{
-        id:this.soId
-      },
-      startTimeDate:this.startDateTime
-      // startTimeDate:"2024-05-17"
-    }
-    console.log("Palyload",payload);
+  //   const payload:any={
+  //     soId:{
+  //       id:this.soId
+  //     },
+  //     startTimeDate:this.startDateTime
+  //     // startTimeDate:"2024-05-17"
+  //   }
+  //   console.log("Palyload",payload);
 
-    this.layoutService.updateEndDatetime(payload)?.subscribe({
-      next:(res:any)=>{
-        if(res.status === 200){
-          console.log("Updated Successfully");
-          this.showButton=false
-          // localStorage.setItem('attendance', JSON.stringify(null));
-          this.attendance = { date: '', attendance: false };
-          this.refreshService.setRefresh(true);
+  //   this.layoutService.updateEndDatetime(payload)?.subscribe({
+  //     next:(res:any)=>{
+  //       if(res.status === 200){
+  //         console.log("Updated Successfully");
+  //         this.showButton=false
+  //         // localStorage.setItem('attendance', JSON.stringify(null));
+  //         this.attendance = { date: '', attendance: false };
+  //         this.refreshService.setRefresh(true);
 
-        }else if(res.status === 302){
-          console.log("Date End Time Already update");
-        }
-        else{
-          console.error("Faild to update", res.status)
-        }
-      },
-      error: (err:any) => {
-        console.log(err);
-      }
-    })
-  }
+  //       }else if(res.status === 302){
+  //         console.log("Date End Time Already update");
+  //       }
+  //       else{
+  //         console.error("Faild to update", res.status)
+  //       }
+  //     },
+  //     error: (err:any) => {
+  //       console.log(err);
+  //     }
+  //   })
+  // }
 
 
 
-  dayEnd(){
-    this.updateEndDatetime();
-    this.backButtonAlert()
-  }
+  // dayEnd(){
+  //   this.updateEndDatetime();
+  //   this.backButtonAlert()
+  // }
 
-  async backButtonAlert() {
-    const alert = await this.alertController.create({
-      message: 'Thank you for Day End!',
-      buttons: [
-        {
-          text: 'Close App',
-          handler: () => {
-            this.closeApp();
-          },
-        },
-      ],
-      backdropDismiss: false
-    });
-    await alert.present();
-  }
+  // async backButtonAlert() {
+  //   const alert = await this.alertController.create({
+  //     message: 'Thank you for Day End!',
+  //     buttons: [
+  //       {
+  //         text: 'Close App',
+  //         handler: () => {
+  //           this.closeApp();
+  //         },
+  //       },
+  //     ],
+  //     backdropDismiss: false
+  //   });
+  //   await alert.present();
+  // }
 
-  closeApp() {
-    (navigator as any).app.exitApp();
-  }
+  // closeApp() {
+  //   (navigator as any).app.exitApp();
+  // }
 
 
   // ngOnDestroy() {

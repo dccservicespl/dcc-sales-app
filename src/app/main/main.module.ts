@@ -5,6 +5,7 @@ import { MainRoutingModule } from './main-routing.module';
 import { IonicModule } from '@ionic/angular';
 import { MainPage } from './main.page';
 import { ComponentsModule } from '../components/components.module';
+import { RouterModule } from '@angular/router';
 
 @NgModule({
   declarations: [MainPage],
@@ -12,7 +13,7 @@ import { ComponentsModule } from '../components/components.module';
     CommonModule,
     MainRoutingModule,
     IonicModule,
-    ComponentsModule
+    ComponentsModule,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })

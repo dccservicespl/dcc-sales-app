@@ -106,7 +106,29 @@ export class TimelineComponent  implements OnInit {
       res.present();
     });
   }
-  highlightedOutletIds: Set<number> = new Set();
+//   highlightedOutletIds: Set<number> = new Set();
+
+// processRepeatedOutlets(data: any[]) {
+//   const outletCount: { [key: number]: number } = {};
+
+//   data.forEach(item => {
+//     if (item.outletId) {
+//       outletCount[item.outletId] = (outletCount[item.outletId] || 0) + 1;
+//     }
+//   });
+
+//   for (const outletId in outletCount) {
+//     if (outletCount[outletId] > 1) {
+//       this.highlightedOutletIds.add(Number(outletId));
+//     }
+//   }
+
+//   this.timelineData = data;
+//   console.log("Highlights Ids:",this.highlightedOutletIds);
+
+
+// }
+highlightedOutletIds: number[] = [];
 
 processRepeatedOutlets(data: any[]) {
   const outletCount: { [key: number]: number } = {};
@@ -117,16 +139,19 @@ processRepeatedOutlets(data: any[]) {
     }
   });
 
+  this.highlightedOutletIds = []; // clear previous data
+
   for (const outletId in outletCount) {
     if (outletCount[outletId] > 1) {
-      this.highlightedOutletIds.add(Number(outletId));
+      const id = Number(outletId);
+      if (!this.highlightedOutletIds.includes(id)) {
+        this.highlightedOutletIds.push(id);
+      }
     }
   }
 
   this.timelineData = data;
-  console.log("Highlights Ids:",this.highlightedOutletIds);
-
-
+  console.log("Highlights Ids:", this.highlightedOutletIds);
 }
 
 

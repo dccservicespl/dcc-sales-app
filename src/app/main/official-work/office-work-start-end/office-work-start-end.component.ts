@@ -71,10 +71,10 @@ export class OfficeWorkStartEndComponent {
     console.log("Activity Id",this.activityId);
     console.log("Tour Plan Details",this.tourPlanId);
     console.log("sub reason",this.officeWorkDetail.subReason);
-    
-    
-    
-    
+
+
+
+
   }
 
   start() {
@@ -126,15 +126,15 @@ export class OfficeWorkStartEndComponent {
       // }else {
       //   payload.systemRemarks = this.officeWorkDetail.subReason
       // }
-      
+
     }
     // else{
     //   payload.systemRemarks = this.officeWorkDetail.subReason
     // }
-    
+
 
     console.log("check Payload---->",payload);
-    
+
 
     this.officialWorkService.saveOfficialActivity(payload)?.subscribe({
       next: (data:any) => {
@@ -154,10 +154,10 @@ export class OfficeWorkStartEndComponent {
       },
       error: (err:any) => {
         console.log(err);
-        
+
       }
     })
-    
+
   }
 
   async presentToast(msg: any) {
