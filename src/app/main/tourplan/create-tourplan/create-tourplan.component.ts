@@ -1,7 +1,7 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { TourService } from '../service/tour.service';
 import { debounceTime, map } from 'rxjs';
-import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { AlertController, LoadingController, ModalController, Platform, ToastController } from '@ionic/angular';
 import { Router } from '@angular/router';
@@ -40,6 +40,10 @@ export class CreateTourplanComponent implements OnInit{
   beatTypeArr: any;
   TotalDays:any;
 
+
+  minSelectableDate :any = null;
+  maxSelectableDate!: any;
+
   beatTypeMapping: { [beatId: string]: any } = {};
 
   constructor(private tourService : TourService,
@@ -55,6 +59,7 @@ export class CreateTourplanComponent implements OnInit{
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
     this.minDate = new Date();
     this.currDate = this.datePipe.transform(new Date(), 'yyyy-MM-dd');
+    this.minSelectableDate = this.datePipe.transform(new Date(), 'yyyy-MM-dd');
 
     const sixtyDaysFromToday = this.minDate.setDate(this.minDate .getDate() + 60);
     this.maxDate = new Date(sixtyDaysFromToday);
@@ -66,6 +71,7 @@ export class CreateTourplanComponent implements OnInit{
   }
 
   ionViewDidEnter(){
+
     this.displayDateInput = true;
     this.rangeDates = [];
     this.tourForm.reset();
@@ -85,21 +91,22 @@ export class CreateTourplanComponent implements OnInit{
     this.fetchBeatType()?.subscribe();
     this.fetchTotalDays();
     this.fetchBeatTypeMstBySoId().subscribe();
+    this.setMinMaxDateRange();
   //  console.log('Date Array-->> ', this.getDateArray(new Date('2024-05-07'), new Date('2024-06-05')));
 
   this.tourForm.valueChanges.pipe(debounceTime(1000)).subscribe((values:any) => {
-    this.autoSave(values);
+    // this.autoSave(values);
   });
-  
+
   }
   autoSave(valuesChangesData: any) {
-    console.log('valuesChangesData--->> ', valuesChangesData);
-    if(valuesChangesData?.soId !== null &&
-       valuesChangesData?.tourPlanDtlVo.length > 0){
-      localStorage.setItem('savedTourPlanData', JSON.stringify(valuesChangesData));
-      this.presentToast('Data drafted successfully.');
-    }
-    
+    // console.log('valuesChangesData--->> ', valuesChangesData);
+    // if(valuesChangesData?.soId !== null &&
+    //    valuesChangesData?.tourPlanDtlVo.length > 0){
+    //   localStorage.setItem('savedTourPlanData', JSON.stringify(valuesChangesData));
+    //   this.presentToast('Data drafted successfully.');
+    // }
+
   }
 
   getDateRange(event: any) {
@@ -181,8 +188,26 @@ export class CreateTourplanComponent implements OnInit{
     }
   }
 
-  minDateRangeSelectionCheck(date1:any, date:2){
+  setMinMaxDateRange() {
+    const today =  new Date();
+    const day = today.getDate();
+    const month = today.getMonth();
+    const year = today.getFullYear();
 
+    this.minSelectableDate = this.datePipe.transform(today, 'yyyy-MM-dd');
+
+
+    if (day < 25) {
+      // Allow only current month
+      const lastDayOfThisMonth = new Date(year, month + 1, 0);
+      this.maxSelectableDate = this.datePipe.transform(lastDayOfThisMonth, 'yyyy-MM-dd')!;
+    } else {
+      // Allow into next month
+      const lastDayOfNextMonth = new Date(year, month + 2, 0);
+      this.maxSelectableDate = this.datePipe.transform(lastDayOfNextMonth, 'yyyy-MM-dd')!;
+    }
+
+    console.log('Allowed date range:', this.minSelectableDate, 'to', this.maxSelectableDate);
   }
 
   createTourForm() {
@@ -222,7 +247,7 @@ export class CreateTourplanComponent implements OnInit{
       beatTypeId:null,
       beatTypeNameDisplay: [''],
       soBeatTypeMapping: [''],
-      
+
     });
   }
 
@@ -547,33 +572,48 @@ export class CreateTourplanComponent implements OnInit{
 
 
     const payload = this.tourForm.value;
+  payload.planStatus = 'Approval Pending';
 
-    // payload.so.id = this.userDetails?.userId;
-    payload.planStatus = 'Approval Pending'
-    console.log(payload);
-    // lo
-    if(this.tourForm.valid){
-      this.loadingController.create({
-        message: 'Loading...'
-      }).then((loading:any) => {
-        loading.present();
-        this.tourService.saveTourPlan(payload).subscribe((res:any)=> {
+  let hasMissingActivity = false;
+
+  // Check each tourPlanDtl row
+  this.tourPlanDtlVo.controls.forEach(ctrl => {
+    const isMissing = !ctrl.get('tourPlanActivityName')?.value;
+    ctrl.patchValue({ missingActivity: isMissing }, { emitEvent: false });
+    if (isMissing) {
+      hasMissingActivity = true;
+    }
+  });
+
+  // Show toast if any missing
+  if (hasMissingActivity) {
+    this.showToast1(); // Your toast: "Please Fill up All Fields."
+    return;
+  }
+
+  if (this.tourForm.valid) {
+    this.loadingController.create({
+      message: 'Loading...'
+    }).then((loading: any) => {
+      loading.present();
+
+      this.tourService.saveTourPlan(payload).subscribe(
+        (res: any) => {
           loading.dismiss();
-          if(res.status === 200){
+          if (res.status === 200) {
             localStorage.removeItem('savedTourPlanData');
-            this.router.navigate(['main/tourplan/my-tourplan'])
+            this.router.navigate(['main/tourplan/my-tourplan']);
           }
         },
-      (error:any)=> {
-        loading.dismiss();
-        console.log(error);
-
-      })
-      })
-    }else{
-      console.log('Form Not Valid!!!');
-
-    }
+        (error: any) => {
+          loading.dismiss();
+          console.error(error);
+        }
+      );
+    });
+  } else {
+    console.log('Form Not Valid!!!');
+  }
 
   }
 
@@ -668,7 +708,7 @@ export class CreateTourplanComponent implements OnInit{
               beatTypeId: { id: type?.id },
               beatTypeNameDisplay: type?.fieldName,
               planDetails: control.get('planDetails')?.value + '-' + type.fieldName,
-          });  
+          });
       }
   });
   console.log("seelct beat type--> ", this.tourPlanDtlVo);
@@ -694,6 +734,11 @@ export class CreateTourplanComponent implements OnInit{
   patchBeatTypeForm(beatTypeDtl: any) {
 
   }
+  stringToDate(dateStr: string): Date {
+    return new Date(dateStr + 'T00:00:00');
+  }
+
+
 
 
 

@@ -24,12 +24,12 @@ export class CreateOutletComponent  implements OnInit {
     private retailingService: RetailingService,
     public navigation: NavigationService,
     private platform: Platform,
-    private alertController: AlertController) { 
+    private alertController: AlertController) {
 
       this.userDtl = JSON.parse(localStorage.getItem('userDetails') || '');
       // this.platform.backButton.subscribe(() => {
       //   console.log('Back Button Pressed!!!');
-        
+
       // });
       this.platform.backButton.subscribeWithPriority(10, () => {
         this.goToBackPage();
@@ -42,15 +42,15 @@ export class CreateOutletComponent  implements OnInit {
     this.fetchStatesArr().subscribe();
     this.fetchOutletType()?.subscribe();
     this.fetchOutletCategory()?.subscribe();
-    
-    
+
+
   }
 
   // ngOnDestroy(){
   //   //Called once, before the instance is destroyed.
   //   //Add 'implements OnDestroy' to the class.
   //   this.goToBackPage()
-    
+
   // }
   fetchStatesArr() {
     this.statesArr = [];
@@ -58,7 +58,7 @@ export class CreateOutletComponent  implements OnInit {
       map((res:any)=> {
         console.log(res);
         this.statesArr = res;
-        
+
       })
     )
   }
@@ -70,7 +70,7 @@ export class CreateOutletComponent  implements OnInit {
       map((res:any)=> {
         console.log(res);
         this.outletTypeArr = res?.data;
-        
+
       })
     )
   }
@@ -83,7 +83,7 @@ export class CreateOutletComponent  implements OnInit {
       map((res:any)=> {
         console.log(res);
         this.outletCatArr = res?.data;
-        
+
       })
     )
   }
@@ -94,7 +94,7 @@ export class CreateOutletComponent  implements OnInit {
       city: [''],
       regionName: ['', Validators.required],
       market: ['', Validators.required],
-      pin: [''],
+      pin: ['', [ Validators.minLength(6), Validators.maxLength(6)]],
       ownerFullName: ['', Validators.required],
       ownerContactNumber: ['', Validators.required,],
       ownerEmail: ['',Validators.email],
@@ -120,13 +120,13 @@ export class CreateOutletComponent  implements OnInit {
       const navigationExtras : NavigationExtras = {
         state : payload
       }
-  
+
       this.router.navigate(['main/retailing/outlet/add-outlet/outlet-location'], navigationExtras);
     }else{
        this.errStatus = true;
        this.errMsgButton = 'Please fill the required fileds!'
     }
-    
+
   }
 
   // limitInputLength(event:any){
@@ -139,31 +139,56 @@ export class CreateOutletComponent  implements OnInit {
   // limitInputLength(event: any, maxLength: number): void {
   //   const inputValue = event.target.value;
   //   const currentLength = inputValue.length;
-  
+
   //   if (currentLength >= maxLength) {
   //     event.preventDefault();
   //     return;
   //   }
-  
+
   //   if (event.target.formControlName === 'ownerContactNumber' && currentLength >= 10) {
   //     event.preventDefault();
   //     return;
   //   }
-    
+
   // }
 
-  limitInputLength(event: any, maxLength: number): void {
-    const inputValue = event.target.value;
-    const currentLength = inputValue.length;
+  // limitInputLength(event: any, maxLength: number): void {
+  //   const inputValue = event.target.value;
+  //   const currentLength = inputValue.length;
 
-    if (currentLength >= maxLength) {
-      event.preventDefault();
-    }
+  //   if (currentLength >= maxLength) {
+  //     event.preventDefault();
+  //   }
 
-    if (event.target.formControlName === 'ownerContactNumber' && currentLength >= 10) {
+  //   if (event.target.formControlName === 'ownerContactNumber' && currentLength >= 10) {
+  //     event.preventDefault();
+  //   }
+  // }
+  limitInputLength(event: KeyboardEvent, maxLength: number): void {
+    const input = event.target as HTMLInputElement;
+
+    // Prevent input if max length is reached (allow Backspace)
+    if (input.value.length >= maxLength && event.key !== 'Backspace') {
       event.preventDefault();
     }
   }
+
+  validatePinInput(event: KeyboardEvent, maxLength: number): void {
+    const input = event.target as HTMLInputElement;
+
+    // Allow only digits
+    if (!/^\d$/.test(event.key)) {
+      event.preventDefault();
+      return;
+    }
+
+    // Prevent input beyond maxlength (except backspace)
+    if (input.value.length >= maxLength && event.key !== 'Backspace') {
+      event.preventDefault();
+    }
+  }
+
+
 
   preventSpaces(event: KeyboardEvent): void {
     const inputElement = event.target as HTMLInputElement;

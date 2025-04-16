@@ -46,7 +46,7 @@ export class DraftTourPlanComponent  implements OnInit {
     private modalController: ModalController,
     private loadingController: LoadingController,
     private platform: Platform,
-    private toastController: ToastController) { 
+    private toastController: ToastController) {
       this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
     }
 
@@ -81,7 +81,7 @@ export class DraftTourPlanComponent  implements OnInit {
       if (savedData) {
          this.parsedTourplanData = JSON.parse(savedData);
         console.log('parsedData-->> ', this.parsedTourplanData);
-        
+
         // parsedData.users.forEach((user: any) => {
         //   this.usersArray.push(this.fb.group(user));
         // });
@@ -111,7 +111,7 @@ export class DraftTourPlanComponent  implements OnInit {
     console.log('planDate-->', planDate);
     console.log('color-->', color);
     console.log('planDtl--->> ', planDtl);
-    
+
     return this.fb.group({
       id: [''],
       planDate: [this.datePipe.transform(planDate, 'YYYY-MM-dd')],
@@ -194,14 +194,14 @@ export class DraftTourPlanComponent  implements OnInit {
     }
 
     this.tourForm.valueChanges.pipe(debounceTime(1000)).subscribe((values:any) => {
-      this.autoSave(values);
+      // this.autoSave(values);
     });
   }
 
   autoSave(valuesChangesData: any) {
-    console.log('valuesChangesData--->> ', valuesChangesData);
-    localStorage.setItem('savedTourPlanData', JSON.stringify(valuesChangesData));
-    this.presentToast('Data drafted successfully.');
+    // console.log('valuesChangesData--->> ', valuesChangesData);
+    // localStorage.setItem('savedTourPlanData', JSON.stringify(valuesChangesData));
+    // this.presentToast('Data drafted successfully.');
   }
 
   selectBeatName(index: any, beat: any) {
@@ -219,7 +219,7 @@ export class DraftTourPlanComponent  implements OnInit {
        (beatType ? beat?.beatId?.beatName+ '-' + beatType : beat?.beatId.beatName), // Always concatenate beat and type
       beatTypeId: {id: beat?.beatTypeId?.id} , //? { id: beatType.id } : null,,,,, Auto-patch beat type if it exists
       beatTypeNameDisplay: beatType , //? beatType.fieldName : '' Display beat type
-      soBeatTypeMapping:  {id: beat?.id} 
+      soBeatTypeMapping:  {id: beat?.id}
   });
     if (!beatType) {
         this.displayBeatTypeModal = index; // Open modal if no beat type is set
@@ -352,7 +352,7 @@ export class DraftTourPlanComponent  implements OnInit {
     return response$;
   }
 
-  
+
   fetchBeatTypeMstBySoId() {
     return this.tourService.fetchActiveBeatMappingListSO(this.userDetails?.userId)?.pipe(
       map((res:any)=> {

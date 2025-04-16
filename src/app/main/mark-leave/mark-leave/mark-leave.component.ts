@@ -25,24 +25,24 @@ tourPlanId:any;
     private datePipe:DatePipe) {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
     this.leaveActiType = [
-      
-      {id: 7,name: 'Leave', selected: true},
-      {id: 8,name: 'Holiday', selected: false},
-      {id: 9, name: 'Weekly Off', selected: false},
+
+      {id: 13,name: 'Leave', selected: true},
+      {id: 14,name: 'Holiday', selected: false},
+      {id: 15, name: 'Weekly Off', selected: false},
     ];
     this.selctedChip=2
     const tourPlanIdString = localStorage.getItem('tourPlanDtlId');
     this.tourPlanId = tourPlanIdString ? JSON.parse(tourPlanIdString) : null;
-   
+
 
     this.currDate = new Date().toISOString();
 
     console.log("CURRENT DATE FOR LEAVE",this.currDate);
-    
+
    }
    ngOnInit() {
-   
-    this.selctedChip = 7; 
+
+    this.selctedChip = 13;
     this.comment = '';
   }
 
@@ -93,10 +93,10 @@ tourPlanId:any;
         },
         error: (err:any) => {
           console.log(err);
-          
+
         }
       })
-      
+
     }
     async presentToast(msg: any) {
       const toast = await this.toastController.create({
@@ -104,17 +104,17 @@ tourPlanId:any;
         duration: 2500,
         position: 'top',
       });
-  
+
       await toast.present();
     }
-  
+
     showToast(){
       this.presentToast('Your Mark Leave Submitted Successfully.');
     }
-  
+
     showToast1(){
       this.presentToast('Please Enter Comment.');
     }
 
-    
+
   }
