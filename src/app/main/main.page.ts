@@ -23,32 +23,32 @@ export class MainPage {
   model: any = {};
 
   appPages: any = [];
-  public appPagesArr = [
-    {
-      title: 'Tour plan',
-      url: '/main/tourplan/my-tourplan',
-      icon: 'bookmark',
-      image: 'bookmarks-outline.svg',
-    },
-    {
-      title: 'Change Beat',
-      url: '/main/beat-change',
-      icon: 'bookmark',
-      image: 'bookmarks-outline.svg',
-    },
-    {
-      title: "Today's Sale Summary",
-      url: '/main/users/todaysActivity',
-      icon: 'bookmark',
-      image: 'bookmarks-outline.svg',
-    },
-    {
-      title: 'Timeline',
-      url: '/main/users/timeline',
-      icon: 'bookmark',
-      image: 'bookmarks-outline.svg',
-    },
-  ];
+  // public appPagesArr = [
+  //   {
+  //     title: 'Tour plan',
+  //     url: '/main/tourplan/my-tourplan',
+  //     icon: 'bookmark',
+  //     image: 'bookmarks-outline.svg',
+  //   },
+  //   {
+  //     title: 'Change Beat',
+  //     url: '/main/beat-change',
+  //     icon: 'bookmark',
+  //     image: 'bookmarks-outline.svg',
+  //   },
+  //   {
+  //     title: "Today's Sale Summary",
+  //     url: '/main/users/todaysActivity',
+  //     icon: 'bookmark',
+  //     image: 'bookmarks-outline.svg',
+  //   },
+  //   {
+  //     title: 'Timeline',
+  //     url: '/main/users/timeline',
+  //     icon: 'bookmark',
+  //     image: 'bookmarks-outline.svg',
+  //   },
+  // ];
   userDetails: any;
   currentDate: any;
   outlet: any;

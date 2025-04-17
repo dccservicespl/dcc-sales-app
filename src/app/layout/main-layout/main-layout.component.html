@@ -1,2 +1,46 @@
+<ion-menu contentId="main-content" type="overlay">
+  <ion-header>
+    <ion-toolbar>
+      <ion-title class="company_name">
+        Oshea <span>[ v1.0 ] </span>
+      </ion-title>
+    </ion-toolbar>
+
+  </ion-header>
+  <ion-content>
+    <ion-list id="inbox-list">
+      <div class="nav-img">
+        <ion-img [src]="imageToShow ? imageToShow : 'assets/images/user.png'" alt=""></ion-img>
+      </div>
+      <ion-list-header><h1>Rupayan</h1></ion-list-header>
+        <ion-menu-toggle auto-hide="false" *ngFor="let p of appPagesArr; let i = index">
+        <ion-item  lines="none"  [routerLink]="[p.url]"  routerLinkActive="selected"  (onClick)="goToMenuDtl(p.url)">
+          <!-- <ion-icon aria-hidden="true" slot="start" [ios]="p.icon + '-outline'" [md]="p.icon + '-sharp'"></ion-icon> -->
+          <ion-img class="nav-icon-img" src="{{'/assets/images/'+ p.image}}" alt="Oshea Logo"></ion-img>
+          <ion-label>{{ p.title }}</ion-label>
+        </ion-item>
+      </ion-menu-toggle>
+
+      <!-- <ion-menu-toggle auto-hide="false">
+        <ion-item  lines="none"  [routerLink]="['users/profile/attandance-summary']">
+          <ion-icon aria-hidden="true" slot="start" [ios]="p.icon + '-outline'" [md]="p.icon + '-sharp'"></ion-icon>
+          <ion-img class="nav-icon-img" src="{{'/assets/images/attendance-summary-icon.png'}}" alt="Oshea menu"></ion-img>
+          <ion-label>Attendance Summary</ion-label>
+        </ion-item>
+      </ion-menu-toggle> -->
+    </ion-list>
 
 
+
+  </ion-content>
+  <ion-footer class="sidebar-footer">
+    <section>
+      <ion-row>
+        <ion-col size="12">
+          <ion-button *ngIf="showButton" fill="clear" class="button5 color_box12" (click)="dayEnd()"> Day End </ion-button>
+
+        </ion-col>
+      </ion-row>
+    </section>
+  </ion-footer>
+</ion-menu>

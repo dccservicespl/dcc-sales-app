@@ -14,6 +14,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { ComponentsModule } from './components/components.module';
 import { DatePipe } from '@angular/common';
+import { MainLayoutComponent } from './layout/main-layout/main-layout.component';
 // import { NgxIonicImageViewerModule } from 'ngx-ionic-image-viewer';
 // import { CalendarModule } from 'ion2-calendar';
 
@@ -28,7 +29,7 @@ import { DatePipe } from '@angular/common';
 // })
 
 @NgModule({
-  declarations: [AppComponent],
+  declarations: [AppComponent,MainLayoutComponent],
   imports: [BrowserModule, IonicModule.forRoot(), AppRoutingModule,
     HttpClientModule, BrowserAnimationsModule
   ],
