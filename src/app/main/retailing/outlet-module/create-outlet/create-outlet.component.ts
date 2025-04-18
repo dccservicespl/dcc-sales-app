@@ -94,6 +94,7 @@ export class CreateOutletComponent  implements OnInit {
       city: [''],
       regionName: ['', Validators.required],
       market: ['', Validators.required],
+      competitor:[''],
       pin: ['', [ Validators.minLength(6), Validators.maxLength(6)]],
       ownerFullName: ['', Validators.required],
       ownerContactNumber: ['', Validators.required,],

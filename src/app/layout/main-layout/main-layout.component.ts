@@ -40,6 +40,12 @@ export class MainLayoutComponent {
       icon: 'bookmark',
       image: 'bookmarks-outline.svg',
     },
+    {
+      title: 'Share Order',
+      url: '/main/users/timeline1',
+      icon: 'bookmark',
+      image: 'bookmarks-outline.svg',
+    }
   ];
   userDetails: any;
   currentDate: any;

@@ -125,7 +125,7 @@ export class CreateTourplanComponent implements OnInit{
       );
       console.log(this.selectedMinDate, this.selectedMaxDate);
       if (this.selectedMinDate !== null && this.selectedMaxDate !== null) {
-        if (this.selectedMinDate <= this.currDate) {
+        if (this.selectedMinDate < this.currDate) {
           this.alertController
             .create({
               message: 'Tour Plan can not be create on Previous Date or Same Date',

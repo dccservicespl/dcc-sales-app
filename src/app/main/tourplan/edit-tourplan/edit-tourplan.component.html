@@ -41,7 +41,7 @@
                 <ion-col size="4">
                   <!-- {{tourplanDtl.value?.color}}
                   <div class="tourPlan_box1" [ngClass]='tourplanDtl.value?.color'>
-                  <ion-button id="{{'open-modal-edit' + i}}" expand="block"  
+                  <ion-button id="{{'open-modal-edit' + i}}" expand="block"
                    [disabled]="tourplanDtl?.planStatus === 'Approval Pending' ? true : false"
                   class="button3">{{tourPlan.value?.tourPlanActivityName}}</ion-button>
                   <div class="icon-small"><ion-icon name="chevron-down-outline"></ion-icon></div>
@@ -49,9 +49,13 @@
 
                    <!-- {{tourPlan.value?.color}} -->
 
-                   <div class="tourPlan_box1" id="{{'open-modal-edit' + i}}" expand="block" [ngClass]='tourPlan.value?.color'>
+                  <div class="tourPlan_box1" id="{{'open-modal-edit' + i}}" expand="block" [ngClass]='tourPlan.value?.color'
+                  (click)="onPlanBoxClick(i)"
+                  [class.disabled-box]="tourForm.get('planStatus')?.value === 'Approval Pending'">
                     <div class="button3"> {{tourPlan.value?.tourPlanActivityName}} </div>
-                    <div class="icon-small"><ion-icon name="chevron-down-outline"></ion-icon></div>
+                    <div class="icon-small">
+                      <ion-icon name="chevron-down-outline"></ion-icon>
+                    </div>
                   </div>
 
                     <!-- <ion-input class="button3" placeholder="Activity" formControlName="tourPlanActivityName"
@@ -90,9 +94,9 @@
                         <ion-header>
                           <ion-toolbar>
                             <ion-title>Select Beat</ion-title>
-                            <ion-buttons slot="end">
+                            <!-- <ion-buttons slot="end">
                               <ion-button (click)="modal2.dismiss()"><ion-icon name="close-outline"></ion-icon></ion-button>
-                            </ion-buttons>
+                            </ion-buttons> -->
                           </ion-toolbar>
                         </ion-header>
                         <!-- <div style="margin-left: 20px;">
@@ -163,7 +167,9 @@
                 </ion-col >
 
                 <ion-col size="8">
-                  <div class="tourPlan_box2" [ngClass]='tourPlan.value?.color'>
+                  <div class="tourPlan_box2" [ngClass]='tourPlan.value?.color'
+                  (click)="onPlanBoxClick(i)"
+                  [class.disabled-box]="tourForm.get('planStatus')?.value === 'Approval Pending'">
                    <ion-textarea placeholder="Beat / Joints User / Remarks" formControlName="planDetails" [readonly]="true"></ion-textarea>
                   </div>
                 </ion-col>
@@ -172,7 +178,7 @@
               </ion-row>
             </section>
 
-            
+
           </section>
         </div>
       </ng-container>
@@ -186,8 +192,8 @@
   <section class="footer-box-button">
   <ion-row>
     <ion-col size="12" >
-        <ion-button [disabled]="(!tourForm.valid)" fill="clear" class="button5 color_box10" (click)="submitTourPlan()">
-          {{!tourForm.valid ? 'Fill For All Days' : 'Submit'}}</ion-button>
+        <ion-button  fill="clear" class="button5 color_box1" (click)="submitTourPlan()">
+         Submit</ion-button>
     </ion-col>
   </ion-row>
 </section>
