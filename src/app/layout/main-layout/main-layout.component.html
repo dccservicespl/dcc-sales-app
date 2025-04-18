@@ -14,13 +14,11 @@
       </div>
       <ion-list-header><h1>Rupayan</h1></ion-list-header>
         <ion-menu-toggle auto-hide="false" *ngFor="let p of appPagesArr; let i = index">
-        <ion-item  lines="none"  [routerLink]="[p.url]"  routerLinkActive="selected">
+        <ion-item  lines="none"  [routerLink]="[p.url]"  routerLinkActive="selected"  (onClick)="goToMenuDtl(p.url)">
           <!-- <ion-icon aria-hidden="true" slot="start" [ios]="p.icon + '-outline'" [md]="p.icon + '-sharp'"></ion-icon> -->
           <ion-img class="nav-icon-img" src="{{'/assets/images/'+ p.image}}" alt="Oshea Logo"></ion-img>
-
           <ion-label>{{ p.title }}</ion-label>
         </ion-item>
-      
       </ion-menu-toggle>
 
       <!-- <ion-menu-toggle auto-hide="false">
@@ -34,16 +32,15 @@
 
 
 
-  </ion-content>    
+  </ion-content>
   <ion-footer class="sidebar-footer">
     <section>
       <ion-row>
         <ion-col size="12">
           <ion-button *ngIf="showButton" fill="clear" class="button5 color_box12" (click)="dayEnd()"> Day End </ion-button>
-     
+
         </ion-col>
       </ion-row>
     </section>
   </ion-footer>
-</ion-menu> 
-
+</ion-menu>

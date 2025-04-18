@@ -45,11 +45,11 @@ export class AppComponent {
       console.log('Current URL:', this.router.url);
       if (this.router.url === '/main') {
         this.backButtonAlert();
-      } 
+      }
       // else if (this.router.url === '/main/retailing/beat-list') {
       //   console.log('Are you sure go back!');
       //   this.backButton();
-      // } 
+      // }
       else {
         this.location.back();
         // navigator.app.backHistory();
@@ -103,5 +103,8 @@ export class AppComponent {
 
   closeApp() {
     (navigator as any).app.exitApp();
+  }
+  isLoggedIn(){
+    return this.authenticationService.isLoggedIn()
   }
 }

@@ -1,5 +1,5 @@
 <ion-app>
-  <app-main-layout></app-main-layout>
+  <app-main-layout *ngIf="isLoggedIn()"></app-main-layout>
   <ion-router-outlet id="main-content"></ion-router-outlet>
-    
+
 </ion-app>

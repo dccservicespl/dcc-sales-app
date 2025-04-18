@@ -42,3 +42,7 @@
     font-size: 0.9rem;
     margin-top: 0.5rem;
   }
+  .disabled-box {
+    pointer-events: none;
+    opacity: 0.6;
+  }

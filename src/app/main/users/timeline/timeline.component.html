@@ -1,169 +1,69 @@
 <ion-header class="header-section">
   <ion-toolbar class="header-section-bg">
-    <ion-buttons slot="start">
-      <ion-back-button></ion-back-button>
+
+    <ion-buttons slot="start" (click)="goToBackPage()">
+      <ion-icon name="arrow-back-outline"></ion-icon>
       <ion-title>Today's Timeline </ion-title>
     </ion-buttons>
-    <ion-text slot="end"> 
+    <ion-text slot="end">
       <!-- <ion-button class="button3"  expand="block">
         <ion-icon name="add-circle-outline"></ion-icon>&nbsp;
         Create Beat
-        </ion-button> --> 
+        </ion-button> -->
     </ion-text>
   </ion-toolbar>
 </ion-header>
 <ion-content fullscreen class="body-section">
-  <div class="ion-container" *ngIf="!noDataFoundShow">
-    <div class="timeline">
-      <div class="container left">
-        <div class="card-section">
-          <ion-grid>
-            <ion-row>
-              <ion-col *ngIf="timelineData && timelineData.length > 0">
-                <h2>Day Start</h2>
-                <p>{{ timelineData[0].activity_date | date: 'HH:mm:ss a' }}</p>
-              </ion-col>
-            </ion-row>
-          </ion-grid>
-        </div>
-      </div>
-      <div class="container left" *ngFor="let item of timelineData">
-        <!-- end_time_date if present then show all details -->
-        <div class="card-section"  *ngIf="item.end_time_date">
-          <!-- if daily_activity_sub === 'No Order' then show the no order reson part -->
-          <div *ngIf="item.daily_activity_sub==='No Order'">
-            <h2><span>{{item.daily_activity}}</span> 
-              <!-- <font> Physical </font> --> 
-              <font>{{item.daily_activity_sub}}</font> 
-              <!-- <font>Telephonic </font> --> 
-            </h2>
-            <div class="timecard">
-              <h4>{{item.outlet_name}}</h4>
-              <h5>{{item.beat_name}}</h5>
-            </div>
-            <div class="table">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Start Time</th>
-                    <th>End Time</th>
-                    <th>Total Time</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>{{item.start_time_date | date: 'HH:mm:ss a'}}</td>
-                    <td>{{item.end_time_date | date: 'HH:mm:ss a'}}</td>
-                    <td>{{item.working_hour}} Min</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="timecard">
-              <h3><b>No Order Reason:</b></h3>
-              <p>{{item.parent_no_order_reason}}</p>
-               <p>{{item.no_order_reason}}</p>
-            </div>
-
+  <ion-grid>
+    <ion-row>
+      <ion-col>
+        <div class="date_box">
+          <div class="date_box_icon">
+            <ion-input value="{{ selectedDate | date: 'dd MMM yyyy' }}"
+            [(ngModel)]="selectedDate" placeholder="Select Date" id="actdate" style="color: #423851;" >
+              <ion-icon name="calendar-outline" size="large" slot="end"></ion-icon>
+            </ion-input>
           </div>
-           <!-- if daily_activity_sub !== 'No Order' then show other details -->
-          <div *ngIf="item.daily_activity_sub!=='No Order'">
-            <h2><span>{{item.daily_activity}}</span> 
-              <font>{{item.daily_activity_sub}}</font> 
-            </h2>
-            <div class="timecard">
-              <h4>{{item.outlet_name}}</h4>
-              <h5>{{item.beat_name}}</h5>
-            </div>
-            <div class="table">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Start Time</th>
-                    <th>End Time</th>
-                    <th>Total Time</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>{{item.start_time_date | date: 'HH:mm:ss a'}}</td>
-                    <td>{{item.end_time_date | date: 'HH:mm:ss a'}}</td>
-                    <td>{{item.working_hour}} Min</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
 
-            <!-- if daily_activity not equal official Work and attendancethen only show order details -->
-            <div class="table2" *ngIf="item.daily_activity !=='Official Work' && item.daily_activity !=='Attendance' ">
+          <ion-popover trigger="actdate" class="date_box_date">
+            <ng-template>
+              <!-- [(ngModel)]="reportDate" -->
+              <ion-datetime presentation="date"  (ionChange)="changeDate($event)" [max]="currentDate"
+              [(ngModel)]="selectedDate" showDefaultButtons="true"></ion-datetime>
+            </ng-template>
+          </ion-popover>
+
+        </div>
+      </ion-col>
+    </ion-row>
+    <div class="ion-container" *ngIf="!noDataFoundShow">
+      <div class="timeline">
+        <div class="container left">
+          <div class="card-section">
+            <ion-grid>
               <ion-row>
-                <ion-col>Order Value</ion-col>
-                <ion-col> </ion-col>
-                <ion-col style="text-align: center;">Order Qty</ion-col>
+                <ion-col *ngIf="timelineData && timelineData.length > 0">
+                  <h2>Day Start</h2>
+                  <p>{{ timelineData[0].activity_date | date: 'HH:mm:ss a' }}</p>
+                </ion-col>
               </ion-row>
-              <div style="height:3px;">&nbsp; </div>
-              <ion-row>
-                <ion-col><b> ₹ {{item.order_value}}.00</b></ion-col>
-                <ion-col> </ion-col>
-                <ion-col style="text-align: center;"><b>{{item.total_no_of_item}}</b></ion-col>
-              </ion-row>
-            </div>
-
+            </ion-grid>
           </div>
         </div>
-
-        <!-- check activity if its attendance and end time is not present then show in green -->
-        <div class="card-section" *ngIf="!item.end_time_date && item.daily_activity === 'Attendance'">
-          <h2><span>{{item.daily_activity}}</span> 
-            <!-- <font> Physical </font> --> 
-            <!-- <font>{{item.daily_activity_sub}}</font>  -->
-            <!-- <font>Telephonic </font> --> 
-          </h2>
-          <div class="timecard">
-            <h4>{{item.outlet_name}}</h4>
-            <h5>{{item.beat_name}}</h5>
-          </div>
-          <div class="table">
-            <table>
-              <thead>
-                <tr>
-                  <th>Start Time</th>
-                  <th>End Time</th>
-                  <th>Total Time</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>{{item.start_time_date | date: 'HH:mm:ss a'}}</td>
-                  <td>{{item.end_time_date | date: 'HH:mm:ss a'}}</td>
-                  <td>{{item.working_hour}} Min</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-
-        </div>
-        <!-- end time not present then show in red color box -->
-        <div class="red">
-          <div class="card-section red" *ngIf="!item.end_time_date && item.daily_activity !== 'Attendance'">
-            <div *ngIf="item.daily_activity==='Leave'">
-
-              <h2><span>Switched To {{item.daily_activity}}</span> 
-                <font>{{item.daily_activity_sub}}</font> 
-              </h2>
-              <h3>
-                <span>Reason:   </span>
-                <font>{{item.user_remarks}}</font>
-              </h3>
-            </div>
-
-            <div *ngIf="item.daily_activity!=='Leave'">
-              <h2><span>Switched To {{item.daily_activity}}</span> 
-                <!-- <font>{{item.daily_activity_sub}}</font>  -->
+        <div class="container left" *ngFor="let item of timelineData">
+          <!-- end_time_date if present then show all details -->
+          <div class="card-section"  *ngIf="item.end_time_date">
+            <!-- if daily_activity_sub === 'No Order' then show the no order reson part -->
+            <div *ngIf="item.daily_activity_sub==='No Order'">
+              <h2><span>{{item.daily_activity}}</span>
+                <!-- <font> Physical </font> -->
+                <font>{{item.daily_activity_sub}}</font>
+                <!-- <font>Telephonic </font> -->
               </h2>
               <div class="timecard">
-                <h4>{{item.outlet_name}}</h4>
+                <h4 [ngClass]="{'highlight-text': highlightedOutletIds.includes(item.outletId)}">
+                  {{ item.outlet_name }}
+                </h4>
                 <h5>{{item.beat_name}}</h5>
               </div>
               <div class="table">
@@ -179,12 +79,50 @@
                     <tr>
                       <td>{{item.start_time_date | date: 'HH:mm:ss a'}}</td>
                       <td>{{item.end_time_date | date: 'HH:mm:ss a'}}</td>
-                      <td>0 Min</td>
+                      <td>{{item.working_hour}} Min</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <div class="table2" *ngIf="item.end_time_date">
+              <div class="timecard">
+                <h3><b>No Order Reason:</b></h3>
+                <p>{{item.parent_no_order_reason}}</p>
+                 <p>{{item.no_order_reason}}</p>
+              </div>
+
+            </div>
+             <!-- if daily_activity_sub !== 'No Order' then show other details -->
+            <div *ngIf="item.daily_activity_sub!=='No Order'">
+              <h2><span>{{item.daily_activity}}</span>
+                <font>{{item.daily_activity_sub}}</font>
+              </h2>
+              <div class="timecard">
+                <h4 [ngClass]="{'highlight-text': highlightedOutletIds.includes(item.outletId)}">
+                  {{ item.outlet_name }}
+                </h4>
+                <h5>{{item.beat_name}}</h5>
+              </div>
+              <div class="table">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Start Time</th>
+                      <th>End Time</th>
+                      <th>Total Time</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>{{item.start_time_date | date: 'HH:mm:ss a'}}</td>
+                      <td>{{item.end_time_date | date: 'HH:mm:ss a'}}</td>
+                      <td>{{item.working_hour}} Min</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- if daily_activity not equal official Work and attendancethen only show order details -->
+              <div class="table2" *ngIf="item.daily_activity !=='Official Work' && item.daily_activity !=='Attendance' ">
                 <ion-row>
                   <ion-col>Order Value</ion-col>
                   <ion-col> </ion-col>
@@ -192,30 +130,121 @@
                 </ion-row>
                 <div style="height:3px;">&nbsp; </div>
                 <ion-row>
-                  <ion-col><b> ₹ {{item.order_value}}</b></ion-col>
+                  <ion-col><b> ₹ {{item.order_value}}.00</b></ion-col>
                   <ion-col> </ion-col>
                   <ion-col style="text-align: center;"><b>{{item.total_no_of_item}}</b></ion-col>
                 </ion-row>
               </div>
-            
+
             </div>
-  
+          </div>
+
+          <!-- check activity if its attendance and end time is not present then show in green -->
+          <div class="card-section" *ngIf="!item.end_time_date && item.daily_activity === 'Attendance'">
+            <h2><span>{{item.daily_activity}}</span>
+              <!-- <font> Physical </font> -->
+              <!-- <font>{{item.daily_activity_sub}}</font>  -->
+              <!-- <font>Telephonic </font> -->
+            </h2>
+            <div class="timecard">
+              <h4>{{item.outlet_name}}</h4>
+              <h5>{{item.beat_name}}</h5>
+            </div>
+            <div class="table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Total Time</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>{{item.start_time_date | date: 'HH:mm:ss a'}}</td>
+                    <td>{{item.end_time_date | date: 'HH:mm:ss a'}}</td>
+                    <td>{{item.working_hour}} Min</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+
+          </div>
+          <!-- end time not present then show in red color box -->
+          <div class="red">
+            <div class="card-section red" *ngIf="!item.end_time_date && item.daily_activity !== 'Attendance'">
+              <div *ngIf="item.daily_activity==='Leave'">
+
+                <h2><span>Switched To {{item.daily_activity}}</span>
+                  <font>{{item.daily_activity_sub}}</font>
+                </h2>
+                <h3>
+                  <span>Reason:   </span>
+                  <font>{{item.user_remarks}}</font>
+                </h3>
+              </div>
+
+              <div *ngIf="item.daily_activity!=='Leave'">
+                <h2><span>Switched To {{item.daily_activity}}</span>
+                  <!-- <font>{{item.daily_activity_sub}}</font>  -->
+                </h2>
+                <div class="timecard">
+                  <h4>{{item.outlet_name}}</h4>
+                  <h5>{{item.beat_name}}</h5>
+                </div>
+                <div class="table">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+                        <th>Total Time</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>{{item.start_time_date | date: 'HH:mm:ss a'}}</td>
+                        <td>{{item.end_time_date | date: 'HH:mm:ss a'}}</td>
+                        <td>0 Min</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="table2" *ngIf="item.end_time_date">
+                  <ion-row>
+                    <ion-col>Order Value</ion-col>
+                    <ion-col> </ion-col>
+                    <ion-col style="text-align: center;">Order Qty</ion-col>
+                  </ion-row>
+                  <div style="height:3px;">&nbsp; </div>
+                  <ion-row>
+                    <ion-col><b> ₹ {{item.order_value}}</b></ion-col>
+                    <ion-col> </ion-col>
+                    <ion-col style="text-align: center;"><b>{{item.total_no_of_item}}</b></ion-col>
+                  </ion-row>
+                </div>
+
+              </div>
+
+            </div>
+
           </div>
 
         </div>
-        
       </div>
     </div>
-  </div>
-  <div class="no-data-found" *ngIf="noDataFoundShow">
-    <ion-row>
-      <ion-col>
-        <img src="assets/images/no-data-found.png" alt="">
-        <ion-label>Data not found!</ion-label>
+    <div class="no-data-found" *ngIf="noDataFoundShow">
+      <ion-row>
+        <ion-col>
+          <img src="assets/images/no-data-found.png" alt="">
+          <ion-label>Data not found!</ion-label>
 
-      </ion-col>
-    </ion-row>
-  </div>
+        </ion-col>
+      </ion-row>
+    </div>
+  </ion-grid>
 
-  
+
+
 </ion-content>

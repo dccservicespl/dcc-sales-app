@@ -93,11 +93,11 @@ export class MyTourplanComponent  {
   loadSavedData() {
     const savedData = localStorage.getItem('savedTourPlanData');
     console.log(savedData);
-    
+
     if (savedData) {
       const parsedData = JSON.parse(savedData);
       console.log('parsedData-->> ', parsedData);
-      
+
       // parsedData.users.forEach((user: any) => {
       //   this.usersArray.push(this.fb.group(user));
       // });
@@ -115,25 +115,25 @@ export class MyTourplanComponent  {
           this.tourPlanList = res?.data;
           return res?.data;
         }else{
-          
+
         }
       }
     ),
-    map((res:any)=>{
-      const savedData = localStorage.getItem('savedTourPlanData');
-      console.log('parsedData-->> ', savedData);
-      if (savedData) {
-        const parsedData = JSON.parse(savedData);
-        // console.log('parsedData-->> ', parsedData);
-        
-        // parsedData.users.forEach((user: any) => {
-        //   this.usersArray.push(this.fb.group(user));
-        // });
+    // map((res:any)=>{
+    //   const savedData = localStorage.getItem('savedTourPlanData');
+    //   console.log('parsedData-->> ', savedData);
+    //   if (savedData) {
+    //     const parsedData = JSON.parse(savedData);
+    //     // console.log('parsedData-->> ', parsedData);
 
-        this.tourPlanListDraft = parsedData;
-        this.noDataFoundShow=false;
-      }
-    }),
+    //     // parsedData.users.forEach((user: any) => {
+    //     //   this.usersArray.push(this.fb.group(user));
+    //     // });
+
+    //     this.tourPlanListDraft = parsedData;
+    //     this.noDataFoundShow=false;
+    //   }
+    // }),
     catchError((err: any) => {
       console.log(err);
       this.noDataFoundShow=true
@@ -144,7 +144,7 @@ export class MyTourplanComponent  {
       if (savedData) {
         const parsedData = JSON.parse(savedData);
         // console.log('parsedData-->> ', parsedData);
-        
+
         // parsedData.users.forEach((user: any) => {
         //   this.usersArray.push(this.fb.group(user));
         // });
@@ -175,12 +175,16 @@ export class MyTourplanComponent  {
 
   gotToCreateTourPlan(){
    // this.router.navigate(['/main/tourplan/create-tourplan'])
-   if(this.tourPlanListDraft === undefined || this.tourPlanListDraft === '' || this.tourPlanListDraft === null){
-    this.router.navigate(['/main/tourplan/beat-beatType'])
-   }else{
-    this.presentToast('Tour plan Draft Found. Please submit the record first to create a new Plan.')
+   if (this.tourPlanList?.some((plan: { planStatus: string; }) => plan.planStatus === 'Approval Pending')){
+    this.presentToast(`Approval Pending already exist.You can't create new Tour Plan.` )
    }
-   
+   else{
+    this.router.navigate(['/main/tourplan/beat-beatType'])
+   }
+  //  else{
+  //   this.presentToast('Tour plan Draft Found. Please submit the record first to create a new Plan.')
+  //  }
+
   }
 
   gotoPlanDetail(data:any){
@@ -188,7 +192,7 @@ export class MyTourplanComponent  {
   }
 
   gotoPlanDetailDraft(data:any){
-    this.router.navigate(['/main/tourplan/my-tourplan-draft'])
+    // this.router.navigate(['/main/tourplan/my-tourplan-draft'])
   }
 
   async presentToast(msg: any) {
@@ -197,11 +201,15 @@ export class MyTourplanComponent  {
       duration: 2500,
       position: 'top',
     });
-  
+
     await toast.present();
   }
-  
- 
+  // get hasPendingPlan(): boolean {
+  //   return this.tourPlanList?.some((plan: { planStatus: string; }) => plan.planStatus === 'Approval Pending');
+  // }
+
+
+
 
 
 }

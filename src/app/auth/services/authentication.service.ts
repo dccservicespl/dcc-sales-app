@@ -183,4 +183,8 @@ export class AuthenticationService {
       { withCredentials: true }
     );
   }
+  isLoggedIn(): boolean {
+    // Replace with real logic, like checking a token
+    return !!localStorage.getItem('accessToken');
+  }
 }

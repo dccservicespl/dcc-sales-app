@@ -232,27 +232,45 @@ populateBeats() {
   }
 
   onBeatTypeChange(index: number, event: any){
-  // const beatTypeId = this.beats.at(index).get('beatTypeId')?.value;
-  const selectedType = event.detail.value;
-  const beatTypeId = selectedType?.id;
-  const beatId = this.beats.at(index).get('beatId')?.value;
-  console.log("selected type--->", selectedType);
+  // // const beatTypeId = this.beats.at(index).get('beatTypeId')?.value;
+  // const selectedType = event.detail.value;
+  // const beatTypeId = selectedType
+  // const beatId = this.beats.at(index).get('beatId')?.value;
+  // console.log("selected type--->", selectedType);
 
-  console.log("Beat ID:", beatId);
-  console.log("Beat Type ID:", beatTypeId);
+  // console.log("Beat ID:", beatId);
+  // console.log("Beat Type ID:", beatTypeId);
+  // console.log("this . beats", this.beats)
 
-  this.beats.controls.forEach((control) => {
-    if (control.get('beatId')?.value?.id === beatId) {
-        control.patchValue({
-            beatTypeId: { id: beatTypeId },
-        });
-    }
+  // this.beats.controls.forEach((control) => {
+  //   if (control.get('beatId')?.value?.id === beatId) {
+  //       control.patchValue({
+  //           beatTypeId: { id: beatTypeId },
+  //       });
+  //   }
+  // });
+
+  // // this.beats.at(index).patchValue({
+  // //   beatId: { id: beatId },
+  // // })
+  //   console.log("select beat type--> ", this.beats);
+
+  const selectedId = event.detail.value;
+
+  const selectedType = this.beatTypeArr.find((type: { id: any; }) => type.id === selectedId);
+  if (!selectedType) return;
+
+  // Get the form group at the current index
+  const group = this.beats.at(index);
+
+  group.patchValue({
+    beatTypeId: selectedType.id,              // patch as number
+    beatTypeName: selectedType.beatType       // update name
   });
 
-  // this.beats.at(index).patchValue({
-  //   beatId: { id: beatId },
-  // })
-    console.log("seelct beat type--> ", this.beats);
+  console.log("Updated group:", group.value);
+
+
   }
 
   goToBackPage(){

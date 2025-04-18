@@ -8,33 +8,37 @@
     </ng-template>
   </ion-modal>
 </ion-content>
-<ion-router-outlet></ion-router-outlet>
+
+
+<div class="ion-page" id="main-content">
+  <ion-router-outlet id="main-content"></ion-router-outlet>
+</div>
 <!-- <footer class="footer-section">
 
-    <ion-tabs>  
+    <ion-tabs>
 
       <ion-fab  vertical="bottom" horizontal="center" translucent="true">
         <ion-fab-button (click)="goToDashboard()">
           <ion-icon name="home-outline"></ion-icon>
         </ion-fab-button>
       </ion-fab>
-      
+
       <ion-tab-bar slot="bottom" class="ion-no-border">
         <ion-tab-button>
           <ion-icon name="apps"></ion-icon>
         </ion-tab-button>
-    
+
         <ion-tab-button class="comments" >
           <ion-icon name="bar-chart"></ion-icon>
         </ion-tab-button>
-    
+
         <svg height="50" viewBox="0 0 100 50" width="100" xmlns="http://www.w3.org/2000/svg"><path d="M100 0v50H0V0c.543 27.153 22.72 49 50 49S99.457 27.153 99.99 0h.01z" fill="red" fill-rule="evenodd"></path></svg>
-    
+
         <ion-tab-button class="notifs" >
-            <div class="notification-no"> </div> 
-          <ion-icon name="notifications"></ion-icon>     
+            <div class="notification-no"> </div>
+          <ion-icon name="notifications"></ion-icon>
         </ion-tab-button>
-    
+
         <ion-tab-button >
           <ion-icon name="person"></ion-icon>
         </ion-tab-button>
@@ -44,11 +48,11 @@
 
   <!-- <footer class="footer-section">
     <section class="footer-box-button">
-    <ion-row>  
+    <ion-row>
       <ion-col size="12" >
           <ion-button expand="full" fill="clear" class="button5 color_box1"> Proceed </ion-button>
-          
-      </ion-col>  
+
+      </ion-col>
     </ion-row>
   </section>
   </footer> -->

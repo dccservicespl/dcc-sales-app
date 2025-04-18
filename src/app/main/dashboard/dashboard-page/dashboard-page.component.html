@@ -40,7 +40,7 @@
             <ion-item color="light">
               <ion-label
                 ><b>{{
-                  todaysTourPlan?.tourPlanActivityMstId?.tourPlanActivityName
+                  todaysTourPlan?.tourPlanActivityMstId?.tourPlanActivityName + ' - '+ (todaysTourPlan?.planDetails?.split('-')[0] || '')
                 }}</b></ion-label
               >
             </ion-item>

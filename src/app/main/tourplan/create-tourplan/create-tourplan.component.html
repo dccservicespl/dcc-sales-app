@@ -28,6 +28,9 @@
               [numberOfMonths]="2"
               [readonlyInput]="true"
               (onSelect)="getDateRange($event)"
+              [minDate]="stringToDate(minSelectableDate)"
+              [maxDate]="stringToDate(maxSelectableDate)"
+
               />
         </div>
       </ion-col>

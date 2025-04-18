@@ -22,6 +22,7 @@ userDetails:any;
   beatForm!: FormGroup;
   currentDate = new Date().toISOString().split('T')[0];
   dataReqList : any =[]
+  noDataFoundShow:boolean=false
 
 
 
@@ -111,6 +112,7 @@ userDetails:any;
         }),
         catchError((err: any) => {
           console.log(err);
+          this.noDataFoundShow=true
           loading.dismiss(); // dismiss loader when get error
           return throwError(() => err);
         })
@@ -176,5 +178,10 @@ userDetails:any;
   }
   onIconClick(item: any) {
     console.log("Icon clicked for:", item);
+  }
+  //Remove plan beat from request beat drop down option
+  get filteredBeatList() {
+    const currentBeat = this.planDetails?.planDetails?.split('-')[0].trim();
+    return this.beatList.filter((beat:any) => beat.beatName !== currentBeat);
   }
 }
