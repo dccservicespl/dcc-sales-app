@@ -18,6 +18,9 @@ export class EmptyScreenComponent implements OnInit {
     this.retry.emit(true);
   }
 
-  ngOnInit() {}
+  ngOnInit() {
+    console.log();
+    
+  }
 
 }
