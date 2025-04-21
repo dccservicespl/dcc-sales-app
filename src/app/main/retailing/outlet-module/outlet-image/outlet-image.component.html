@@ -5,7 +5,7 @@
       <ion-title>Capture Image Step 3 of 4</ion-title>
     </ion-buttons>
   </ion-toolbar>
-</ion-header> 
+</ion-header>
 
 <ion-content id="content" [fullscreen]="true" fullscreen class="body-section">
   <div class="ion-container">
@@ -15,10 +15,10 @@
       <ion-col >
       <div class="camera_box" *ngIf="selectedImage.webPath === ''" style="margin-top: 15px;">
         <div class="camera_text-box">
-          <p>Click the icon to upload your selfie.</p>
+          <p>Click the icon to upload your outlet Image.</p>
         </div>
         <br>
-        <!-- takePicture2 
+        <!-- takePicture2
         getPicture()-->
         <!-- <ion-fab-button (click)="takePicture3()"  class="camera_icon"> <ion-icon name="camera"></ion-icon> </ion-fab-button> -->
         <ion-fab-button (click)="openCamera()"  class="camera_icon"> <ion-icon name="camera"></ion-icon> </ion-fab-button>
@@ -31,13 +31,13 @@
           <ion-icon name="close-outline"></ion-icon>
         </ion-button>
       </div>
-      
+
       </ion-col>
     </ion-row>
     <!--  *ngIf="!cameraActive" -->
     <div *ngIf="selectedImage.webPath === ''"  class="cameraPreview" >
       <div *ngIf="cameraActive">
-        
+
         <ion-button (click)="captureImage()" expand="full" id="capture">
           <ion-icon name="camera" slot="icon-only"></ion-icon>
         </ion-button>
@@ -51,15 +51,15 @@
 </ion-content>
 
 <footer class="footer-section">
-   
+
   <section class="footer-box-button">
-  <ion-row>  
+  <ion-row>
     <ion-col size="12" >
-        <ion-button fill="clear" class="button5 color_box10" 
+        <ion-button fill="clear" class="button5 color_box10"
         (click)="goToPreviewPage()"
-        [disabled]="selectedImage.webPath === ''"> 
+        [disabled]="selectedImage.webPath === ''">
           {{selectedImage.webPath === '' ? 'Please capture Image' : 'Go to Next'}}</ion-button>
-    </ion-col>  
+    </ion-col>
   </ion-row>
 </section>
 

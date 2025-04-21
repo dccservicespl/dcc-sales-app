@@ -61,7 +61,7 @@ export class AddOrderComponent implements OnInit {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
     // this.outlet = this.userDetails?.assotiateOutletList[0].outlet;
     this.currentDate = this.datePipe.transform(new Date(), 'yyyy-MM-dd');
-    this.startTimeActivity = JSON.parse(localStorage.getItem('startTimeStamp') || ''); 
+    this.startTimeActivity = JSON.parse(localStorage.getItem('startTimeStamp') || '');
 
     this.currentMonth = new Date().getMonth();
     this.outlet1 = JSON.parse(localStorage.getItem('outlet') || '');
@@ -79,7 +79,7 @@ export class AddOrderComponent implements OnInit {
     // this.existingOutletActivity = JSON.parse(localStorage.getItem('outletActivity') || 'null') || '';
     // // JSON.parse(localStorage.getItem('outletActivity') || '');
     // console.log('this.existingOutletActivity-->> ', this.existingOutletActivity);
-    
+
   }
 
   message = '';
@@ -107,11 +107,11 @@ export class AddOrderComponent implements OnInit {
     this.createProductForm();
     this.addSubcategories();
     this.addProduct();
-  
+
   }
 
   ionViewDidEnter() {
-    
+
     // const purchaseEntryResponse = JSON.parse(
     //   localStorage.getItem('purchaseEntryResponse') || ''
     // );
@@ -554,16 +554,16 @@ export class AddOrderComponent implements OnInit {
                 this.modal.dismiss();
                 loading.dismiss();
                 this.presentToast("Order Place Successfully");
-                // this.router.navigate([`main/retailing/outlet-dashboard/${this.outlet1.id}`])
-                
+                this.router.navigate([`main/retailing/outlet-dashboard/${this.outlet1.id}`])
+
                 setTimeout(() => {
                   this.saveActivity(res?.data?.id);
                 }, 200);
-                
+
                 // this.productForm.reset();
                 // this.grandTotal = 0;
                 // this.totalQuantity = 0;
-                
+
               }
             },
             error: (err: any) => {
@@ -616,9 +616,9 @@ export class AddOrderComponent implements OnInit {
   }
 
   saveActivity(orderId:any){
-    const jointWorkUserString = localStorage.getItem('jointWorkUserId');  
+    const jointWorkUserString = localStorage.getItem('jointWorkUserId');
     const tourPlanDtlId:any = localStorage.getItem('tourPlanDtlId');
-    // const userDtl:any = localStorage.getItem('userDetails');  
+    // const userDtl:any = localStorage.getItem('userDetails');
 
     // if (jointWorkUserString) {
     //   this.joinWork = JSON.parse(jointWorkUserString);
@@ -627,7 +627,7 @@ export class AddOrderComponent implements OnInit {
     // }
 
     // console.log(this.existingOutletActivity);
-    
+
     // const payload = this.existingOutletActivity === '' ?  this.existingOutletActivity as object : {} as any;
     // const payload = this.existingOutletActivity === '' ? {} : { originalValue: this.existingOutletActivity };
     // (payload as any).systemRemarks = 'Distance from outlet is: '+ this.routerState['outletdistance'] + ' m';
@@ -663,7 +663,7 @@ export class AddOrderComponent implements OnInit {
     //   id: tourPlanDtlId,
     // }
     console.log('payload', payloadFinal);
-    
+
     // payload.dailyActivityId = {"id": this.routerState['orderType'] === 'Physical Visit' ? 1 : 7}
     // return
     if(payloadFinal){
@@ -683,7 +683,7 @@ export class AddOrderComponent implements OnInit {
       }),
       (err:any) => {
         console.log(err);
-        
+
       }
     }
   }
@@ -831,8 +831,8 @@ export class AddOrderComponent implements OnInit {
       // this.showNextButton = false;
       this.saveOrder();
     }
-    
-   
+
+
   }
 
 }
