@@ -160,10 +160,10 @@ export class ReviewOutletComponent  implements OnInit {
           loading.dismiss();
 
           if(res.status === 200 && res.data){
-            localStorage.setItem('outlet','');
+            localStorage.setItem('outlet', JSON.stringify(res.data));
             // this.router.navigate(['main/retailing/outlet-list', this.outletForm.value?.beat]);
             const outletId = res.data.id;  // Extract the newly saved outlet ID
-            this.router.navigate(['/main/retailing/outlet-dashboard', outletId]);
+            this.router.navigate(['/main/retailing/outlet-dashboard', res.data.id]);
           }
         },
         error: (err:any)=> {

@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { RetailingService } from '../service/retailing.service';
 import { catchError, map, throwError } from 'rxjs';
 import { OutletDetailService } from 'src/app/shared/service/outlet-detail.service';
+import { AlertController } from '@ionic/angular';
 
 @Component({
   selector: 'app-outlet-list',
@@ -15,7 +16,8 @@ export class OutletListComponent {
     private route: Router,
     private activateRoute: ActivatedRoute,
     private retailingService: RetailingService,
-    private outletDetailService: OutletDetailService
+    private outletDetailService: OutletDetailService,
+    private alertController: AlertController,
   ) {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
     this.beat=JSON.parse(localStorage.getItem('beat') || '');
@@ -135,5 +137,30 @@ export class OutletListComponent {
     this.outletList = this.outletListTotal.filter((element:any)=>{
       return element?.soOutletvisitType === event?.detail.value
     })
+  }
+
+
+  async goToBackPage(){
+    this.alertController.create({
+      // header: 'Store Check-Out',
+      // subHeader: 'Enter information requested',
+      message: 'Are you sure you want to Exit?',
+      buttons: [
+        {
+          text: 'Cancel',
+          handler: (data: any) => {
+            console.log('Canceled', data);
+          }
+        },
+        {
+          text: 'Ok',
+          handler: async (data: any) => {
+            this.route.navigate(['/main/retailing/beat-list'])
+          }
+        }
+      ]
+    }).then((res:any) => {
+      res.present();
+    });
   }
 }
