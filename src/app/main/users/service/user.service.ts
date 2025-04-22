@@ -22,5 +22,8 @@ export class UserService {
   checkPendingRequests(soId: any): Observable<Object> {
     return this.httpService.get(`/so/beat/getReqBySoId/${soId}`)
   }
+  fetchoutletList(id : any):Observable<Object> | undefined {
+    return this.httpService.get(`/api/so/outletOfSo/${id}`);
+  }
 
 }

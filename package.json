@@ -32,6 +32,7 @@
     "@capacitor/google-maps": "^5.4.1",
     "@capacitor/network": "^6.0.0",
     "@capacitor/preferences": "^6.0.0",
+    "@capacitor/share": "^7.0.1",
     "@ionic/angular": "^7.0.0",
     "ionicons": "^7.0.0",
     "moment": "^2.30.1",

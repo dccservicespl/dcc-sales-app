@@ -42,7 +42,7 @@ export class MainLayoutComponent {
     },
     {
       title: 'Share Order',
-      url: '/main/users/timeline1',
+      url: '/main/users/shareOrder',
       icon: 'bookmark',
       image: 'bookmarks-outline.svg',
     }
