@@ -38,7 +38,7 @@
     <ion-row>
       <ion-col>
         <div class="ion-Search-Products">
-          <!-- <ion-searchbar placeholder="search" [(ngModel)]="searchTerm" animated="true" 
+          <!-- <ion-searchbar placeholder="search" [(ngModel)]="searchTerm" animated="true"
           (ionInput)="setFilteredItems()"></ion-searchbar> -->
 
           <ion-list *ngIf="searchTerm !== ''">
@@ -433,6 +433,14 @@
           </ion-col>
           <ion-col>
             <p class="align-end">₹{{ grandTotal }}</p>
+          </ion-col>
+        </ion-row>
+        <ion-row class="underline-row">
+          <ion-col>
+            <p>TOTAL QUANTITY</p>
+          </ion-col>
+          <ion-col>
+            <p class="align-end">₹{{ totalQuantity }}</p>
           </ion-col>
         </ion-row>
         <ion-row class="underline-row">
