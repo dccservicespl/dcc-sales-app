@@ -34,7 +34,7 @@ export class AddAttendanceComponent implements OnInit {
     private httpService: HttpService,
     private datePipe: DatePipe,
     private router: Router,
-   
+
   ) {
     this.outlet = JSON.parse(localStorage.getItem('outlet') || '');
     this.beatId = JSON.parse(localStorage.getItem('beatId') || '');
@@ -62,7 +62,7 @@ export class AddAttendanceComponent implements OnInit {
       this.outletList=data;
       console.log("OUtlet list--->",this.outletList);
     })
-    
+
   }
 
   selectedImage: any = {
@@ -88,7 +88,7 @@ export class AddAttendanceComponent implements OnInit {
     this.formData = new FormData();
     this.formData.append('image', imageFile);
     // this.formData.append('selfie', new File([this.base64toBlob(event)], `attandanceimg.png` , { type: 'png' }));
-    this.formData.append('dailyActivityIdtr', '6');
+    this.formData.append('dailyActivityIdtr', '1');
     this.formData.append('outletId', this.outlet.id);
     this.formData.append('soIdtr', this.userDetails?.userId);
     this.formData.append('beatId', this.beatId);
@@ -130,7 +130,7 @@ export class AddAttendanceComponent implements OnInit {
             //   activity: 'Attendance',
             // };
             // localStorage.setItem('activeTab', JSON.stringify(activeTab));
-            
+
           }
         }),
         map((res: any) => {
@@ -139,7 +139,7 @@ export class AddAttendanceComponent implements OnInit {
             attendance: true
           };
           localStorage.setItem('attendance', JSON.stringify(attendance));
-          
+
         }),
         map((res: any) => {
           this.router.navigate(['/main/retailing/outlet-dashboard',this.outlet?.id]);
@@ -149,14 +149,14 @@ export class AddAttendanceComponent implements OnInit {
           // loading.dismiss();
           console.log(err);
           loading.dismiss();
-          
+
           return throwError(() => err);
         })
-        
+
       )
       response$.subscribe();
-    
-    })    
+
+    })
 
   }
 }
@@ -289,5 +289,5 @@ export class AddAttendanceComponent implements OnInit {
     this.stopCamera();
   }
 
-  
+
 }
