@@ -6,7 +6,11 @@
       <ion-title>Beat Change Request </ion-title>
     </ion-buttons>
     <ion-text slot="end">
-      <ion-button class="button3" id="open-modal" expand="block">
+      <ion-button
+        class="button3"
+        (click)="checkBeforeOpenModal()"
+        expand="block"
+      >
         <ion-icon name="add-circle-outline"></ion-icon>&nbsp;
       </ion-button>
     </ion-text>
@@ -151,7 +155,7 @@
   <div class="ion-container BeatChangeRequest" *ngIf="!noDataFoundShow">
     <div class="card-section" *ngFor="let item of dataReqList">
       <div class="action-icon">
-        <ion-icon name="information-circle-outline"  (click)="onIconClick(item)">
+        <ion-icon name="information-circle-outline" (click)="onIconClick(item)">
         </ion-icon>
       </div>
       <ion-row>
@@ -172,13 +176,22 @@
         <ion-col>
           <h4>Status</h4>
           <p>
-            <ion-chip *ngIf="item.status === 'Approved'" color="success"> {{ item.status }}</ion-chip>
+            <ion-chip *ngIf="item.status === 'Approved'" color="success">
+              {{ item.status }}</ion-chip
+            >
           </p>
           <p>
-            <ion-chip *ngIf="item.status === 'Approval Pending'" color="warning"> {{ item.status }}</ion-chip>
+            <ion-chip
+              *ngIf="item.status === 'Approval Pending'"
+              color="warning"
+            >
+              {{ item.status }}</ion-chip
+            >
           </p>
           <p>
-            <ion-chip *ngIf="item.status === 'Rejected'" color="danger"> {{ item.status }}</ion-chip>
+            <ion-chip *ngIf="item.status === 'Rejected'" color="danger">
+              {{ item.status }}</ion-chip
+            >
           </p>
         </ion-col>
       </ion-row>
@@ -187,15 +200,15 @@
   <div class="no-data-found" *ngIf="noDataFoundShow">
     <ion-row>
       <ion-col>
-        <img src="assets/images/no-data-found.png" alt="">
+        <img src="assets/images/no-data-found.png" alt="" />
         <ion-label>Data not found!</ion-label>
-
       </ion-col>
     </ion-row>
   </div>
 
   <ion-modal
-    trigger="open-modal"
+    #beatModal
+    [isOpen]="isModalOpen"
     [initialBreakpoint]="0.4"
     [breakpoints]="[0, 0.4, 0.75]"
     handleBehavior="cycle"
@@ -261,4 +274,3 @@
     </ng-template>
   </ion-modal>
 </ion-content>
-

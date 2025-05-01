@@ -17,10 +17,11 @@ export class OutletListComponent {
     private activateRoute: ActivatedRoute,
     private retailingService: RetailingService,
     private outletDetailService: OutletDetailService,
-    private alertController: AlertController,
+    private alertController: AlertController
   ) {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
-    this.beat=JSON.parse(localStorage.getItem('beat') || '');
+    this.beat = JSON.parse(localStorage.getItem('beat') || '');
+    this.planDetails = JSON.parse(localStorage.getItem('tourPlanDtlId') || '');
   }
 
   beatId: any;
@@ -28,37 +29,37 @@ export class OutletListComponent {
   outletList: any = [];
   outletListArr = new Array(10);
   loaded = false;
-  noDataFound=false;
-  searchText:any
-  beat:any;
-  beatName:any
+  noDataFound = false;
+  searchText: any;
+  beat: any;
+  beatName: any;
+  planDetails: any;
 
-  goToOutletDashboard(){
+  goToOutletDashboard() {
     this.route.navigate(['main/retailing/outlet-dashboard']);
   }
 
-  
-
-
   ionViewDidEnter() {
     this.calloutletList()?.subscribe({});
-    this.beatName = this.beat.name
-    
+    this.beatName = this.planDetails?.beatTypeMapiing?.beatId?.beatName;
     // this. outletDetailService.updateDataList(this.outletList);
   }
 
   gotoOutletDetail(outlet: any) {
     this.outletDetailService.updateDataList(outlet);
-    localStorage.setItem('outlet',JSON.stringify(outlet));
-    localStorage.setItem('outletActivity',JSON.stringify(""));
-    console.log("outlet id--->",outlet.id);
+    localStorage.setItem('outlet', JSON.stringify(outlet));
+    localStorage.setItem('outletActivity', JSON.stringify(''));
+    console.log('outlet id--->', outlet.id);
     this.route.navigate(['/main/retailing/outlet-dashboard', outlet.id]);
   }
-  
 
   calloutletList() {
     this.beatId = this.activateRoute.snapshot.params['beatId'];
-    console.log("beatid and xone id--->",this.beatId, this.userDetails?.zoneId);
+    console.log(
+      'beatid and xone id--->',
+      this.beatId,
+      this.userDetails?.zoneId
+    );
     this.loaded = false;
     this.segmentsList = [];
     const response = this.retailingService
@@ -69,9 +70,7 @@ export class OutletListComponent {
             console.log(res?.data);
             this.outletListTotal = res?.data;
             this.arrangeTabsData(res?.data);
-            if(this.outletListTotal?.length === 0)
-              this.noDataFound =  true
-            
+            if (this.outletListTotal?.length === 0) this.noDataFound = true;
           } else {
             this.outletList = [];
             this.loaded = false;
@@ -79,16 +78,18 @@ export class OutletListComponent {
 
           return res?.data;
         }),
-        map((res:any)=> {
+        map((res: any) => {
           this.segmentsList = [...new Set(this.segmentsList)];
           console.log(this.segmentsList);
           return res;
         }),
-        map((res:any)=> {
+        map((res: any) => {
           // this.segmentChangedDefault('Not Visited');
           console.log(res);
-          
-          const soOutletvisitTypes: string[] = res.map((elem:any) => elem?.soOutletvisitType);
+
+          const soOutletvisitTypes: string[] = res.map(
+            (elem: any) => elem?.soOutletvisitType
+          );
           // if(soOutletvisitTypes?.length === 1){
           //   this.segmentChangedDefault(soOutletvisitTypes[0]);
           // }else if(soOutletvisitTypes?.length === 0){
@@ -97,9 +98,9 @@ export class OutletListComponent {
           // this.loaded = true;
           return soOutletvisitTypes;
         }),
-        map((res:any)=> {
+        map((res: any) => {
           console.log(res);
-          
+
           this.segmentChangedDefault(res[0]);
           // if(res?.length === 1){
           //   this.segmentChangedDefault(res[0]);
@@ -110,57 +111,57 @@ export class OutletListComponent {
         }),
         catchError((err: any) => {
           console.log(err);
-          this.loaded = true
+          this.loaded = true;
           return throwError(() => err);
-          
         })
       );
     return response;
   }
 
-  segmentsList:any = [];
+  segmentsList: any = [];
   arrangeTabsData(outlets: any) {
-    outlets.forEach((element:any) => {
-      this.segmentsList.push(element?.soOutletvisitType)
+    outlets.forEach((element: any) => {
+      this.segmentsList.push(element?.soOutletvisitType);
     });
   }
 
-  segmentChangedDefault(event:any){
+  segmentChangedDefault(event: any) {
     console.log(event);
-    
-    this.outletList = this.outletListTotal.filter((element:any)=>{
-       return element?.soOutletvisitType === event
-    })
-  }
 
-  segmentChanged(event:any){
-    this.outletList = this.outletListTotal.filter((element:any)=>{
-      return element?.soOutletvisitType === event?.detail.value
-    })
-  }
-
-
-  async goToBackPage(){
-    this.alertController.create({
-      // header: 'Store Check-Out',
-      // subHeader: 'Enter information requested',
-      message: 'Are you sure you want to Exit?',
-      buttons: [
-        {
-          text: 'Cancel',
-          handler: (data: any) => {
-            console.log('Canceled', data);
-          }
-        },
-        {
-          text: 'Ok',
-          handler: async (data: any) => {
-            this.route.navigate(['/main/retailing/beat-list'])
-          }
-        }
-      ]
-    }).then((res:any) => {
-      res.present();
+    this.outletList = this.outletListTotal.filter((element: any) => {
+      return element?.soOutletvisitType === event;
     });
+  }
+
+  segmentChanged(event: any) {
+    this.outletList = this.outletListTotal.filter((element: any) => {
+      return element?.soOutletvisitType === event?.detail.value;
+    });
+  }
+
+  async goToBackPage() {
+    this.alertController
+      .create({
+        // header: 'Store Check-Out',
+        // subHeader: 'Enter information requested',
+        message: 'Are you sure you want to Exit?',
+        buttons: [
+          {
+            text: 'Cancel',
+            handler: (data: any) => {
+              console.log('Canceled', data);
+            },
+          },
+          {
+            text: 'Ok',
+            handler: async (data: any) => {
+              this.route.navigate(['/main']);
+            },
+          },
+        ],
+      })
+      .then((res: any) => {
+        res.present();
+      });
   }
 }

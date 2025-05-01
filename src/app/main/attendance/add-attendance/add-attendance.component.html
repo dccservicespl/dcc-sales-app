@@ -17,8 +17,10 @@
     <ion-row *ngIf="!cameraActive">
       <ion-col>
         <div class="Draft_box">
-          <p style="font-weight: 500; color: #ce3127">{{this.outlet?.outletName+", "+this.outlet?.city}} </p>
-          <p>{{this.outlet?.address}}</p>
+          <p style="font-weight: 500; color: #ce3127">
+            {{ this.outlet?.outletName + ", " + this.outlet?.city }}
+          </p>
+          <p>{{ this.outlet?.address }}</p>
         </div>
         <div
           class="camera_box"
@@ -29,7 +31,7 @@
             <p>Click the icon to upload your selfie.</p>
           </div>
           <br />
-          <!-- takePicture2 
+          <!-- takePicture2
       getPicture()-->
           <!-- <ion-fab-button (click)="takePicture3()"  class="camera_icon"> <ion-icon name="camera"></ion-icon> </ion-fab-button> -->
           <ion-fab-button (click)="openCamera()" class="camera_icon">
