@@ -39,13 +39,14 @@ export class AddOrderComponent implements OnInit {
   currentMonth: number;
   showFirstDiv: boolean = true;
   showSecondDiv: boolean = false;
-  outlet1: any
+  outlet1: any;
   routerState: any;
   beatId: any;
   showNextButton: boolean = true;
   existingOutletActivity: any;
-  joinWork:any
-  startTimeActivity: any
+  joinWork: any;
+  startTimeActivity: any;
+  planDetails: any;
 
   constructor(
     private retailService: RetailingService,
@@ -61,11 +62,15 @@ export class AddOrderComponent implements OnInit {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
     // this.outlet = this.userDetails?.assotiateOutletList[0].outlet;
     this.currentDate = this.datePipe.transform(new Date(), 'yyyy-MM-dd');
-    this.startTimeActivity = JSON.parse(localStorage.getItem('startTimeStamp') || '');
+    this.startTimeActivity = JSON.parse(
+      localStorage.getItem('startTimeStamp') || ''
+    );
 
     this.currentMonth = new Date().getMonth();
     this.outlet1 = JSON.parse(localStorage.getItem('outlet') || '');
-    this.beatId = JSON.parse(localStorage.getItem('beatId') || '');
+    const storedPlan = localStorage.getItem('tourPlanDtlId');
+    this.planDetails = storedPlan ? JSON.parse(storedPlan) : null;
+    this.beatId = this.planDetails?.beatTypeMapiing?.beatId?.id;
     // this.platform.backButton.subscribe(() => {
     //   console.log('Back button Pressed');
     // });
@@ -79,12 +84,10 @@ export class AddOrderComponent implements OnInit {
     // this.existingOutletActivity = JSON.parse(localStorage.getItem('outletActivity') || 'null') || '';
     // // JSON.parse(localStorage.getItem('outletActivity') || '');
     // console.log('this.existingOutletActivity-->> ', this.existingOutletActivity);
-
   }
 
   message = '';
   name: any;
-
 
   cancel() {
     this.modal.dismiss(null, 'cancel');
@@ -107,11 +110,9 @@ export class AddOrderComponent implements OnInit {
     this.createProductForm();
     this.addSubcategories();
     this.addProduct();
-
   }
 
   ionViewDidEnter() {
-
     // const purchaseEntryResponse = JSON.parse(
     //   localStorage.getItem('purchaseEntryResponse') || ''
     // );
@@ -520,11 +521,11 @@ export class AddOrderComponent implements OnInit {
     this.showSubmitButton = false;
     const payloadData = {
       soId: { id: this.userDetails?.userId },
-      beatId: {id:this.beatId},
+      beatId: { id: this.beatId },
       createdBy: this.userDetails?.userId,
       updatedBy: this.userDetails?.userId,
       outletId: { id: this.outlet1.id },
-      distributorId: {id: this.routerState['distributorId']},
+      distributorId: { id: this.routerState['distributorId'] },
       totalNoOfItem: this.totalQuantity,
       totalAmountOfItem: this.grandTotal,
       orderStatus: 'Submitted',
@@ -553,8 +554,10 @@ export class AddOrderComponent implements OnInit {
               if (res.status === 200) {
                 this.modal.dismiss();
                 loading.dismiss();
-                this.presentToast("Order Place Successfully");
-                this.router.navigate([`main/retailing/outlet-dashboard/${this.outlet1.id}`])
+                this.presentToast('Order Place Successfully');
+                this.router.navigate([
+                  `main/retailing/outlet-dashboard/${this.outlet1.id}`,
+                ]);
 
                 setTimeout(() => {
                   this.saveActivity(res?.data?.id);
@@ -563,7 +566,6 @@ export class AddOrderComponent implements OnInit {
                 // this.productForm.reset();
                 // this.grandTotal = 0;
                 // this.totalQuantity = 0;
-
               }
             },
             error: (err: any) => {
@@ -615,10 +617,17 @@ export class AddOrderComponent implements OnInit {
     return this.orderEntryDtlArr;
   }
 
-  saveActivity(orderId:any){
+  saveActivity(orderId: any) {
     const jointWorkUserString = localStorage.getItem('jointWorkUserId');
-    const tourPlanDtlId:any = localStorage.getItem('tourPlanDtlId');
+    // const tourPlanDtlId: any = localStorage.getItem('tourPlanDtlId');
+    const tourPlanDtlIdString = localStorage.getItem('tourPlanDtlId');
+    const tourPlanDtlId = tourPlanDtlIdString
+      ? JSON.parse(tourPlanDtlIdString)
+      : null;
     // const userDtl:any = localStorage.getItem('userDetails');
+    console.log('Tour plan Details--->', tourPlanDtlId);
+
+    console.log('Id---->', tourPlanDtlId?.id);
 
     // if (jointWorkUserString) {
     //   this.joinWork = JSON.parse(jointWorkUserString);
@@ -635,23 +644,29 @@ export class AddOrderComponent implements OnInit {
     // (payload as any).orderValue = this.grandTotal;
     // (payload as any).endTimeDate = new Date().toISOString();
     const payloadFinal = {
-    systemRemarks : 'Distance from outlet is: '+ this.routerState['outletdistance'] + ' m',
-    orderId : orderId,
-    orderValue : this.grandTotal,
-    activityDate: new Date(),
-    startTimeDate : this.startTimeActivity,
-    endTimeDate : new Date().toISOString(),
-    dailyActivityId: {id: this.routerState['orderType'] === 'Physical Visit' ? 4 : 5},
-    // soBeatTypeMapping : {
-    //   id: +tourPlanDtlId,
-    // },
-    tourPlanDtlId : (tourPlanDtlId !== '' || tourPlanDtlId !== null) ? { id: +tourPlanDtlId } : null,
-    soId: {
-        id: this.userDetails?.userId
-    },
-    beatId: this.beatId,
-    outletId: this.outlet1?.id
-    }
+      systemRemarks:
+        'Distance from outlet is: ' + this.routerState['outletdistance'] + ' m',
+      orderId: orderId,
+      orderValue: this.grandTotal,
+      activityDate: new Date(),
+      startTimeDate: this.startTimeActivity,
+      endTimeDate: new Date().toISOString(),
+      dailyActivityId: {
+        id: this.routerState['orderType'] === 'Physical Visit' ? 4 : 5,
+      },
+      // soBeatTypeMapping : {
+      //   id: +tourPlanDtlId,
+      // },
+      tourPlanDtlId:
+        tourPlanDtlId !== '' || tourPlanDtlId !== null
+          ? { id: +tourPlanDtlId?.id }
+          : null,
+      soId: {
+        id: this.userDetails?.userId,
+      },
+      beatId: this.beatId,
+      outletId: this.outlet1?.id,
+    };
     // if(this.joinWork !== null){
     //   payloadFinal.dailyActivityId = {id:this.joinWork.activityId}
     // }
@@ -666,25 +681,24 @@ export class AddOrderComponent implements OnInit {
 
     // payload.dailyActivityId = {"id": this.routerState['orderType'] === 'Physical Visit' ? 1 : 7}
     // return
-    if(payloadFinal){
-      this.retailService.saveSoActivity(payloadFinal).subscribe((res:any)=> {
-        if(res.status === 200){
+    if (payloadFinal) {
+      this.retailService.saveSoActivity(payloadFinal).subscribe((res: any) => {
+        if (res.status === 200) {
           console.log(res?.data);
-          localStorage.setItem('outletActivity','');
-          this.presentToast(
-            `Your order entry saved successfully.`
-          );
+          localStorage.setItem('outletActivity', '');
+          this.presentToast(`Your order entry saved successfully.`);
           // this.router.navigate(['/main/retailing/outlet-list',this.beatId])
           this.grandTotal = 0;
           this.totalQuantity = 0;
           this.productForm.reset();
-          this.router.navigate([`main/retailing/outlet-dashboard/${this.outlet1.id}`])
+          this.router.navigate([
+            `main/retailing/outlet-dashboard/${this.outlet1.id}`,
+          ]);
         }
       }),
-      (err:any) => {
-        console.log(err);
-
-      }
+        (err: any) => {
+          console.log(err);
+        };
     }
   }
 
@@ -765,7 +779,6 @@ export class AddOrderComponent implements OnInit {
     await toast.present();
   }
 
-
   targetEvent: any = '';
   noItemInSummary() {
     if (+this.totalQuantity <= 0) {
@@ -791,48 +804,49 @@ export class AddOrderComponent implements OnInit {
       });
   }
 
- async goToBackPage() {
-    this.alertController.create({
-      message: 'Are you sure Exit? Yout Data will be lost!',
-      buttons: [
-        {
-          text: 'Cancel',
-          handler: (data: any) => {},
-        },
-        {
-          text: 'Ok',
-          handler: async (data: any) => {
-            this.showSecondDiv = false
-            this.showFirstDiv = true;
-            this.router.navigate(['/main/retailing/outlet-dashboard',this.outlet1.id])
+  async goToBackPage() {
+    this.alertController
+      .create({
+        message: 'Are you sure Exit? Yout Data will be lost!',
+        buttons: [
+          {
+            text: 'Cancel',
+            handler: (data: any) => {},
           },
-        },
-      ],
-    }).then((res:any) => {
-      res.present();
-    })
+          {
+            text: 'Ok',
+            handler: async (data: any) => {
+              this.showSecondDiv = false;
+              this.showFirstDiv = true;
+              this.router.navigate([
+                '/main/retailing/outlet-dashboard',
+                this.outlet1.id,
+              ]);
+            },
+          },
+        ],
+      })
+      .then((res: any) => {
+        res.present();
+      });
   }
 
-  goback(){
-    this.goToBackPage()
+  goback() {
+    this.goToBackPage();
   }
 
-  onNextClick(type:any){
-    if(type === 'next'){
-      if(this.totalQuantity<=0){
-        this.router.navigate(['/main/retailing/order/no-orderReson'])
-      }
-      else{
+  onNextClick(type: any) {
+    if (type === 'next') {
+      if (this.totalQuantity <= 0) {
+        this.router.navigate(['/main/retailing/order/no-orderReson']);
+      } else {
         this.showNextButton = false;
         this.showFirstDiv = false;
         this.showSecondDiv = true;
       }
-    }else{
+    } else {
       // this.showNextButton = false;
       this.saveOrder();
     }
-
-
   }
-
 }

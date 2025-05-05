@@ -24,6 +24,7 @@ import { RefreshService } from 'src/app/shared/service/refresh.service';
 export class AddAttendanceComponent implements OnInit {
   routerState: any;
   beatId: any;
+  planDetails: any;
   constructor(
     private activatedRoute: ActivatedRoute,
     private toastController: ToastController,
@@ -33,11 +34,13 @@ export class AddAttendanceComponent implements OnInit {
     private loadingController: LoadingController,
     private httpService: HttpService,
     private datePipe: DatePipe,
-    private router: Router,
-
+    private router: Router
   ) {
     this.outlet = JSON.parse(localStorage.getItem('outlet') || '');
-    this.beatId = JSON.parse(localStorage.getItem('beatId') || '');
+    const storedPlan = localStorage.getItem('tourPlanDtlId');
+    this.planDetails = storedPlan ? JSON.parse(storedPlan) : null;
+    this.beatId = this.planDetails?.beatTypeMapiing?.beatId?.id;
+    //this.beatId = JSON.parse(localStorage.getItem('beatId') || '');
     this.date = this.datePipe.transform(this.date, 'yyyy-MM-dd');
   }
 
@@ -47,8 +50,8 @@ export class AddAttendanceComponent implements OnInit {
   image = '';
   cameraActive = false;
   capturedSnapURL!: string;
-  outletList:any;
-  outletId:any
+  outletList: any;
+  outletId: any;
   date: any = new Date();
 
   ngOnInit() {
@@ -58,11 +61,10 @@ export class AddAttendanceComponent implements OnInit {
     console.log('routerState-->> ', this.routerState);
 
     console.log(this.outlet);
-    this.outletDetailService.getDataList().subscribe(data=>{
-      this.outletList=data;
-      console.log("OUtlet list--->",this.outletList);
-    })
-
+    this.outletDetailService.getDataList().subscribe((data) => {
+      this.outletList = data;
+      console.log('OUtlet list--->', this.outletList);
+    });
   }
 
   selectedImage: any = {
@@ -94,7 +96,10 @@ export class AddAttendanceComponent implements OnInit {
     this.formData.append('beatId', this.beatId);
     // this.formData.append('activityDate', new Date().toISOString());
     // this.formData.append('startTimeDate', new Date().toISOString());
-    this.formData.append('systemRemarks', 'Distance from outlet is '+ this.routerState?.distance);
+    this.formData.append(
+      'systemRemarks',
+      'Distance from outlet is ' + this.routerState?.distance
+    );
     try {
       // console.log('this.formData-->> ', this.formData);
       this.formData.forEach((res: any) => {
@@ -107,59 +112,71 @@ export class AddAttendanceComponent implements OnInit {
 
   saveStoreCheckIn() {
     // this.router.navigate(['/main/retailing/outlet-dashboard',this.outlet.id])
-    if(this.formData){
-      this.loadingController.create({
-        message: 'Loading...'
-      }).then((loading:any) => {
-        loading.present();
-
-       const response$ = this.httpService.fileUploadRequest('/api/so/saveAttendance', this.formData)
-        .pipe(
-        map((res: any) => {
-          console.log(res);
-          loading.dismiss();
-          if(res.status === 200){
-            this.presentToast('Your attendance saved successfull.');
-
-            localStorage.setItem('outlet_checkin', JSON.stringify(true));
-            localStorage.setItem('day_outlet_checkin', JSON.stringify(true));
-            localStorage.setItem('outlet_checkin_date', JSON.stringify(this.datePipe.transform(new Date(), 'dd-MM-yyyy')));
-            localStorage.setItem('profile_pic_name', JSON.stringify(res.data?.imagePath));
-            // const activeTab = {
-            //   date: this.datePipe.transform(new Date(), 'dd-MM-yyyy') || '',
-            //   activity: 'Attendance',
-            // };
-            // localStorage.setItem('activeTab', JSON.stringify(activeTab));
-
-          }
-        }),
-        map((res: any) => {
-          const attendance = {
-            date: this.date,
-            attendance: true
-          };
-          localStorage.setItem('attendance', JSON.stringify(attendance));
-
-        }),
-        map((res: any) => {
-          this.router.navigate(['/main/retailing/outlet-dashboard',this.outlet?.id]);
-        }),
-        catchError((err) => {
-          // console.log('err cauth: ', err);
-          // loading.dismiss();
-          console.log(err);
-          loading.dismiss();
-
-          return throwError(() => err);
+    if (this.formData) {
+      this.loadingController
+        .create({
+          message: 'Loading...',
         })
+        .then((loading: any) => {
+          loading.present();
 
-      )
-      response$.subscribe();
+          const response$ = this.httpService
+            .fileUploadRequest('/api/so/saveAttendance', this.formData)
+            .pipe(
+              map((res: any) => {
+                console.log(res);
+                loading.dismiss();
+                if (res.status === 200) {
+                  this.presentToast('Your attendance saved successfull.');
 
-    })
+                  localStorage.setItem('outlet_checkin', JSON.stringify(true));
+                  localStorage.setItem(
+                    'day_outlet_checkin',
+                    JSON.stringify(true)
+                  );
+                  localStorage.setItem(
+                    'outlet_checkin_date',
+                    JSON.stringify(
+                      this.datePipe.transform(new Date(), 'dd-MM-yyyy')
+                    )
+                  );
+                  localStorage.setItem(
+                    'profile_pic_name',
+                    JSON.stringify(res.data?.imagePath)
+                  );
+                  // const activeTab = {
+                  //   date: this.datePipe.transform(new Date(), 'dd-MM-yyyy') || '',
+                  //   activity: 'Attendance',
+                  // };
+                  // localStorage.setItem('activeTab', JSON.stringify(activeTab));
+                }
+              }),
+              map((res: any) => {
+                const attendance = {
+                  date: this.date,
+                  attendance: true,
+                };
+                localStorage.setItem('attendance', JSON.stringify(attendance));
+              }),
+              map((res: any) => {
+                this.router.navigate([
+                  '/main/retailing/outlet-dashboard',
+                  this.outlet?.id,
+                ]);
+              }),
+              catchError((err) => {
+                // console.log('err cauth: ', err);
+                // loading.dismiss();
+                console.log(err);
+                loading.dismiss();
 
+                return throwError(() => err);
+              })
+            );
+          response$.subscribe();
+        });
+    }
   }
-}
 
   dataURItoBlob(dataURI: any, type: any) {
     const byteString = window.atob(dataURI.split(',')[1]);
@@ -288,6 +305,4 @@ export class AddAttendanceComponent implements OnInit {
   ionViewDidLeave() {
     this.stopCamera();
   }
-
-
 }

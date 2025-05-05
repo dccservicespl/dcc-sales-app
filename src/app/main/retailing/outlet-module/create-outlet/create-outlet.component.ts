@@ -11,29 +11,35 @@ import { NavigationService } from 'src/app/shared/service/navigation.service';
   templateUrl: './create-outlet.component.html',
   styleUrls: ['./create-outlet.component.scss'],
 })
-export class CreateOutletComponent  implements OnInit {
-
-  outletForm !: FormGroup;
+export class CreateOutletComponent implements OnInit {
+  outletForm!: FormGroup;
   outletTypeArr: any;
   outletCatArr: any;
   errMsgButton: string = '';
   errStatus: boolean = false;
   statesArr: any = [];
   userDtl: any;
-  constructor(private router: Router, private fb: FormBuilder,
+  planDetails: any;
+  beatId: any;
+  constructor(
+    private router: Router,
+    private fb: FormBuilder,
     private retailingService: RetailingService,
     public navigation: NavigationService,
     private platform: Platform,
-    private alertController: AlertController) {
+    private alertController: AlertController
+  ) {
+    this.userDtl = JSON.parse(localStorage.getItem('userDetails') || '');
+    // this.platform.backButton.subscribe(() => {
+    //   console.log('Back Button Pressed!!!');
 
-      this.userDtl = JSON.parse(localStorage.getItem('userDetails') || '');
-      // this.platform.backButton.subscribe(() => {
-      //   console.log('Back Button Pressed!!!');
-
-      // });
-      this.platform.backButton.subscribeWithPriority(10, () => {
-        this.goToBackPage();
-      });
+    // });
+    this.platform.backButton.subscribeWithPriority(10, () => {
+      this.goToBackPage();
+    });
+    const storedPlan = localStorage.getItem('tourPlanDtlId');
+    this.planDetails = storedPlan ? JSON.parse(storedPlan) : null;
+    this.beatId = this.planDetails?.beatTypeMapiing?.beatId?.id;
   }
 
   ngOnInit() {
@@ -42,8 +48,6 @@ export class CreateOutletComponent  implements OnInit {
     this.fetchStatesArr().subscribe();
     this.fetchOutletType()?.subscribe();
     this.fetchOutletCategory()?.subscribe();
-
-
   }
 
   // ngOnDestroy(){
@@ -55,37 +59,34 @@ export class CreateOutletComponent  implements OnInit {
   fetchStatesArr() {
     this.statesArr = [];
     return this.retailingService.fetchStates()?.pipe(
-      map((res:any)=> {
+      map((res: any) => {
         console.log(res);
         this.statesArr = res;
-
       })
-    )
+    );
   }
   fetchOutletType() {
     const payload = {
-      fieldType : 'outletType'
-    }
+      fieldType: 'outletType',
+    };
     return this.retailingService.fetchDropdownList(payload)?.pipe(
-      map((res:any)=> {
+      map((res: any) => {
         console.log(res);
         this.outletTypeArr = res?.data;
-
       })
-    )
+    );
   }
 
   fetchOutletCategory() {
     const payload = {
-      fieldType : 'outletCat'
-    }
+      fieldType: 'outletCat',
+    };
     return this.retailingService.fetchDropdownList(payload)?.pipe(
-      map((res:any)=> {
+      map((res: any) => {
         console.log(res);
         this.outletCatArr = res?.data;
-
       })
-    )
+    );
   }
   createOutletForm() {
     this.outletForm = this.fb.group({
@@ -94,40 +95,42 @@ export class CreateOutletComponent  implements OnInit {
       city: [''],
       regionName: ['', Validators.required],
       market: ['', Validators.required],
-      competitor:[''],
-      pin: ['', [ Validators.minLength(6), Validators.maxLength(6)]],
+      competitor: [''],
+      pin: ['', [Validators.minLength(6), Validators.maxLength(6)]],
       ownerFullName: ['', Validators.required],
-      ownerContactNumber: ['', Validators.required,],
-      ownerEmail: ['',Validators.email],
+      ownerContactNumber: ['', Validators.required],
+      ownerEmail: ['', Validators.email],
       gstNumber: [''],
       latitude: [''],
       longitude: [''],
       outletTypeSo: ['', Validators.required],
       outletCategorySo: ['', Validators.required],
-      beat: [+JSON.parse(localStorage.getItem('beatId') || '')],
+      beat: [this.beatId || ''],
       companyZone: [''],
       createdBy: [''],
-      outletImg: ['']
-    })
+      outletImg: [''],
+    });
   }
 
-  goToMapPage(){
+  goToMapPage() {
     const payload = this.outletForm.value;
     payload.companyZone = this.userDtl?.zoneId;
     payload.createdBy = this.userDtl?.userId;
     console.log('payload-->> ', payload);
-    if(this.outletForm.valid){
+    if (this.outletForm.valid) {
       this.errStatus = false;
-      const navigationExtras : NavigationExtras = {
-        state : payload
-      }
+      const navigationExtras: NavigationExtras = {
+        state: payload,
+      };
 
-      this.router.navigate(['main/retailing/outlet/add-outlet/outlet-location'], navigationExtras);
-    }else{
-       this.errStatus = true;
-       this.errMsgButton = 'Please fill the required fileds!'
+      this.router.navigate(
+        ['main/retailing/outlet/add-outlet/outlet-location'],
+        navigationExtras
+      );
+    } else {
+      this.errStatus = true;
+      this.errMsgButton = 'Please fill the required fileds!';
     }
-
   }
 
   // limitInputLength(event:any){
@@ -189,8 +192,6 @@ export class CreateOutletComponent  implements OnInit {
     }
   }
 
-
-
   preventSpaces(event: KeyboardEvent): void {
     const inputElement = event.target as HTMLInputElement;
     if (inputElement.value.length === 0 && event.key === ' ') {
@@ -198,33 +199,35 @@ export class CreateOutletComponent  implements OnInit {
     }
   }
 
-
-  async goToBackPage(){
-    this.alertController.create({
-      // header: 'Store Check-Out',
-      // subHeader: 'Enter information requested',
-      message: 'Are you sure Exit? Your Data will be lost!',
-      buttons: [
-        {
-          text: 'Cancel',
-          handler: (data: any) => {
-            console.log('Canceled', data);
-          }
-        },
-        {
-          text: 'Ok',
-          handler: async (data: any) => {
-            this.router.navigate(['/main/retailing/outlet-list', localStorage.getItem('beatId')])
-          }
-        }
-      ]
-    }).then((res:any) => {
-      res.present();
-    });
+  async goToBackPage() {
+    this.alertController
+      .create({
+        // header: 'Store Check-Out',
+        // subHeader: 'Enter information requested',
+        message: 'Are you sure Exit? Your Data will be lost!',
+        buttons: [
+          {
+            text: 'Cancel',
+            handler: (data: any) => {
+              console.log('Canceled', data);
+            },
+          },
+          {
+            text: 'Ok',
+            handler: async (data: any) => {
+              this.router.navigate([
+                '/main/retailing/outlet-list',
+                localStorage.getItem('beatId'),
+              ]);
+            },
+          },
+        ],
+      })
+      .then((res: any) => {
+        res.present();
+      });
   }
-  goback(){
-    this.goToBackPage()
+  goback() {
+    this.goToBackPage();
   }
-
-
 }

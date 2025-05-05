@@ -4,42 +4,72 @@
       <ion-icon name="arrow-back-outline" [size]="'large'"></ion-icon>
       <ion-title>Edit Tour Plan Details</ion-title>
     </ion-buttons>
-    <ion-text slot="end" *ngIf="tourplanDtl?.planStatus.toLowerCase() !== 'approved'">
+    <ion-text
+      slot="end"
+      *ngIf="tourplanDtl?.planStatus.toLowerCase() !== 'approved'"
+    >
       <ion-button class="button3" expand="block" (click)="cancelTourPlan()">
-        <ion-icon name="close-circle-outline"></ion-icon>&nbsp;Cancel</ion-button>
+        <ion-icon name="close-circle-outline"></ion-icon
+        >&nbsp;Cancel</ion-button
+      >
     </ion-text>
   </ion-toolbar>
 </ion-header>
 
-
 <ion-content [fullscreen]="true" fullscreen class="body-section">
   <div class="ion-container">
+    <section class="calendar_box">
+      <ion-row>
+        <ion-col size="5">
+          <label style="color: #666">Start Date</label>
+          <div class="card-searchbar">
+            {{ tourplanDtl?.tourPlanStartDate | date : "EEE, dd-MMM-YYYY" }}
+          </div>
+        </ion-col>
+        <ion-col
+          size="2"
+          style="
+            text-align: center;
+            margin: 30px auto 0;
+            padding: 0;
+            font-size: 25px;
+            color: #666;
+          "
+          ><ion-icon name="repeat-outline"></ion-icon
+        ></ion-col>
+        <ion-col size="5">
+          <label style="color: #666">End Date</label>
+          <div class="card-searchbar">
+            {{ tourplanDtl?.tourPlanEndDate | date : "EEE, dd-MMM-YYYY" }}
+          </div>
+        </ion-col>
+      </ion-row>
+    </section>
 
-
-  <section class="calendar_box">
-    <ion-row>
-      <ion-col size="5">
-      <label style="color: #666;">Start Date</label>
-      <div class="card-searchbar">{{tourplanDtl?.tourPlanStartDate | date: 'EEE, dd-MMM-YYYY'}}</div>
-      </ion-col>
-      <ion-col size="2" style="text-align: center; margin: 30px auto 0; padding: 0; font-size: 25px; color:#666;"><ion-icon name="repeat-outline"></ion-icon></ion-col>
-      <ion-col size="5">
-      <label style="color: #666;">End Date</label>
-      <div class="card-searchbar">{{tourplanDtl?.tourPlanEndDate  | date: 'EEE, dd-MMM-YYYY'}}</div>
-      </ion-col>
-    </ion-row>
-  </section>
-
-  <form [formGroup]="tourForm" >
-    <div class="card-section" style="padding:10px !important;">
-      <ng-container formArrayName="tourPlanDtlVo">
-        <div *ngFor="let tourPlan of tourPlanDtlVo.controls; let i=index" [formGroupName]="i">
-          <section class="Plan-Details-section">
-            <h2>{{tourPlan?.get('planDateDisplay')?.value | date:'EE, MMMM d, y'}}</h2>
-            <section  class="card-section">
-              <ion-row  class="Beat-section">
-                <ion-col size="4">
-                  <!-- {{tourplanDtl.value?.color}}
+    <form [formGroup]="tourForm">
+      <div class="card-section" style="padding: 10px !important">
+        <ng-container formArrayName="tourPlanDtlVo">
+          <div
+            *ngFor="let tourPlan of tourPlanDtlVo.controls; let i = index"
+            [formGroupName]="i"
+          >
+            <section class="Plan-Details-section">
+              <h2>
+                {{
+                  tourPlan?.get("planDateDisplay")?.value
+                    | date : "EE, MMMM d, y"
+                }}
+              </h2>
+              <section class="card-section">
+                <ion-row
+                  class="Beat-section"
+                  [class.disabled-box]="
+                    tourForm.get('planStatus')?.value === 'Approval Pending' ||
+                    'Approved'
+                  "
+                >
+                  <ion-col size="4">
+                    <!-- {{tourplanDtl.value?.color}}
                   <div class="tourPlan_box1" [ngClass]='tourplanDtl.value?.color'>
                   <ion-button id="{{'open-modal-edit' + i}}" expand="block"
                    [disabled]="tourplanDtl?.planStatus === 'Approval Pending' ? true : false"
@@ -47,34 +77,60 @@
                   <div class="icon-small"><ion-icon name="chevron-down-outline"></ion-icon></div>
                    </div> -->
 
-                   <!-- {{tourPlan.value?.color}} -->
+                    <!-- {{tourPlan.value?.color}} -->
 
-                  <div class="tourPlan_box1" id="{{'open-modal-edit' + i}}" expand="block" [ngClass]='tourPlan.value?.color'
-                  (click)="onPlanBoxClick(i)"
-                  [class.disabled-box]="tourForm.get('planStatus')?.value === 'Approval Pending'">
-                    <div class="button3"> {{tourPlan.value?.tourPlanActivityName}} </div>
-                    <div class="icon-small">
-                      <ion-icon name="chevron-down-outline"></ion-icon>
+                    <div
+                      class="tourPlan_box1"
+                      id="{{ 'open-modal-edit' + i }}"
+                      expand="block"
+                      [ngClass]="tourPlan.value?.color"
+                      (click)="onPlanBoxClick(i)"
+                      [class.disabled-box]="
+                        tourForm.get('planStatus')?.value === 'Approval Pending'
+                      "
+                    >
+                      <div class="button3">
+                        {{ tourPlan.value?.tourPlanActivityName }}
+                      </div>
+                      <div class="icon-small">
+                        <ion-icon name="chevron-down-outline"></ion-icon>
+                      </div>
                     </div>
-                  </div>
 
                     <!-- <ion-input class="button3" placeholder="Activity" formControlName="tourPlanActivityName"
                     id="{{'open-modal-edit' + i}}" [readonly]="true" ></ion-input> -->
-                    <ion-modal #modal trigger="{{'open-modal-edit' + i}}" [initialBreakpoint]="1" [breakpoints]="[0, 1]">
+                    <ion-modal
+                      #modal
+                      trigger="{{ 'open-modal-edit' + i }}"
+                      [initialBreakpoint]="1"
+                      [breakpoints]="[0, 1]"
+                    >
                       <ng-template>
                         <ion-header>
                           <ion-toolbar>
                             <ion-title>Select Activity</ion-title>
                             <ion-buttons slot="end">
-                              <ion-button (click)="modal.dismiss()"><ion-icon name="close-outline"></ion-icon></ion-button>
+                              <ion-button (click)="modal.dismiss()"
+                                ><ion-icon name="close-outline"></ion-icon
+                              ></ion-button>
                             </ion-buttons>
                           </ion-toolbar>
                         </ion-header>
                         <div class="Plan-Details-box">
                           <ion-list>
-                            <ion-item *ngFor="let data of activityList" button (click)="selectActivity(i, data)">
-                              <ion-label> <span class="Plan-Details Plan1"><ion-icon name="ellipse" [ngClass]="data.color"></ion-icon></span>
-                                {{data?.tourPlanActivityName}}
+                            <ion-item
+                              *ngFor="let data of activityList"
+                              button
+                              (click)="selectActivity(i, data)"
+                            >
+                              <ion-label>
+                                <span class="Plan-Details Plan1"
+                                  ><ion-icon
+                                    name="ellipse"
+                                    [ngClass]="data.color"
+                                  ></ion-icon
+                                ></span>
+                                {{ data?.tourPlanActivityName }}
                               </ion-label>
                             </ion-item>
                             <!-- <ion-item button><ion-label> <span class="Plan-Details Plan2"><ion-icon name="ellipse"></ion-icon></span> Leave</ion-label></ion-item>
@@ -88,8 +144,12 @@
                         </div>
                       </ng-template>
                     </ion-modal>
-                    <ion-modal #modal2 [isOpen]="displayBeatModal === i"
-                    [initialBreakpoint]="1" [breakpoints]="[0, 1]">
+                    <ion-modal
+                      #modal2
+                      [isOpen]="displayBeatModal === i"
+                      [initialBreakpoint]="1"
+                      [breakpoints]="[0, 1]"
+                    >
                       <ng-template>
                         <ion-header>
                           <ion-toolbar>
@@ -112,94 +172,143 @@
                         </div> -->
                         <div class="Plan-Details-box">
                           <ion-list>
-                            <ion-item *ngFor="let data of beatList" button (click)="selectBeatName(i, data)">
-                              <ion-label (click)="modal2.dismiss()"> <span class="Plan-Details Plan1"><ion-icon name="ellipse"></ion-icon></span>
-                                {{data?.beatId?.beatName}}
+                            <ion-item
+                              *ngFor="let data of beatList"
+                              button
+                              (click)="selectBeatName(i, data)"
+                            >
+                              <ion-label (click)="modal2.dismiss()">
+                                <span class="Plan-Details Plan1"
+                                  ><ion-icon name="ellipse"></ion-icon
+                                ></span>
+                                {{ data?.beatId?.beatName }}
                               </ion-label>
                             </ion-item>
                           </ion-list>
                         </div>
                       </ng-template>
                     </ion-modal>
-                    <ion-modal #modal3 [isOpen]="displayRemarksModal === i"
-                    [initialBreakpoint]="1" [breakpoints]="[0, 1]">
+                    <ion-modal
+                      #modal3
+                      [isOpen]="displayRemarksModal === i"
+                      [initialBreakpoint]="1"
+                      [breakpoints]="[0, 1]"
+                    >
                       <ng-template>
                         <ion-header>
                           <ion-toolbar>
                             <ion-title>Write reason</ion-title>
                             <ion-buttons slot="end">
-                              <ion-button (click)="modal3.dismiss()"><ion-icon name="close-outline"></ion-icon></ion-button>
+                              <ion-button (click)="modal3.dismiss()"
+                                ><ion-icon name="close-outline"></ion-icon
+                              ></ion-button>
                             </ion-buttons>
                           </ion-toolbar>
                         </ion-header>
                         <div class="Plan-Details-box">
                           <ion-row class="textarea_box">
                             <ion-col size="12">
-                              <ion-textarea #activityReason label="Enter reason"  labelPlacement="floating" fill="outline" placeholder="Enter text"  [autoGrow]="true"></ion-textarea>
+                              <ion-textarea
+                                #activityReason
+                                label="Enter reason"
+                                labelPlacement="floating"
+                                fill="outline"
+                                placeholder="Enter text"
+                                [autoGrow]="true"
+                              ></ion-textarea>
                             </ion-col>
-                            <ion-button fill="clear" class="button5 color_box11" (click)="submitReason(i, activityReason?.value)" > Submit </ion-button>
+                            <ion-button
+                              fill="clear"
+                              class="button5 color_box11"
+                              (click)="submitReason(i, activityReason?.value)"
+                            >
+                              Submit
+                            </ion-button>
                           </ion-row>
                         </div>
                       </ng-template>
                     </ion-modal>
-                    <ion-modal #modal4 [isOpen]="displaySrUserModal === i"
-                    [initialBreakpoint]="1" [breakpoints]="[0, 1]">
+                    <ion-modal
+                      #modal4
+                      [isOpen]="displaySrUserModal === i"
+                      [initialBreakpoint]="1"
+                      [breakpoints]="[0, 1]"
+                    >
                       <ng-template>
                         <ion-header>
                           <ion-toolbar>
                             <ion-title>Select User</ion-title>
                             <ion-buttons slot="end">
-                              <ion-button (click)="modal4.dismiss()"><ion-icon name="close-outline"></ion-icon></ion-button>
+                              <ion-button (click)="modal4.dismiss()"
+                                ><ion-icon name="close-outline"></ion-icon
+                              ></ion-button>
                             </ion-buttons>
                           </ion-toolbar>
                         </ion-header>
                         <div class="Plan-Details-box">
                           <ion-list>
-                            <ion-item *ngFor="let data of srUserList" button (click)="selectSrUser(i, data)">
-                              <ion-label (click)="modal4.dismiss()"> <span class="Plan-Details Plan1"><ion-icon name="ellipse"></ion-icon></span>
-                                {{data?.fullName}}
+                            <ion-item
+                              *ngFor="let data of srUserList"
+                              button
+                              (click)="selectSrUser(i, data)"
+                            >
+                              <ion-label (click)="modal4.dismiss()">
+                                <span class="Plan-Details Plan1"
+                                  ><ion-icon name="ellipse"></ion-icon
+                                ></span>
+                                {{ data?.fullName }}
                               </ion-label>
                             </ion-item>
                           </ion-list>
                         </div>
                       </ng-template>
                     </ion-modal>
-                </ion-col >
+                  </ion-col>
 
-                <ion-col size="8">
-                  <div class="tourPlan_box2" [ngClass]='tourPlan.value?.color'
-                  (click)="onPlanBoxClick(i)"
-                  [class.disabled-box]="tourForm.get('planStatus')?.value === 'Approval Pending'">
-                   <ion-textarea placeholder="Beat / Joints User / Remarks" formControlName="planDetails" [readonly]="true"></ion-textarea>
-                  </div>
-                </ion-col>
-
-
-              </ion-row>
+                  <ion-col size="8">
+                    <div
+                      class="tourPlan_box2"
+                      [ngClass]="tourPlan.value?.color"
+                      (click)="onPlanBoxClick(i)"
+                      [class.disabled-box]="
+                        tourForm.get('planStatus')?.value === 'Approval Pending'
+                      "
+                    >
+                      <ion-textarea
+                        placeholder="Beat / Joints User / Remarks"
+                        formControlName="planDetails"
+                        [readonly]="true"
+                      ></ion-textarea>
+                    </div>
+                  </ion-col>
+                </ion-row>
+              </section>
             </section>
-
-
-          </section>
-        </div>
-      </ng-container>
-  </div>
-  </form>
-
+          </div>
+        </ng-container>
+      </div>
+    </form>
   </div>
 </ion-content>
 
-<footer class="footer-section" *ngIf="(tourplanDtl?.planStatus.toLowerCase() === 'cancelled' || tourplanDtl?.planStatus.toLowerCase() === 'rejected')">
+<footer
+  class="footer-section"
+  *ngIf="
+    tourplanDtl?.planStatus.toLowerCase() === 'cancelled' ||
+    tourplanDtl?.planStatus.toLowerCase() === 'rejected'
+  "
+>
   <section class="footer-box-button">
-  <ion-row>
-    <ion-col size="12" >
-        <ion-button  fill="clear" class="button5 color_box1" (click)="submitTourPlan()">
-         Submit</ion-button>
-    </ion-col>
-  </ion-row>
-</section>
+    <ion-row>
+      <ion-col size="12">
+        <ion-button
+          fill="clear"
+          class="button5 color_box1"
+          (click)="submitTourPlan()"
+        >
+          Submit</ion-button
+        >
+      </ion-col>
+    </ion-row>
+  </section>
 </footer>
-
-
-
-
-

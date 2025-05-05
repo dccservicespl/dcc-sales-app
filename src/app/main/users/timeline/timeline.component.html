@@ -50,7 +50,7 @@
     </ion-row>
     <div class="ion-container" *ngIf="!noDataFoundShow">
       <div class="timeline">
-        <div class="container left">
+        <!-- <div class="container left">
           <div class="card-section">
             <ion-grid>
               <ion-row>
@@ -63,7 +63,7 @@
               </ion-row>
             </ion-grid>
           </div>
-        </div>
+        </div> -->
         <div class="container left" *ngFor="let item of timelineData">
           <!-- end_time_date if present then show all details -->
           <div class="card-section" *ngIf="item.end_time_date">
@@ -184,6 +184,7 @@
           >
             <h2>
               <span>{{ item.daily_activity }}</span>
+              <font>{{ item.daily_activity_sub }}</font>
               <!-- <font> Physical </font> -->
               <!-- <font>{{item.daily_activity_sub}}</font>  -->
               <!-- <font>Telephonic </font> -->
@@ -197,15 +198,15 @@
                 <thead>
                   <tr>
                     <th>Start Time</th>
-                    <th>End Time</th>
-                    <th>Total Time</th>
+                    <!-- <th>End Time</th>
+                    <th>Total Time</th> -->
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td>{{ item.start_time_date | date : "HH:mm:ss a" }}</td>
-                    <td>{{ item.end_time_date | date : "HH:mm:ss a" }}</td>
-                    <td>{{ item.working_hour }} Min</td>
+                    <!-- <td>{{ item.end_time_date | date : "HH:mm:ss a" }}</td>
+                    <td>{{ item.working_hour }} Min</td> -->
                   </tr>
                 </tbody>
               </table>

@@ -1,5 +1,12 @@
 /* eslint-disable @angular-eslint/use-lifecycle-interface */
-import { AfterViewInit,OnInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
+import {
+  AfterViewInit,
+  OnInit,
+  Component,
+  ElementRef,
+  OnDestroy,
+  ViewChild,
+} from '@angular/core';
 import { Geolocation } from '@capacitor/geolocation';
 import { GoogleMap } from '@capacitor/google-maps';
 import { GOOGLE_API_KEY } from 'src/app/shared/constants/constants';
@@ -14,7 +21,7 @@ import { AttendanceService } from 'src/app/main/attendance/service/attendance.se
   templateUrl: './outlet-location.component.html',
   styleUrls: ['./outlet-location.component.scss'],
 })
-export class OutletLocationComponent  implements OnInit {
+export class OutletLocationComponent implements OnInit {
   coordinates: any;
   outletLatitude: any;
   outletLongitude: any;
@@ -35,13 +42,11 @@ export class OutletLocationComponent  implements OnInit {
     private alertController: AlertController,
     private androidPermissions: AndroidPermissions,
     private attendanceService: AttendanceService
-  ) { 
-    
-  }
+  ) {}
 
   outletsArr: any;
   customActionSheetOptions = {
-    header: 'Outlets', 
+    header: 'Outlets',
     subHeader: 'Select your outlet',
   };
 
@@ -57,9 +62,7 @@ export class OutletLocationComponent  implements OnInit {
   ngOnInit() {
     this.routerState = this.router.getCurrentNavigation()?.extras.state;
     console.log('routerState-->> ', this.routerState);
-    
   }
-
 
   async printCurrentPosition() {
     try {
@@ -80,10 +83,10 @@ export class OutletLocationComponent  implements OnInit {
     // this.center.lat = 22.362547
     // this.center.lng = 87.504532
 
-  //   // setTimeout(() => {
-  //   // await this.createMap();
-  //   // }, 1000);
-  };
+    //   // setTimeout(() => {
+    //   // await this.createMap();
+    //   // }, 1000);
+  }
 
   async createMap() {
     // this.center
@@ -156,11 +159,7 @@ export class OutletLocationComponent  implements OnInit {
     this.refreshService.setRefresh(true);
   }
 
-  
-
   // /"@capacitor/filesystem": "^5.0.5",
-
-  
 
   // ngAfterViewInit(){
   //   this.printCurrentPosition();
@@ -262,8 +261,7 @@ export class OutletLocationComponent  implements OnInit {
       });
   }
 
-
-  goToNextPage(){
+  goToNextPage() {
     console.log('Before payload-->> ', this.routerState);
     this.routerState['latitude'] = this.currLocLatitude;
     this.routerState['longitude'] = this.currLocLongitude;
@@ -273,14 +271,16 @@ export class OutletLocationComponent  implements OnInit {
     // }
     // this.routerState?.longitude = this.currLocLongitude;
     console.log('payload-->> ', this.routerState);
-    
-    const navigationExtras : NavigationExtras = {
-        state : this.routerState
-    }
-    this.router.navigate(['main/retailing/outlet/add-outlet/outlet-location/outlet-image'],navigationExtras)
+
+    const navigationExtras: NavigationExtras = {
+      state: this.routerState,
+    };
+    this.router.navigate(
+      ['main/retailing/outlet/add-outlet/outlet-location/outlet-image'],
+      navigationExtras
+    );
   }
 
- 
   ionViewWillEnter() {
     // if (!this.mapReady) {
     //   console.log('map is creating for the second');
@@ -296,5 +296,4 @@ export class OutletLocationComponent  implements OnInit {
     this.destroyMap();
     this.mapReady = false;
   }
-
 }

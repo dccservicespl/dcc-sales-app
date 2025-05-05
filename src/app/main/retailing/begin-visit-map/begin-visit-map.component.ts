@@ -21,7 +21,7 @@ import { RetailingService } from '../service/retailing.service';
   selector: 'app-begin-visit-map',
   templateUrl: './begin-visit-map.component.html',
   styleUrls: ['./begin-visit-map.component.scss'],
-  providers:[DatePipe]
+  providers: [DatePipe],
 })
 export class BeginVisitMapComponent {
   coordinates: any;
@@ -36,12 +36,13 @@ export class BeginVisitMapComponent {
   mapReady = false;
   procceedButton: boolean = false;
   locationAccuracy: any;
-  outlet:any
+  outlet: any;
 
-  startTimeActivity:any;
-  userDetails:any;
-  outlet1:any;
-  beatId:any;
+  startTimeActivity: any;
+  userDetails: any;
+  outlet1: any;
+  beatId: any;
+  planDetails: any;
 
   constructor(
     private attendanceService: AttendanceService,
@@ -56,10 +57,13 @@ export class BeginVisitMapComponent {
     private platform: Platform
   ) {
     // this.fetchOutlets();
-    
+
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
     this.outlet1 = JSON.parse(localStorage.getItem('outlet') || '');
-    this.beatId = JSON.parse(localStorage.getItem('beatId') || '');
+    // this.beatId = JSON.parse(localStorage.getItem('beatId') || '');
+    const storedPlan = localStorage.getItem('tourPlanDtlId');
+    this.planDetails = storedPlan ? JSON.parse(storedPlan) : null;
+    this.beatId = this.planDetails?.beatTypeMapiing?.beatId?.id;
     this.outlet = JSON.parse(localStorage.getItem('outlet') || '');
 
     this.platform.backButton.subscribeWithPriority(10, () => {
@@ -403,7 +407,7 @@ export class BeginVisitMapComponent {
     //   this.ngAfterViewInit()
     // }
     // );
-    console.log("Button clicked");
+    console.log('Button clicked');
     this.printCurrentPosition().then((res) => {
       this.createMap();
     });
@@ -424,7 +428,10 @@ export class BeginVisitMapComponent {
 
   ionViewDidEnter() {
     // this.fetchOutlets();
-    localStorage.setItem('startTimeStamp', JSON.stringify(new Date().toISOString()));
+    localStorage.setItem(
+      'startTimeStamp',
+      JSON.stringify(new Date().toISOString())
+    );
     this.checkCurrentLocation();
   }
   async requestGeoPermissions() {
@@ -490,78 +497,90 @@ export class BeginVisitMapComponent {
     }
   }
 
-  goDistributorPage(){
+  goDistributorPage() {
     const payload = {
       outletdistance: (this.distance * 1000).toFixed(2),
-      orderType: 'Physical Visit'
-    }
+      orderType: 'Physical Visit',
+    };
 
-    const navigationExtras : NavigationExtras = {
-      state : payload
-    }
+    const navigationExtras: NavigationExtras = {
+      state: payload,
+    };
 
     console.log('Payload-->> ', navigationExtras);
-    
+
     // setTimeout(() => {
-      this.router.navigate(['/main/retailing/distributor-list'], navigationExtras);
+    this.router.navigate(
+      ['/main/retailing/distributor-list'],
+      navigationExtras
+    );
     // }, 1000);
   }
 
-  async goToBackPage(){
-    this.alertController.create({
-      // header: 'Store Check-Out',
-      // subHeader: 'Enter information requested',
-      message: 'Are you sure you want to Exit?',
-      buttons: [
-        {
-          text: 'Cancel',
-          handler: (data: any) => {
-            console.log('Canceled', data);
-          }
-        },
-        {
-          text: 'Ok',
-          handler: async (data: any) => {
-            this.saveActivity();
-            this.router.navigate(['/main/retailing/outlet-dashboard', this.outlet?.id])
-          }
-        }
-      ]
-    }).then((res:any) => {
-      res.present();
-    });
+  async goToBackPage() {
+    this.alertController
+      .create({
+        // header: 'Store Check-Out',
+        // subHeader: 'Enter information requested',
+        message: 'Are you sure you want to Exit?',
+        buttons: [
+          {
+            text: 'Cancel',
+            handler: (data: any) => {
+              console.log('Canceled', data);
+            },
+          },
+          {
+            text: 'Ok',
+            handler: async (data: any) => {
+              this.saveActivity();
+              this.router.navigate([
+                '/main/retailing/outlet-dashboard',
+                this.outlet?.id,
+              ]);
+            },
+          },
+        ],
+      })
+      .then((res: any) => {
+        res.present();
+      });
   }
-  
-  
-  saveActivity(){
-    const tourPlanDtlId:any = localStorage.getItem('tourPlanDtlId');
-    this.startTimeActivity = JSON.parse(localStorage.getItem('startTimeStamp') || ''); 
+
+  saveActivity() {
+    const tourPlanDtlId: any = localStorage.getItem('tourPlanDtlId');
+    this.startTimeActivity = JSON.parse(
+      localStorage.getItem('startTimeStamp') || ''
+    );
     const payloadFinal = {
-    systemRemarks : 'Distance from outlet is: '+ this.distance + ' m',
-    activityDate: new Date(),
-    startTimeDate : this.startTimeActivity,
-    endTimeDate : new Date().toISOString(),
-    dailyActivityId: {id: 2},
-    // soBeatTypeMapping : {
-    //   id: +tourPlanDtlId,
-    // },
-    tourPlanDtlId : (tourPlanDtlId !== '' || tourPlanDtlId !== null) ? { id: +tourPlanDtlId } : null,
-    soId: {
-        id: this.userDetails?.userId
-    },
-    beatId: this.beatId,
-    outletId: this.outlet1?.id
-    }
+      systemRemarks: 'Distance from outlet is: ' + this.distance + ' m',
+      activityDate: new Date(),
+      startTimeDate: this.startTimeActivity,
+      endTimeDate: new Date().toISOString(),
+      dailyActivityId: { id: 2 },
+      // soBeatTypeMapping : {
+      //   id: +tourPlanDtlId,
+      // },
+      tourPlanDtlId:
+        tourPlanDtlId !== '' || tourPlanDtlId !== null
+          ? { id: +tourPlanDtlId }
+          : null,
+      soId: {
+        id: this.userDetails?.userId,
+      },
+      beatId: this.beatId,
+      outletId: this.outlet1?.id,
+    };
     // }
     console.log('payload', payloadFinal);
-    
+
     // payload.dailyActivityId = {"id": this.routerState['orderType'] === 'Physical Visit' ? 1 : 7}
     // return
-    if(payloadFinal){
-      this.retailService.saveSoActivity(payloadFinal).subscribe((res:any)=> {
-        if(res.status === 200){
+    if (payloadFinal) {
+      this.retailService.saveSoActivity(payloadFinal).subscribe((res: any) => {
+        if (res.status === 200) {
           console.log(res?.data);
-          localStorage.setItem('outletActivity','');
+          localStorage.setItem('outletActivity', '');
           localStorage.removeItem('startTimeStamp');
           // this.presentToast(
           //   `Your order entry saved successfully.`
@@ -572,11 +591,9 @@ export class BeginVisitMapComponent {
           // this.router.navigate([`main/retailing/outlet-dashboard/${this.outlet1.id}`])
         }
       }),
-      (err:any) => {
-        console.log(err);
-        
-      }
+        (err: any) => {
+          console.log(err);
+        };
     }
   }
-
 }

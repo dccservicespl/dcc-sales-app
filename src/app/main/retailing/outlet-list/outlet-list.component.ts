@@ -20,7 +20,7 @@ export class OutletListComponent {
     private alertController: AlertController
   ) {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
-    this.beat = JSON.parse(localStorage.getItem('beat') || '');
+    // this.beat = JSON.parse(localStorage.getItem('beat') || '');
     this.planDetails = JSON.parse(localStorage.getItem('tourPlanDtlId') || '');
   }
 
@@ -80,12 +80,12 @@ export class OutletListComponent {
         }),
         map((res: any) => {
           this.segmentsList = [...new Set(this.segmentsList)];
-          console.log(this.segmentsList);
+          console.log('segement List->', this.segmentsList);
           return res;
         }),
         map((res: any) => {
           // this.segmentChangedDefault('Not Visited');
-          console.log(res);
+          console.log('Result--->', res);
 
           const soOutletvisitTypes: string[] = res.map(
             (elem: any) => elem?.soOutletvisitType

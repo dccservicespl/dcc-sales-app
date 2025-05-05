@@ -1,6 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, NavigationExtras, Router } from '@angular/router';
-import { AlertController, AnimationController, LoadingController, Platform } from '@ionic/angular';
+import {
+  AlertController,
+  AnimationController,
+  LoadingController,
+  Platform,
+} from '@ionic/angular';
 import { map } from 'rxjs';
 import { RetailingService } from '../service/retailing.service';
 import { DatePipe } from '@angular/common';
@@ -10,21 +15,22 @@ import { HttpService } from 'src/app/shared/service/http.service';
   selector: 'app-outlet-dashboard',
   templateUrl: './outlet-dashboard.component.html',
   styleUrls: ['./outlet-dashboard.component.scss'],
-  providers: [DatePipe]
+  providers: [DatePipe],
 })
-export class OutletDashboardComponent  {
-
-  attendance:any
-  outlet:any
-  beatId:any
+export class OutletDashboardComponent {
+  attendance: any;
+  outlet: any;
+  beatId: any;
   userDetails: any;
   attendanceButton: boolean = true;
   outletDtl: any;
   totalOfLastFiveOrders = 0;
-  outletImglink:any
-  outletImg:any='';
-  constructor(private route : Router,
-    private activatedRoute : ActivatedRoute,
+  outletImglink: any;
+  outletImg: any = '';
+  planDetails: any;
+  constructor(
+    private route: Router,
+    private activatedRoute: ActivatedRoute,
     private retailingService: RetailingService,
     private loadingController: LoadingController,
     private datePipe: DatePipe,
@@ -32,81 +38,80 @@ export class OutletDashboardComponent  {
     private animationCtrl: AnimationController,
     private platform: Platform,
     private httpService: HttpService
-  ) { 
+  ) {
     this.outlet = JSON.parse(localStorage.getItem('outlet') || '');
-    this.beatId = JSON.parse(localStorage.getItem('beatId') || '');
+    // this.beatId = JSON.parse(localStorage.getItem('beatId') || '');
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
+    const storedPlan = localStorage.getItem('tourPlanDtlId');
+    this.planDetails = storedPlan ? JSON.parse(storedPlan) : null;
+    this.beatId = this.planDetails?.beatTypeMapiing?.beatId?.id;
     this.hardWareBackPress();
-    localStorage.setItem('startTimeStamp','');
-     }
+    localStorage.setItem('startTimeStamp', '');
+  }
 
-
-  ionViewDidEnter(){
+  ionViewDidEnter() {
     // this.outletImglink = this.outlet?.outletImageLink
     // console.log("Img url",this.outletImglink);
-    
+
     this.attendance = JSON.parse(localStorage?.getItem('attendance') || 'null');
     console.log(this.attendance);
-    
+
     // return
     this.callOutletDetails().subscribe({});
-    if(this.attendance !== null){
-      this.checkTodaysAttendance(this.attendance );
+    if (this.attendance !== null) {
+      this.checkTodaysAttendance(this.attendance);
     }
-    
-    this.loadingController.create({
-      message: 'Loading...'
-    }).then((loading:any) => {
-      loading.present();
-      console.log();
-      // const outletActivity = JSON.parse(localStorage?.getItem('outletActivity') || '');
-      // if(outletActivity === ''){
-      //   // this.saveLogAndActivity();
-      // }
-      loading.dismiss()
-    })
-    
-  
+
+    this.loadingController
+      .create({
+        message: 'Loading...',
+      })
+      .then((loading: any) => {
+        loading.present();
+        console.log();
+        // const outletActivity = JSON.parse(localStorage?.getItem('outletActivity') || '');
+        // if(outletActivity === ''){
+        //   // this.saveLogAndActivity();
+        // }
+        loading.dismiss();
+      });
   }
-  checkTodaysAttendance(data:any) {
-    if(data?.date === this.datePipe.transform(new Date(), 'YYYY-MM-dd')){
+  checkTodaysAttendance(data: any) {
+    if (data?.date === this.datePipe.transform(new Date(), 'YYYY-MM-dd')) {
       this.attendanceButton = false;
-    }else{
+    } else {
       this.attendanceButton = true;
     }
-    
   }
   saveLogAndActivity() {
     const payload = {
-      "activityDate": new Date().toISOString(),
-      "startTimeDate": new Date().toISOString(),
-      "soId": {
-          "id": this.userDetails?.userId
+      activityDate: new Date().toISOString(),
+      startTimeDate: new Date().toISOString(),
+      soId: {
+        id: this.userDetails?.userId,
       },
-      "dailyActivityId": {
-          "id": 1
+      dailyActivityId: {
+        id: 1,
       },
-      "tourPlanDtlId": {
-          "id" : JSON.parse(localStorage.getItem('tourPlanDtlId') || '')
+      tourPlanDtlId: {
+        id: JSON.parse(localStorage.getItem('tourPlanDtlId') || ''),
       },
-      "beatId" : this.beatId,
-      "outletId": +this.activatedRoute.snapshot.params['id']
-    }
+      beatId: this.beatId,
+      outletId: +this.activatedRoute.snapshot.params['id'],
+    };
     console.log('payload-->> ', payload);
 
-    if(payload){
-      this.retailingService.saveSoActivity(payload).subscribe((res:any)=> {
-        if(res.status === 200){
+    if (payload) {
+      this.retailingService.saveSoActivity(payload).subscribe((res: any) => {
+        if (res.status === 200) {
           console.log(res?.data);
           // localStorage.setItem('outletActivity',JSON.stringify(res?.data));
         }
       }),
-      (err:any) => {
-        console.log(err);
-        
-      }
+        (err: any) => {
+          console.log(err);
+        };
     }
-    
   }
 
   callOutletDetails() {
@@ -114,26 +119,31 @@ export class OutletDashboardComponent  {
       soId: this.userDetails?.userId,
       outletId: this.activatedRoute.snapshot.params['id'],
       beatId: this.beatId,
-      monYr: this.getCurrentMonYr()
-    }
+      monYr: this.getCurrentMonYr(),
+    };
     const response$ = this.retailingService.fetchOutletDetails(payload)?.pipe(
-      map((res:any) => {
-        if(res.status === 200){
+      map((res: any) => {
+        if (res.status === 200) {
           console.log(res?.data);
           this.outletDtl = res?.data;
           // console.log(this.outlet?.outlet_image.split('outlet\\')[1]);
-    
-          this.outletImg = this.httpService.baseUrl + `/master/showMedia?imageName=${res?.data?.outlet_image.split('outlet/')[1]}&formType=OUTLET`;
- 
-          if(res?.data?.last_5_orders?.length > 0){
-            this.totalOfLastFiveOrders = res?.data?.last_5_orders.map((a:any) => +a?.totalAmountOfItem).reduce(function(a:any, b:any)
-            {
-              return a + b;
-            });
+
+          this.outletImg =
+            this.httpService.baseUrl +
+            `/master/showMedia?imageName=${
+              res?.data?.outlet_image.split('outlet/')[1]
+            }&formType=OUTLET`;
+
+          if (res?.data?.last_5_orders?.length > 0) {
+            this.totalOfLastFiveOrders = res?.data?.last_5_orders
+              .map((a: any) => +a?.totalAmountOfItem)
+              .reduce(function (a: any, b: any) {
+                return a + b;
+              });
           }
         }
       })
-    )
+    );
 
     return response$;
   }
@@ -144,54 +154,56 @@ export class OutletDashboardComponent  {
     return `${year}-${month}`;
   }
 
-
-  gotoAttendance(){
+  gotoAttendance() {
     this.route.navigate(['/main/attendance']);
-
   }
 
-  gotoBeginVisitmap(){
-    this.route.navigate(['/main/retailing/outlet-dashboard/begin-visit-map',this.outlet.id]);
+  gotoBeginVisitmap() {
+    this.route.navigate([
+      '/main/retailing/outlet-dashboard/begin-visit-map',
+      this.outlet.id,
+    ]);
   }
-  goToOutletList(){
-    this.route.navigate(['/main/retailing/outlet-list',this.beatId]);
+  goToOutletList() {
+    this.route.navigate(['/main/retailing/outlet-list', this.beatId]);
   }
 
-  hardWareBackPress(){
+  hardWareBackPress() {
     this.platform.backButton.subscribeWithPriority(10, () => {
       this.goToBackPage();
       // processNextHandler();
     });
   }
 
-  goToBackPage(){
-    this.alertController.create({
-      // header: 'Store Check-Out',
-      // subHeader: 'Enter information requested',
-      message: 'Are you sure you want to Exit?',
-      buttons: [
-        {
-          text: 'Cancel',
-          handler: (data: any) => {
-            console.log('Canceled', data);
-          }
-        },
-        {
-          text: 'Ok',
-          handler:() => {
-            // localStorage.setItem('outletActivity',JSON.stringify(""));
-            this.route.navigate(['/main/retailing/outlet-list', this.beatId]);
-          }
-        }
-      ]
-    }).then((res:any) => {
-      res.present();
-    });
+  goToBackPage() {
+    this.alertController
+      .create({
+        // header: 'Store Check-Out',
+        // subHeader: 'Enter information requested',
+        message: 'Are you sure you want to Exit?',
+        buttons: [
+          {
+            text: 'Cancel',
+            handler: (data: any) => {
+              console.log('Canceled', data);
+            },
+          },
+          {
+            text: 'Ok',
+            handler: () => {
+              // localStorage.setItem('outletActivity',JSON.stringify(""));
+              this.route.navigate(['/main/retailing/outlet-list', this.beatId]);
+            },
+          },
+        ],
+      })
+      .then((res: any) => {
+        res.present();
+      });
   }
-  
-  
+
   enterAnimation = (baseEl: HTMLElement) => {
-    const root:any= baseEl.shadowRoot;
+    const root: any = baseEl.shadowRoot;
 
     const backdropAnimation = this.animationCtrl
       .create()
@@ -218,28 +230,30 @@ export class OutletDashboardComponent  {
     return this.enterAnimation(baseEl).direction('reverse');
   };
 
-  byCallOrder(){
+  byCallOrder() {
     // [routerLink]="['/main/retailing/outlet-dashboard/distributor-list']"
-    localStorage.setItem('startTimeStamp', JSON.stringify(new Date().toISOString()));
+    localStorage.setItem(
+      'startTimeStamp',
+      JSON.stringify(new Date().toISOString())
+    );
     const payload = {
-      outletdistance: "",
-      orderType: 'Phone Call'
-    }
+      outletdistance: '',
+      orderType: 'Phone Call',
+    };
 
-    const navigationExtras : NavigationExtras = {
-      state : payload
-    }
+    const navigationExtras: NavigationExtras = {
+      state: payload,
+    };
 
     console.log('Payload-->> ', navigationExtras);
-    
+
     // setTimeout(() => {
-      this.route.navigate(['/main/retailing/distributor-list'], navigationExtras);
+    this.route.navigate(['/main/retailing/distributor-list'], navigationExtras);
   }
 
-  getImgUri(){
+  getImgUri() {
     console.log(this.outlet?.outlet_image);
 
     // return this.httpService.baseUrl + `/master/showMedia?imageName=${this.outlet?.outlet_image.split('outlet\\')[0]}&formType=OUTLET`;
   }
-  
 }

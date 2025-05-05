@@ -15,15 +15,22 @@ export class NoOrderResonComponent {
   beatId: any;
   outletId: any;
   userDtl: any;
-  constructor(private retailingService: RetailingService, private router: Router,
-    private toastController: ToastController, private alertController: AlertController,
+  planDetails: any;
+  constructor(
+    private retailingService: RetailingService,
+    private router: Router,
+    private toastController: ToastController,
+    private alertController: AlertController,
     private platform: Platform
   ) {
     this.noResonSubCategory(0);
     // this.existingOutletActivity = JSON.parse(localStorage.getItem('outletActivity') || '');
     // console.log('this.existingOutletActivity-->> ', this.existingOutletActivity);
     this.outletId = JSON.parse(localStorage.getItem('outlet') || '');
-    this.beatId = JSON.parse(localStorage.getItem('beatId') || '');
+    // this.beatId = JSON.parse(localStorage.getItem('beatId') || '');
+    const storedPlan = localStorage.getItem('tourPlanDtlId');
+    this.planDetails = storedPlan ? JSON.parse(storedPlan) : null;
+    this.beatId = this.planDetails?.beatTypeMapiing?.beatId?.id;
     this.userDtl = JSON.parse(localStorage.getItem('userDetails') || '');
 
     this.platform.backButton.subscribeWithPriority(10, () => {
@@ -32,50 +39,51 @@ export class NoOrderResonComponent {
   }
 
   noOrderReason: any[] = [
-  //   {
-  //     id: 1,
-  //     name: 'Product Related Issue',
-  //   },
-  //   {
-  //     id: 2,
-  //     name: 'Distributor Related Issue',
-  //   },
-  //   {
-  //     id: 3,
-  //     name: 'Company Related Issue',
-  //   },
-  //   {
-  //     id: 4,
-  //     name: 'Competitior Related Issue',
-  //   },
-  //   {
-  //     id: 5,
-  //     name: 'Shop Related Issue',
-  //   },
-  //   {
-  //     id: 6,
-  //     name: 'More Factors',
-  //   },
+    //   {
+    //     id: 1,
+    //     name: 'Product Related Issue',
+    //   },
+    //   {
+    //     id: 2,
+    //     name: 'Distributor Related Issue',
+    //   },
+    //   {
+    //     id: 3,
+    //     name: 'Company Related Issue',
+    //   },
+    //   {
+    //     id: 4,
+    //     name: 'Competitior Related Issue',
+    //   },
+    //   {
+    //     id: 5,
+    //     name: 'Shop Related Issue',
+    //   },
+    //   {
+    //     id: 6,
+    //     name: 'More Factors',
+    //   },
   ];
 
-  reasonList:any
-  showSubReason:boolean=false
-  rootreasonName!:string
+  reasonList: any;
+  showSubReason: boolean = false;
+  rootreasonName!: string;
 
-
-  noResonSubCategory(id: number, reasonName ?: any ) {
+  noResonSubCategory(id: number, reasonName?: any) {
     console.log(id);
     // const selectedReason = this.noOrderReason.find(reason => reason.id === id);
     // this.rootreasonName = selectedReason ? selectedReason.name : ''
-    if(id !== 0){
-      this.rootreasonName = reasonName
+    if (id !== 0) {
+      this.rootreasonName = reasonName;
     }
-    
-    this.retailingService.fetchNoReasonCategory(id)?.pipe(
+
+    this.retailingService
+      .fetchNoReasonCategory(id)
+      ?.pipe(
         map((res: any) => {
           if (res.status === 200) {
             console.log(res.data);
-            return res.data; 
+            return res.data;
           } else {
             throw new Error('Unexpected status code');
           }
@@ -87,97 +95,108 @@ export class NoOrderResonComponent {
       )
       .subscribe({
         next: (data: any) => {
-          if(id === 0){
+          if (id === 0) {
             this.noOrderReason = data;
             this.showSubReason = false;
-          }else{
+          } else {
             this.reasonList = data;
-            this.showSubReason = true
-            console.log("reasonList---->",this.reasonList);
+            this.showSubReason = true;
+            console.log('reasonList---->', this.reasonList);
           }
-          
         },
-        error: (error: any) => {
-        }
+        error: (error: any) => {},
       });
   }
 
-  submitNoOrder(reason:any){
-    if(reason){
+  submitNoOrder(reason: any) {
+    if (reason) {
       this.saveActivity(reason);
     }
   }
 
-  
-
-
-  startTimeActivity = JSON.parse(localStorage.getItem('startTimeStamp') || ''); 
+  startTimeActivity = JSON.parse(localStorage.getItem('startTimeStamp') || '');
   outlet1 = JSON.parse(localStorage.getItem('outlet') || '');
-  saveActivity(reason:any){
-    const tourPlanDtlId:any = localStorage.getItem('tourPlanDtlId');
+  saveActivity(reason: any) {
+    const tourPlanDtlId: any = localStorage.getItem('tourPlanDtlId');
 
     const payloadFinal = {
-    systemRemarks : 'No Order Reasson: ' + this.rootreasonName + ' --> ' + reason?.noOrderReason,
-    activityDate: new Date().toISOString(),
-    startTimeDate : this.startTimeActivity,
-    endTimeDate : new Date().toISOString(),
-    dailyActivityId: {id: 6},
-    tourPlanDtlId : (tourPlanDtlId !== '' || tourPlanDtlId !== null) ? { id: +tourPlanDtlId } : null,
-    soId: {
-        id: this.userDtl?.userId
-    },
-    beatId: this.beatId,
-    outletId: this.outlet1?.id
-    }
+      systemRemarks:
+        'No Order Reasson: ' +
+        this.rootreasonName +
+        ' --> ' +
+        reason?.noOrderReason,
+      activityDate: new Date().toISOString(),
+      startTimeDate: this.startTimeActivity,
+      endTimeDate: new Date().toISOString(),
+      dailyActivityId: { id: 6 },
+      tourPlanDtlId:
+        tourPlanDtlId !== '' || tourPlanDtlId !== null
+          ? { id: this.planDetails?.id }
+          : null,
+      soId: {
+        id: this.userDtl?.userId,
+      },
+      beatId: this.beatId,
+      outletId: this.outlet1?.id,
+    };
     // }
     console.log('reason', reason);
-    
+
     // payload.dailyActivityId = {"id": this.routerState['orderType'] === 'Physical Visit' ? 1 : 7}
     // return
-    if(payloadFinal){
-      this.retailingService.saveSoActivity(payloadFinal).subscribe((res:any)=> {
-        if(res.status === 200){
-          console.log(res?.data);
-          localStorage.setItem('outletActivity','');
-          localStorage.removeItem('startTimeStamp');
-          this.router.navigate(['/main/retailing/outlet-dashboard',this.outlet1?.id]);
-          this.presentToast('No reason record saved successfully.')
-          // main/retailing/outlet/add-outlet
-        }
-      }),
-      (err:any) => {
-        console.log(err);
-        
-      }
+    if (payloadFinal) {
+      this.retailingService
+        .saveSoActivity(payloadFinal)
+        .subscribe((res: any) => {
+          if (res.status === 200) {
+            console.log(res?.data);
+            localStorage.setItem('outletActivity', '');
+            localStorage.removeItem('startTimeStamp');
+            this.router.navigate([
+              // '/main/retailing/outlet-dashboard',
+              // this.outlet1?.id,
+              '/main/retailing/outlet-list',
+              this.planDetails?.beatTypeMapiing?.beatId?.id,
+            ]);
+
+            this.presentToast('No reason record saved successfully.');
+            // main/retailing/outlet/add-outlet
+          }
+        }),
+        (err: any) => {
+          console.log(err);
+        };
     }
   }
 
-
-  toggleShowReason(){
-    if(this.showSubReason)
-        this.showSubReason =false  
-    else 
-        this.goToBackPage();
+  toggleShowReason() {
+    if (this.showSubReason) this.showSubReason = false;
+    else this.goToBackPage();
   }
 
   async goToBackPage() {
-    this.alertController.create({
-      message: 'Are you sure Exit? Yout Data will be lost!',
-      buttons: [
-        {
-          text: 'Cancel',
-          handler: (data: any) => {},
-        },
-        {
-          text: 'Ok',
-          handler: async (data: any) => {
-            this.router.navigate(['/main/retailing/outlet-dashboard',this.outletId?.id])
+    this.alertController
+      .create({
+        message: 'Are you sure Exit? Yout Data will be lost!',
+        buttons: [
+          {
+            text: 'Cancel',
+            handler: (data: any) => {},
           },
-        },
-      ],
-    }).then((res:any) => {
-      res.present();
-    })
+          {
+            text: 'Ok',
+            handler: async (data: any) => {
+              this.router.navigate([
+                '/main/retailing/outlet-dashboard',
+                this.outletId?.id,
+              ]);
+            },
+          },
+        ],
+      })
+      .then((res: any) => {
+        res.present();
+      });
   }
 
   async presentToast(smg: any) {
@@ -189,5 +208,4 @@ export class NoOrderResonComponent {
 
     await toast.present();
   }
-
 }

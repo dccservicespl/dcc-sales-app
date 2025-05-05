@@ -32,7 +32,9 @@ export class DashboardPageComponent {
     private retailingService: RetailingService
   ) {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
-    this.planDetails = JSON.parse(localStorage.getItem('tourPlanDtlId') || '');
+    const storedPlan = localStorage.getItem('tourPlanDtlId');
+    this.planDetails = storedPlan ? JSON.parse(storedPlan) : null;
+    // this.planDetails = JSON.parse(localStorage.getItem('tourPlanDtlId') || '');
   }
 
   ionViewDidEnter() {
@@ -46,13 +48,20 @@ export class DashboardPageComponent {
       .then((loading) => {
         loading.present();
       });
-    this.checkTodaysTourPlan()?.subscribe({});
-    this.soName = this.userDetails.userName;
-    console.log(this.soName);
-    const tourPlanId = this.planDetails?.beatTypeMapiing?.beatId?.id;
-    if (tourPlanId) {
-      this.features[0].routing = `/main/retailing/outlet-list/${tourPlanId}`;
-    }
+    this.checkTodaysTourPlan()?.subscribe({
+      next: () => {
+        const storedPlan = localStorage.getItem('tourPlanDtlId');
+        this.planDetails = storedPlan ? JSON.parse(storedPlan) : null;
+        this.soName = this.userDetails.userName;
+        console.log(this.soName);
+        const tourPlanId = this.planDetails?.beatTypeMapiing?.beatId?.id;
+        if (tourPlanId) {
+          this.features[0].routing = `/main/retailing/outlet-list/${tourPlanId}`;
+        }
+      },
+    });
+
+    // /main/retailing/outlet-list/578
   }
 
   checkTodaysTourPlan() {
@@ -104,7 +113,7 @@ export class DashboardPageComponent {
       src: 'assets/images/retailing.png',
       page: '',
       // routing: '/main/retailing/beat-list',
-      routing: '',
+      // routing: '',
       boxclass: 'color_box8',
     },
     {
