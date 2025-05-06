@@ -57,6 +57,8 @@ export class DashboardPageComponent {
         const tourPlanId = this.planDetails?.beatTypeMapiing?.beatId?.id;
         if (tourPlanId) {
           this.features[0].routing = `/main/retailing/outlet-list/${tourPlanId}`;
+        } else {
+          this.features[0].routing = `/main/retailing/outlet-list/01`;
         }
       },
     });
