@@ -61,13 +61,7 @@
                 }}
               </h2>
               <section class="card-section">
-                <ion-row
-                  class="Beat-section"
-                  [class.disabled-box]="
-                    tourForm.get('planStatus')?.value === 'Approval Pending' ||
-                    'Approved'
-                  "
-                >
+                <ion-row class="Beat-section">
                   <ion-col size="4">
                     <!-- {{tourplanDtl.value?.color}}
                   <div class="tourPlan_box1" [ngClass]='tourplanDtl.value?.color'>
@@ -84,10 +78,6 @@
                       id="{{ 'open-modal-edit' + i }}"
                       expand="block"
                       [ngClass]="tourPlan.value?.color"
-                      (click)="onPlanBoxClick(i)"
-                      [class.disabled-box]="
-                        tourForm.get('planStatus')?.value === 'Approval Pending'
-                      "
                     >
                       <div class="button3">
                         {{ tourPlan.value?.tourPlanActivityName }}

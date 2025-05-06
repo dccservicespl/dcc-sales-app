@@ -608,7 +608,7 @@ export class CreateTourplanComponent implements OnInit {
     payload.planStatus = 'Approval Pending';
 
     let hasMissingActivity = false;
-
+    console.log(this.tourForm.value);
     // Check each tourPlanDtl row
     this.tourPlanDtlVo.controls.forEach((ctrl) => {
       const isMissing = !ctrl.get('tourPlanActivityName')?.value;

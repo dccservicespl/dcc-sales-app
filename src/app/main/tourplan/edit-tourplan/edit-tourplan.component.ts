@@ -133,18 +133,23 @@ export class EditTourplanComponent implements OnInit {
       id: data?.id,
       planDate: [this.datePipe.transform(data?.planDate, 'YYYY-MM-dd')],
       planDateDisplay: [data?.planDate],
-      beatId: data?.beatId != null ? { id: data?.beatId?.id } : null,
+      beatId:
+        data?.soBeatTypeMapping?.beatId != null
+          ? { id: data?.soBeatTypeMapping?.beatId?.id }
+          : null,
       joinWorkUserId:
         data?.joinWorkUserId != null ? { id: data?.joinWorkUserId?.id } : null,
       tourPlanActivityMstId: { id: data?.tourPlanActivityMstId?.id },
       tourPlanActivityName: data?.tourPlanActivityMstId?.tourPlanActivityName,
       userReason: [''],
       planDetails: data?.planDetails,
+      updateDetails: data?.planDetails,
       userSelected: [false],
       color: [this.getColorForActivity(data?.tourPlanActivityMstId)],
-      beatTypeId: [data?.beatTypeId?.id],
-      beatTypeNameDisplay: [data?.beatTypeId],
-      soBeatTypeMapping: [data?.soBeatTypeMapping?.id],
+      beatTypeId: { id: data?.soBeatTypeMapping?.beatTypeId?.id },
+      beatTypeNameDisplay: [data?.soBeatTypeMapping?.beatTypeId?.beatType],
+      soBeatTypeMapping: { id: data?.soBeatTypeMapping?.id },
+      updateBeatTypeMapping: { id: data?.soBeatTypeMapping?.id },
     });
   }
 
@@ -232,11 +237,13 @@ export class EditTourplanComponent implements OnInit {
       tourPlanActivityName: ['Activity'],
       userReason: [''],
       planDetails: ['', Validators.required],
+      updateDetails: ['', Validators.required],
       userSelected: [false],
       color: '',
       beatTypeId: null,
       beatTypeNameDisplay: [''],
       soBeatTypeMapping: [''],
+      updateBeatTypeMapping: [''],
     });
   }
 
@@ -339,7 +346,7 @@ export class EditTourplanComponent implements OnInit {
       soId: {
         id: this.userDetails?.userId,
       },
-      planStatus: 'Submitted',
+      planStatus: 'Draft',
       tourPlanStartDate: date1,
       tourPlanEndDate: date2,
       tourDays: staeRangeArr.length,
@@ -427,10 +434,20 @@ export class EditTourplanComponent implements OnInit {
           beatType
         : beatType
         ? beat?.beatId?.beatName + '-' + beatType
+        : beat?.beatId.beatName,
+      updateDetails: this.tourPlanDtlVo.at(index).get('userSelected')?.value
+        ? this.tourPlanDtlVo.at(index).get('planDetails')?.value +
+          '-' +
+          beat?.beatId?.beatName +
+          '-' +
+          beatType
+        : beatType
+        ? beat?.beatId?.beatName + '-' + beatType
         : beat?.beatId.beatName, // Always concatenate beat and type
       beatTypeId: { id: beat?.beatTypeId?.id }, //? { id: beatType.id } : null,,,,, Auto-patch beat type if it exists
       beatTypeNameDisplay: beatType, //? beatType.fieldName : '' Display beat type
       soBeatTypeMapping: { id: beat.id },
+      updateBeatTypeMapping: { id: beat?.id },
     });
     if (!beatType) {
       this.displayBeatTypeModal = index; // Open modal if no beat type is set
@@ -474,11 +491,13 @@ export class EditTourplanComponent implements OnInit {
     this.modalController.dismiss('open-modal' + index);
     this.tourPlanDtlVo.at(index).patchValue({
       planDetails: comments,
+      updateDetails: comments,
       userSelected: false,
       joinWorkUserId: null,
       beatId: null,
       beatTypeId: null,
       soBeatTypeMapping: null,
+      updateBeatTypeMapping: null,
     });
     this.activityReason = '';
 
@@ -491,6 +510,9 @@ export class EditTourplanComponent implements OnInit {
       // planDetails: user?.fullName,
       joinWorkUserNameDisplay: user?.fullName,
       planDetails: this.tourPlanDtlVo.at(index).get('planDetails')?.value
+        ? +'-' + user?.fullName
+        : user?.fullName,
+      updateDetails: this.tourPlanDtlVo.at(index).get('planDetails')?.value
         ? +'-' + user?.fullName
         : user?.fullName,
       userSelected: true,
