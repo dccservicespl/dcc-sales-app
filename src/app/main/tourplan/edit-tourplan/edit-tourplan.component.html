@@ -8,7 +8,12 @@
       slot="end"
       *ngIf="tourplanDtl?.planStatus.toLowerCase() !== 'approved'"
     >
-      <ion-button class="button3" expand="block" (click)="cancelTourPlan()">
+      <ion-button
+        *ngIf="tourForm.get('planStatus')?.value === 'Approval Pending'"
+        class="button3"
+        expand="block"
+        (click)="cancelTourPlan()"
+      >
         <ion-icon name="close-circle-outline"></ion-icon
         >&nbsp;Cancel</ion-button
       >
@@ -61,7 +66,13 @@
                 }}
               </h2>
               <section class="card-section">
-                <ion-row class="Beat-section">
+                <ion-row
+                  class="Beat-section"
+                  [class.disabled-box]="
+                    tourForm.get('planStatus')?.value === 'Approval Pending' ||
+                    tourForm.get('planStatus')?.value === 'Approved'
+                  "
+                >
                   <ion-col size="4">
                     <!-- {{tourplanDtl.value?.color}}
                   <div class="tourPlan_box1" [ngClass]='tourplanDtl.value?.color'>
@@ -78,6 +89,7 @@
                       id="{{ 'open-modal-edit' + i }}"
                       expand="block"
                       [ngClass]="tourPlan.value?.color"
+                      (click)="onPlanBoxClick(i)"
                     >
                       <div class="button3">
                         {{ tourPlan.value?.tourPlanActivityName }}
@@ -183,6 +195,8 @@
                       [isOpen]="displayRemarksModal === i"
                       [initialBreakpoint]="1"
                       [breakpoints]="[0, 1]"
+                      [swipeToClose]="false"
+                      [backdropDismiss]="false"
                     >
                       <ng-template>
                         <ion-header>
@@ -259,10 +273,6 @@
                     <div
                       class="tourPlan_box2"
                       [ngClass]="tourPlan.value?.color"
-                      (click)="onPlanBoxClick(i)"
-                      [class.disabled-box]="
-                        tourForm.get('planStatus')?.value === 'Approval Pending'
-                      "
                     >
                       <ion-textarea
                         placeholder="Beat / Joints User / Remarks"

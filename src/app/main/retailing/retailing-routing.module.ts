@@ -9,13 +9,13 @@ import { BeginVisitMapComponent } from './begin-visit-map/begin-visit-map.compon
 
 const routes: Routes = [
   {
-    
+
     path: 'beat-list',
     component: BeatListComponent,
 
   },
   {
-    
+
     path: 'outlet-list/:beatId',
     component: OutletListComponent,
 
@@ -50,7 +50,7 @@ const routes: Routes = [
     loadChildren:()=>import('./outlet-module/outlet.module').then(m=>m.OutletModuleModule)
   }
 
- 
+
 
 ];
 

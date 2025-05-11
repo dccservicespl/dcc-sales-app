@@ -58,7 +58,7 @@ export class DashboardPageComponent {
         if (tourPlanId) {
           this.features[0].routing = `/main/retailing/outlet-list/${tourPlanId}`;
         } else {
-          this.features[0].routing = `/main/retailing/outlet-list/01`;
+          this.features[0].routing = `/main/retailing/outlet-list/00`;
         }
       },
     });
