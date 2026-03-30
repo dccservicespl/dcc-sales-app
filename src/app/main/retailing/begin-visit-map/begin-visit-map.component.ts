@@ -96,7 +96,7 @@ export class BeginVisitMapComponent {
         this.outletsArr = res.data?.assotiateOutletList;
         this.handleChange(this.outlet.id);
       },
-      error: (err: any) => {},
+      error: (err: any) => { },
     });
     let userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
     // this.outletsArr = userDetails?.assotiateOutletList;
@@ -297,7 +297,7 @@ export class BeginVisitMapComponent {
       (Math.cos(lat1 * p) *
         Math.cos(lat2 * p) *
         (1 - Math.cos((lon2 - lon1) * p))) /
-        2;
+      2;
     console.log(a);
 
     return 2 * r * Math.asin(Math.sqrt(a));
@@ -511,7 +511,7 @@ export class BeginVisitMapComponent {
 
     // setTimeout(() => {
     this.router.navigate(
-      ['/main/retailing/distributor-list'],
+      ['/main/joint-work/distributor-list'],
       navigationExtras
     );
     // }, 1000);
@@ -535,7 +535,7 @@ export class BeginVisitMapComponent {
             handler: async (data: any) => {
               this.saveActivity();
               this.router.navigate([
-                '/main/retailing/outlet-dashboard',
+                '/main/joint-work/outlet-dashboard',
                 this.outlet?.id,
               ]);
             },

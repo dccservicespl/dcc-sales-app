@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { NavigationExtras, Router } from '@angular/router';
+import { ActivatedRoute, NavigationExtras, Router } from '@angular/router';
 import {
   CameraPreview,
   CameraPreviewOptions,
@@ -14,6 +14,8 @@ import { ImageService } from 'src/app/shared/service/image.service';
   styleUrls: ['./outlet-image.component.scss'],
 })
 export class OutletImageComponent implements OnInit {
+  fromModule: string | null = null;
+  basePath: string = '';
   selectedImage: any = {
     dataUrl: '',
     format: '',
@@ -22,7 +24,16 @@ export class OutletImageComponent implements OnInit {
   };
   routerState: any;
 
-  constructor(private imageService: ImageService, private router: Router) {}
+  constructor(private imageService: ImageService, private router: Router, private activateRoute: ActivatedRoute,) {
+    this.fromModule =
+      this.activateRoute.snapshot.queryParamMap.get('from');
+
+    if (this.fromModule === 'jointWork') {
+      this.basePath = '/main/joint-work';
+    } else {
+      this.basePath = '/main/retailing';
+    }
+  }
 
   ngOnInit() {
     this.routerState = this.router.getCurrentNavigation()?.extras.state;
@@ -97,12 +108,19 @@ export class OutletImageComponent implements OnInit {
   }
 
   goToPreviewPage() {
-    const navigationExtras: NavigationExtras = {
-      state: this.routerState,
-    };
+    // const navigationExtras: NavigationExtras = {
+    //   state: this.routerState,
+    // };
+    // this.router.navigate(
+    //   ['main/retailing/outlet/add-outlet/outlet-location/outlet-image/review'],
+    //   navigationExtras
+    // );
     this.router.navigate(
-      ['main/retailing/outlet/add-outlet/outlet-location/outlet-image/review'],
-      navigationExtras
+      [`${this.basePath}/outlet/add-outlet/outlet-location/outlet-image/review`],
+      {
+        state: this.routerState,
+        queryParams: { from: this.fromModule }
+      }
     );
   }
 }

@@ -156,9 +156,8 @@ export class ShareOrderComponent {
           console.log('Recent Order--->', recentOrder);
           const productsText = recentOrder.orderDtlVo
             .map((item: any, index: number) => {
-              return `${index + 1}. ${item.productId?.productName},${
-                item.productId?.size
-              } ${item.productId?.unit},Mrp ${item.productId?.productMRP}
+              return `${index + 1}. ${item.productId?.productName},${item.productId?.size
+                } ${item.productId?.unit},Mrp ${item.productId?.productMRP}
             Unit Price: ₹${item.productId?.productMRP}
             Qty: ${item.noOfProduct}(Pcs)
             Value: ₹${item.amountOfProduct}`;
@@ -183,11 +182,17 @@ export class ShareOrderComponent {
 
           Total Quantity(Unit): ${recentOrder.totalNoOfItem}(Pcs)
           Total Order Value: ₹${recentOrder.totalAmountOfItem}
-           `;
+           View Order:
+https://ojbherbals.com`;
           console.log('Share Text Preview:\n', shareText);
+          const encodedText = encodeURIComponent(shareText);
+          const url = `https://wa.me/?text=${encodedText}`;
+          window.open(url, '_system');
           await Share.share({
             title: 'Order Details',
             text: shareText,
+            url: `https://ojbherbals.com/?text=${encodedText}`
+
           });
         } else {
           await Share.share({

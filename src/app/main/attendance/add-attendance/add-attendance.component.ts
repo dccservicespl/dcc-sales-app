@@ -39,8 +39,9 @@ export class AddAttendanceComponent implements OnInit {
     this.outlet = JSON.parse(localStorage.getItem('outlet') || '');
     const storedPlan = localStorage.getItem('tourPlanDtlId');
     this.planDetails = storedPlan ? JSON.parse(storedPlan) : null;
-    this.beatId = this.planDetails?.beatTypeMapiing?.beatId?.id;
+    // this.beatId = this.planDetails?.beatTypeMapiing?.beatId?.id;
     //this.beatId = JSON.parse(localStorage.getItem('beatId') || '');
+    this.beatId = this.outlet.beat;
     this.date = this.datePipe.transform(this.date, 'yyyy-MM-dd');
   }
 
@@ -80,7 +81,7 @@ export class AddAttendanceComponent implements OnInit {
     return false;
   }
 
-  async getPicture() {}
+  async getPicture() { }
 
   onUpload(event: any) {
     const imageBlob = this.base64toBlob(event);

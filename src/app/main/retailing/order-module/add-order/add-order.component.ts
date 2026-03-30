@@ -9,7 +9,7 @@ import {
 } from '@ionic/angular';
 import { OverlayEventDetail } from '@ionic/core/components';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { RetailingService } from '../../service/retailing.service';
 
@@ -23,6 +23,8 @@ export class AddOrderComponent implements OnInit {
   @ViewChild(IonModal)
   modal: any;
 
+  fromModule: string | null = null;
+  basePath: string = '';
   productForm: any = new FormGroup({});
 
   segment: string = 'Skin Care';
@@ -57,7 +59,8 @@ export class AddOrderComponent implements OnInit {
     private router: Router,
     private modalCtrl: ModalController,
     private datePipe: DatePipe,
-    private platform: Platform
+    private platform: Platform,
+    private activateRoute: ActivatedRoute,
   ) {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
     // this.outlet = this.userDetails?.assotiateOutletList[0].outlet;
@@ -70,7 +73,8 @@ export class AddOrderComponent implements OnInit {
     this.outlet1 = JSON.parse(localStorage.getItem('outlet') || '');
     const storedPlan = localStorage.getItem('tourPlanDtlId');
     this.planDetails = storedPlan ? JSON.parse(storedPlan) : null;
-    this.beatId = this.planDetails?.beatTypeMapiing?.beatId?.id;
+    // this.beatId = this.planDetails?.beatTypeMapiing?.beatId?.id;
+    this.beatId = this.outlet1.beat;
     // this.platform.backButton.subscribe(() => {
     //   console.log('Back button Pressed');
     // });
@@ -84,6 +88,16 @@ export class AddOrderComponent implements OnInit {
     // this.existingOutletActivity = JSON.parse(localStorage.getItem('outletActivity') || 'null') || '';
     // // JSON.parse(localStorage.getItem('outletActivity') || '');
     // console.log('this.existingOutletActivity-->> ', this.existingOutletActivity);
+
+    this.fromModule =
+      this.activateRoute.snapshot.queryParamMap.get('from') || 'jointWork';
+
+    if (this.fromModule === 'jointWork') {
+      this.basePath = '/main/joint-work';
+    } else {
+      this.basePath = '/main/retailing';
+    }
+
   }
 
   message = '';
@@ -462,7 +476,7 @@ export class AddOrderComponent implements OnInit {
     {
       text: 'OK',
       role: 'confirm',
-      handler: () => {},
+      handler: () => { },
     },
   ];
 
@@ -555,9 +569,16 @@ export class AddOrderComponent implements OnInit {
                 this.modal.dismiss();
                 loading.dismiss();
                 this.presentToast('Order Place Successfully');
+                // this.router.navigate([
+                //   `main/joint-work/outlet-dashboard/${this.outlet1.id}`,
+                // ]);
+
                 this.router.navigate([
-                  `main/retailing/outlet-dashboard/${this.outlet1.id}`,
-                ]);
+                  `${this.basePath}/outlet-dashboard`,
+                  this.outlet1.id
+                ], {
+                  queryParams: { fromModule: this.fromModule }
+                });
 
                 setTimeout(() => {
                   this.saveActivity(res?.data?.id);
@@ -657,10 +678,14 @@ export class AddOrderComponent implements OnInit {
       // soBeatTypeMapping : {
       //   id: +tourPlanDtlId,
       // },
-      tourPlanDtlId:
-        tourPlanDtlId !== '' || tourPlanDtlId !== null
-          ? { id: +tourPlanDtlId?.id }
-          : null,
+      // tourPlanDtlId:
+      //   tourPlanDtlId !== '' || tourPlanDtlId !== null
+      //     ? { id: +tourPlanDtlId?.id }
+      //     : null,
+      tourPlanDtlId: tourPlanDtlId?.id
+        ? { id: +tourPlanDtlId.id }
+        : null,
+
       soId: {
         id: this.userDetails?.userId,
       },
@@ -691,9 +716,17 @@ export class AddOrderComponent implements OnInit {
           this.grandTotal = 0;
           this.totalQuantity = 0;
           this.productForm.reset();
+          // this.router.navigate([
+          //   `main/joint-work/outlet-dashboard/${this.outlet1.id}`,
+          // ]);
+
+
           this.router.navigate([
-            `main/retailing/outlet-dashboard/${this.outlet1.id}`,
-          ]);
+            `${this.basePath}/outlet-dashboard`,
+            this.outlet1.id
+          ], {
+            queryParams: { fromModule: this.fromModule }
+          });
         }
       }),
         (err: any) => {
@@ -811,17 +844,25 @@ export class AddOrderComponent implements OnInit {
         buttons: [
           {
             text: 'Cancel',
-            handler: (data: any) => {},
+            handler: (data: any) => { },
           },
           {
             text: 'Ok',
             handler: async (data: any) => {
               this.showSecondDiv = false;
               this.showFirstDiv = true;
+              // this.router.navigate([
+              //   '/main/joint-work/outlet-dashboard',
+              //   this.outlet1.id,
+              // ]);
+
+
               this.router.navigate([
-                '/main/retailing/outlet-dashboard',
-                this.outlet1.id,
-              ]);
+                `${this.basePath}/outlet-dashboard`,
+                this.outlet1.id
+              ], {
+                queryParams: { fromModule: this.fromModule }
+              });
             },
           },
         ],
@@ -838,7 +879,15 @@ export class AddOrderComponent implements OnInit {
   onNextClick(type: any) {
     if (type === 'next') {
       if (this.totalQuantity <= 0) {
-        this.router.navigate(['/main/retailing/order/no-orderReson']);
+        // this.router.navigate(['/main/joint-work/order/no-orderReson']);
+
+        this.router.navigate([
+          `${this.basePath}/order/no-orderReson`,
+
+        ], {
+          queryParams: { from: this.fromModule }
+        });
+
       } else {
         this.showNextButton = false;
         this.showFirstDiv = false;

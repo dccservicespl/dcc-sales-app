@@ -60,6 +60,8 @@ export class DashboardPageComponent {
         } else {
           this.features[0].routing = `/main/retailing/outlet-list/00`;
         }
+
+        this.features[0].queryParams = { from: 'retailing' };
       },
     });
 
@@ -108,21 +110,56 @@ export class DashboardPageComponent {
     this.router.navigate(['main/retailing/beat-list']);
   }
 
+  // features: any[] = [
+  //   {
+  //     id: 1,
+  //     name: 'Retailing',
+  //     src: 'assets/images/retailing.png',
+  //     page: '',
+  //     // routing: '/main/retailing/beat-list',
+  //     // routing: '',
+  //     boxclass: 'color_box8',
+  //   },
+  //   {
+  //     id: 2,
+  //     name: 'Official Work',
+  //     src: 'assets/images/Official-Work.png',
+  //     page: '',
+  //     routing: '/main/officialWork/officialWorkType',
+  //     boxclass: 'color_box6',
+  //   },
+  //   {
+  //     id: 3,
+  //     name: 'Joint Work',
+  //     src: 'assets/images/joint-work.png',
+  //     page: '',
+  //     routing: '/main/joint-work',
+  //     boxclass: 'color_box5',
+  //   },
+  //   {
+  //     id: 4,
+  //     name: 'Mark Leave',
+  //     src: 'assets/images/mark-leave.png',
+  //     page: '',
+  //     routing: '/main/markleave',
+  //     boxclass: 'color_box4',
+  //   },
+  // ];
+
+
   features: any[] = [
     {
       id: 1,
       name: 'Retailing',
       src: 'assets/images/retailing.png',
-      page: '',
-      // routing: '/main/retailing/beat-list',
-      // routing: '',
+      routing: '', // will be set dynamically
+      queryParams: { from: 'retailing' },
       boxclass: 'color_box8',
     },
     {
       id: 2,
       name: 'Official Work',
       src: 'assets/images/Official-Work.png',
-      page: '',
       routing: '/main/officialWork/officialWorkType',
       boxclass: 'color_box6',
     },
@@ -130,19 +167,19 @@ export class DashboardPageComponent {
       id: 3,
       name: 'Joint Work',
       src: 'assets/images/joint-work.png',
-      page: '',
       routing: '/main/joint-work',
+      queryParams: { from: 'jointWork' },
       boxclass: 'color_box5',
     },
     {
       id: 4,
       name: 'Mark Leave',
       src: 'assets/images/mark-leave.png',
-      page: '',
       routing: '/main/markleave',
       boxclass: 'color_box4',
     },
   ];
+
 
   getGreeting(): void {
     this.currDate = new Date();

@@ -9,27 +9,27 @@ import { Router } from '@angular/router';
   templateUrl: './timeline.component.html',
   styleUrls: ['./timeline.component.scss'],
 })
-export class TimelineComponent  implements OnInit {
+export class TimelineComponent implements OnInit {
 
   userDtl: any;
-  soId:any
+  soId: any
   timelineData: any[] = [];
-  currentDate:any
-  noDataFoundShow:boolean=false;
+  currentDate: any
+  noDataFoundShow: boolean = false;
   selectedDate: any;
 
 
-  constructor(private userService :UserService,private datePipe: DatePipe,
-    private loadingController: LoadingController,private alertController: AlertController,
+  constructor(private userService: UserService, private datePipe: DatePipe,
+    private loadingController: LoadingController, private alertController: AlertController,
     private router: Router,
   ) {
 
     this.userDtl = JSON.parse(localStorage.getItem('userDetails') || '');
-    this.soId=this.userDtl.userId
+    this.soId = this.userDtl.userId
     console.log("So Id ", this.soId);
-     this.currentDate = this.datePipe.transform(new Date(), 'yyyy-MM-dd');
-     console.log("Current Date",this.currentDate);
-     this.selectedDate = this.currentDate;
+    this.currentDate = this.datePipe.transform(new Date(), 'yyyy-MM-dd');
+    console.log("Current Date", this.currentDate);
+    this.selectedDate = this.currentDate;
 
 
   }
@@ -43,7 +43,8 @@ export class TimelineComponent  implements OnInit {
     const payload = {
       soId: this.soId,
       // activityDate: "2024-05-17"
-      activityDate:this.selectedDate
+      // activityDate:this.selectedDate
+      activityDate: this.convertToApiDate(this.selectedDate)
     };
 
     this.userService.fetchTimeLine(payload)?.subscribe({
@@ -53,36 +54,54 @@ export class TimelineComponent  implements OnInit {
         if (data.status === 200) {
           this.timelineData = data.data;
           this.processRepeatedOutlets(data.data);
-          console.log("After store data ",this.timelineData);
-        } else if(data.status === 404) {
+          console.log("After store data ", this.timelineData);
+        } else if (data.status === 404) {
 
-        }else{
+        } else {
           console.error('Failed to fetch:', data.status, data.message);
         }
       },
       error: (error: any) => {
-        this.noDataFoundShow=true
+        this.noDataFoundShow = true
         console.error("Error fetching timeline:", error);
       },
     });
   }
-  changeDate(event:any){
+
+  convertToApiDate(date: string) {
+    if (!date) return date;
+
+    // If already in yyyy-MM-dd, return as is
+    if (date.includes('-') && date.split('-')[0].length === 4) {
+      return date;
+    }
+
+    // Convert dd-MM-yyyy → yyyy-MM-dd
+    const [day, month, year] = date.split('-');
+    return `${year}-${month}-${day}`;
+  }
+
+  changeDate(event: any) {
     // this.noDataFoundShow=false
     console.log(event.target.value);
     // this.showImageArr = [];
     this.loadingController.create({
       message: 'Loading...'
-    }).then((loading:any) => {
+    }).then((loading: any) => {
       loading.present();
       setTimeout(() => {
-        this.selectedDate = event.target.value.includes('T') ? event.target.value?.split('T')[0] : event.target.value;
+        // this.selectedDate = event.target.value.includes('T') ? event.target.value?.split('T')[0] : event.target.value;
+
+        this.selectedDate = event.target.value.includes('T')
+          ? event.target.value.split('T')[0]
+          : event.target.value;
         this.callTimeLine();
-        this.noDataFoundShow=false
+        this.noDataFoundShow = false
         loading.dismiss();
       }, 1000);
     });
   }
-  async goToBackPage(){
+  async goToBackPage() {
     this.alertController.create({
       // header: 'Store Check-Out',
       // subHeader: 'Enter information requested',
@@ -102,57 +121,57 @@ export class TimelineComponent  implements OnInit {
           }
         }
       ]
-    }).then((res:any) => {
+    }).then((res: any) => {
       res.present();
     });
   }
-//   highlightedOutletIds: Set<number> = new Set();
+  //   highlightedOutletIds: Set<number> = new Set();
 
-// processRepeatedOutlets(data: any[]) {
-//   const outletCount: { [key: number]: number } = {};
+  // processRepeatedOutlets(data: any[]) {
+  //   const outletCount: { [key: number]: number } = {};
 
-//   data.forEach(item => {
-//     if (item.outletId) {
-//       outletCount[item.outletId] = (outletCount[item.outletId] || 0) + 1;
-//     }
-//   });
+  //   data.forEach(item => {
+  //     if (item.outletId) {
+  //       outletCount[item.outletId] = (outletCount[item.outletId] || 0) + 1;
+  //     }
+  //   });
 
-//   for (const outletId in outletCount) {
-//     if (outletCount[outletId] > 1) {
-//       this.highlightedOutletIds.add(Number(outletId));
-//     }
-//   }
+  //   for (const outletId in outletCount) {
+  //     if (outletCount[outletId] > 1) {
+  //       this.highlightedOutletIds.add(Number(outletId));
+  //     }
+  //   }
 
-//   this.timelineData = data;
-//   console.log("Highlights Ids:",this.highlightedOutletIds);
+  //   this.timelineData = data;
+  //   console.log("Highlights Ids:",this.highlightedOutletIds);
 
 
-// }
-highlightedOutletIds: number[] = [];
+  // }
+  highlightedOutletIds: number[] = [];
 
-processRepeatedOutlets(data: any[]) {
-  const outletCount: { [key: number]: number } = {};
+  processRepeatedOutlets(data: any[]) {
+    const outletCount: { [key: number]: number } = {};
 
-  data.forEach(item => {
-    if (item.outletId) {
-      outletCount[item.outletId] = (outletCount[item.outletId] || 0) + 1;
-    }
-  });
+    data.forEach(item => {
+      if (item.outletId) {
+        outletCount[item.outletId] = (outletCount[item.outletId] || 0) + 1;
+      }
+    });
 
-  this.highlightedOutletIds = []; // clear previous data
+    this.highlightedOutletIds = []; // clear previous data
 
-  for (const outletId in outletCount) {
-    if (outletCount[outletId] > 1) {
-      const id = Number(outletId);
-      if (!this.highlightedOutletIds.includes(id)) {
-        this.highlightedOutletIds.push(id);
+    for (const outletId in outletCount) {
+      if (outletCount[outletId] > 1) {
+        const id = Number(outletId);
+        if (!this.highlightedOutletIds.includes(id)) {
+          this.highlightedOutletIds.push(id);
+        }
       }
     }
-  }
 
-  this.timelineData = data;
-  console.log("Highlights Ids:", this.highlightedOutletIds);
-}
+    this.timelineData = data;
+    console.log("Highlights Ids:", this.highlightedOutletIds);
+  }
 
 
 

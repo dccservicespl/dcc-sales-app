@@ -18,31 +18,17 @@
       <ion-col>
         <div class="date_box">
           <div class="date_box_icon">
-            <ion-input
-              value="{{ selectedDate | date : 'dd MMM yyyy' }}"
-              [(ngModel)]="selectedDate"
-              placeholder="Select Date"
-              id="actdate"
-              style="color: #423851"
-            >
-              <ion-icon
-                name="calendar-outline"
-                size="large"
-                slot="end"
-              ></ion-icon>
+            <ion-input [value]="selectedDate ? (selectedDate.split('-').reverse().join('-')) : ''"
+              placeholder="Select Date" id="actdate">
+              <ion-icon name="calendar-outline" size="large" slot="end"></ion-icon>
             </ion-input>
           </div>
 
           <ion-popover trigger="actdate" class="date_box_date">
             <ng-template>
               <!-- [(ngModel)]="reportDate" -->
-              <ion-datetime
-                presentation="date"
-                (ionChange)="changeDate($event)"
-                [max]="currentDate"
-                [(ngModel)]="selectedDate"
-                showDefaultButtons="true"
-              ></ion-datetime>
+              <ion-datetime presentation="date" (ionChange)="changeDate($event)" [max]="currentDate"
+                [(ngModel)]="selectedDate" showDefaultButtons="true"></ion-datetime>
             </ng-template>
           </ion-popover>
         </div>
@@ -76,13 +62,11 @@
                 <!-- <font>Telephonic </font> -->
               </h2>
               <div class="timecard">
-                <h4
-                  [ngClass]="{
+                <h4 [ngClass]="{
                     'highlight-text': highlightedOutletIds.includes(
                       item.outletId
                     )
-                  }"
-                >
+                  }">
                   {{ item.outlet_name }}
                 </h4>
                 <h5>{{ item.beat_name }}</h5>
@@ -118,13 +102,11 @@
                 <font>{{ item.daily_activity_sub }}</font>
               </h2>
               <div class="timecard">
-                <h4
-                  [ngClass]="{
+                <h4 [ngClass]="{
                     'highlight-text': highlightedOutletIds.includes(
                       item.outletId
                     )
-                  }"
-                >
+                  }">
                   {{ item.outlet_name }}
                 </h4>
                 <h5>{{ item.beat_name }}</h5>
@@ -149,13 +131,10 @@
               </div>
 
               <!-- if daily_activity not equal official Work and attendancethen only show order details -->
-              <div
-                class="table2"
-                *ngIf="
+              <div class="table2" *ngIf="
                   item.daily_activity !== 'Official Work' &&
                   item.daily_activity !== 'Attendance'
-                "
-              >
+                ">
                 <ion-row>
                   <ion-col>Order Value</ion-col>
                   <ion-col> </ion-col>
@@ -163,25 +142,18 @@
                 </ion-row>
                 <div style="height: 3px">&nbsp;</div>
                 <ion-row>
-                  <ion-col
-                    ><b> ₹ {{ item.order_value }}.00</b></ion-col
-                  >
+                  <ion-col><b> ₹ {{ item.order_value }}.00</b></ion-col>
                   <ion-col> </ion-col>
-                  <ion-col style="text-align: center"
-                    ><b>{{ item.total_no_of_item }}</b></ion-col
-                  >
+                  <ion-col style="text-align: center"><b>{{ item.total_no_of_item }}</b></ion-col>
                 </ion-row>
               </div>
             </div>
           </div>
 
           <!-- check activity if its attendance and end time is not present then show in green -->
-          <div
-            class="card-section"
-            *ngIf="
+          <div class="card-section" *ngIf="
               !item.end_time_date && item.daily_activity_sub === 'Attendance'
-            "
-          >
+            ">
             <h2>
               <span>{{ item.daily_activity }}</span>
               <font>{{ item.daily_activity_sub }}</font>
@@ -214,12 +186,9 @@
           </div>
           <!-- end time not present then show in red color box -->
           <div class="red">
-            <div
-              class="card-section red"
-              *ngIf="
+            <div class="card-section red" *ngIf="
                 !item.end_time_date && item.daily_activity_sub !== 'Attendance'
-              "
-            >
+              ">
               <div *ngIf="item.daily_activity === 'Leave'">
                 <h2>
                   <span>Switched To {{ item.daily_activity }}</span>
@@ -268,13 +237,9 @@
                   </ion-row>
                   <div style="height: 3px">&nbsp;</div>
                   <ion-row>
-                    <ion-col
-                      ><b> ₹ {{ item.order_value }}</b></ion-col
-                    >
+                    <ion-col><b> ₹ {{ item.order_value }}</b></ion-col>
                     <ion-col> </ion-col>
-                    <ion-col style="text-align: center"
-                      ><b>{{ item.total_no_of_item }}</b></ion-col
-                    >
+                    <ion-col style="text-align: center"><b>{{ item.total_no_of_item }}</b></ion-col>
                   </ion-row>
                 </div>
               </div>

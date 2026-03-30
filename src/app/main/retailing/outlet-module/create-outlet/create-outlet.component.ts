@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { NavigationExtras, Router } from '@angular/router';
+import { ActivatedRoute, NavigationExtras, Router } from '@angular/router';
 import { RetailingService } from '../../service/retailing.service';
 import { map } from 'rxjs';
 import { AlertController, Platform } from '@ionic/angular';
@@ -12,7 +12,10 @@ import { NavigationService } from 'src/app/shared/service/navigation.service';
   styleUrls: ['./create-outlet.component.scss'],
 })
 export class CreateOutletComponent implements OnInit {
+  fromModule: string | null = null;
+  basePath: string = '';
   outletForm!: FormGroup;
+  beatArr: any = [];
   outletTypeArr: any;
   outletCatArr: any;
   errMsgButton: string = '';
@@ -22,6 +25,7 @@ export class CreateOutletComponent implements OnInit {
   planDetails: any;
   beatId: any;
   constructor(
+    private activateRoute: ActivatedRoute,
     private router: Router,
     private fb: FormBuilder,
     private retailingService: RetailingService,
@@ -39,7 +43,19 @@ export class CreateOutletComponent implements OnInit {
     });
     const storedPlan = localStorage.getItem('tourPlanDtlId');
     this.planDetails = storedPlan ? JSON.parse(storedPlan) : null;
-    this.beatId = this.planDetails?.beatTypeMapiing?.beatId?.id;
+    this.beatId = this.outletCatArr;
+
+    this.fromModule =
+      this.activateRoute.snapshot.queryParamMap.get('from') || 'jointWork';
+
+    if (this.fromModule === 'jointWork') {
+      this.basePath = '/main/joint-work';
+    } else {
+      this.basePath = '/main/retailing';
+    }
+
+    console.log(this.fromModule, 'abc');
+
   }
 
   ngOnInit() {
@@ -48,6 +64,7 @@ export class CreateOutletComponent implements OnInit {
     this.fetchStatesArr().subscribe();
     this.fetchOutletType()?.subscribe();
     this.fetchOutletCategory()?.subscribe();
+    this.fetchBeat()?.subscribe();
   }
 
   // ngOnDestroy(){
@@ -56,6 +73,17 @@ export class CreateOutletComponent implements OnInit {
   //   this.goToBackPage()
 
   // }
+  fetchBeat() {
+    this.beatArr = [];
+    return this.retailingService.fetchBeatList(this.userDtl.userId)?.pipe(
+      map((res: any) => {
+        this.beatArr = res?.data;
+        console.log(this.beatArr, 'beatArr');
+
+      })
+    );
+  }
+
   fetchStatesArr() {
     this.statesArr = [];
     return this.retailingService.fetchStates()?.pipe(
@@ -88,6 +116,7 @@ export class CreateOutletComponent implements OnInit {
       })
     );
   }
+
   createOutletForm() {
     this.outletForm = this.fb.group({
       outletName: ['', Validators.required],
@@ -123,9 +152,16 @@ export class CreateOutletComponent implements OnInit {
         state: payload,
       };
 
+      // this.router.navigate(
+      //   ['main/retailing/outlet/add-outlet/outlet-location'],
+      //   navigationExtras
+      // );
       this.router.navigate(
-        ['main/retailing/outlet/add-outlet/outlet-location'],
-        navigationExtras
+        [`${this.basePath}/outlet/add-outlet/outlet-location`],
+        {
+          state: payload,
+          queryParams: { from: this.fromModule }
+        }
       );
     } else {
       this.errStatus = true;
@@ -215,10 +251,20 @@ export class CreateOutletComponent implements OnInit {
           {
             text: 'Ok',
             handler: async (data: any) => {
-              this.router.navigate([
-                '/main/retailing/outlet-list',
-                localStorage.getItem('beatId'),
-              ]);
+              // this.router.navigate([
+              //   '/main/retailing/outlet-list',
+              //   localStorage.getItem('beatId'),
+              // ]);
+
+              this.router.navigate(
+                [
+                  `${this.basePath}/outlet-list`,
+                  localStorage.getItem('beatId'),
+                ],
+                {
+                  queryParams: { from: this.fromModule },
+                }
+              );
             },
           },
         ],

@@ -343,7 +343,7 @@ export class CreateTourplanComponent implements OnInit {
           return res?.data;
         }
       }),
-      map((res: any) => {})
+      map((res: any) => { })
     );
     return response$;
   }
@@ -358,7 +358,7 @@ export class CreateTourplanComponent implements OnInit {
           return res?.data;
         }
       }),
-      map((res: any) => {})
+      map((res: any) => { })
     );
     return response$;
   }
@@ -474,22 +474,22 @@ export class CreateTourplanComponent implements OnInit {
       //       :  beat?.beatName,
       planDetails: this.tourPlanDtlVo.at(index).get('userSelected')?.value
         ? this.tourPlanDtlVo.at(index).get('planDetails')?.value +
-          '-' +
-          beat?.beatId?.beatName +
-          '-' +
-          beatType
+        '-' +
+        beat?.beatId?.beatName +
+        '-' +
+        beatType
         : beatType
-        ? beat?.beatId?.beatName + '-' + beatType
-        : beat?.beatId.beatName,
+          ? beat?.beatId?.beatName + '-' + beatType
+          : beat?.beatId.beatName,
       updateDetails: this.tourPlanDtlVo.at(index).get('userSelected')?.value
         ? this.tourPlanDtlVo.at(index).get('planDetails')?.value +
-          '-' +
-          beat?.beatId?.beatName +
-          '-' +
-          beatType
+        '-' +
+        beat?.beatId?.beatName +
+        '-' +
+        beatType
         : beatType
-        ? beat?.beatId?.beatName + '-' + beatType
-        : beat?.beatId.beatName, // Always concatenate beat and type
+          ? beat?.beatId?.beatName + '-' + beatType
+          : beat?.beatId.beatName, // Always concatenate beat and type
       beatTypeId: { id: beat?.beatTypeId?.id }, //? { id: beatType.id } : null,,,,, Auto-patch beat type if it exists
       beatTypeNameDisplay: beatType, //? beatType.fieldName : '' Display beat type
       soBeatTypeMapping: { id: beat?.id },
@@ -642,6 +642,11 @@ export class CreateTourplanComponent implements OnInit {
             },
             (error: any) => {
               loading.dismiss();
+              if (error?.error?.status === 406) {
+                this.presentToast(error?.error?.message);
+              } else {
+                this.presentToast('Something went wrong. Please try again.');
+              }
               console.error(error);
             }
           );
@@ -769,7 +774,7 @@ export class CreateTourplanComponent implements OnInit {
         })
       );
   }
-  patchBeatTypeForm(beatTypeDtl: any) {}
+  patchBeatTypeForm(beatTypeDtl: any) { }
   stringToDate(dateStr: string): Date {
     return new Date(dateStr + 'T00:00:00');
   }

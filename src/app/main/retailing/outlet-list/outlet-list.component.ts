@@ -11,6 +11,8 @@ import { AlertController } from '@ionic/angular';
   styleUrls: ['./outlet-list.component.scss'],
 })
 export class OutletListComponent {
+  fromModule: string | null = null;
+  basePath: string = '';
   outletListTotal: any = [];
   constructor(
     private route: Router,
@@ -22,7 +24,17 @@ export class OutletListComponent {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
     // this.beat = JSON.parse(localStorage.getItem('beat') || '');
     this.planDetails = JSON.parse(localStorage.getItem('tourPlanDtlId') || '');
+    this.fromModule =
+      this.activateRoute.snapshot.queryParamMap.get('from');
+
+    if (this.fromModule === 'jointWork') {
+      this.basePath = '/main/joint-work';
+    } else {
+      this.basePath = '/main/retailing';
+    }
+
   }
+
 
   beatId: any;
   userDetails: any;
@@ -36,7 +48,13 @@ export class OutletListComponent {
   planDetails: any;
 
   goToOutletDashboard() {
-    this.route.navigate(['main/retailing/outlet-dashboard']);
+    // this.route.navigate(['main/joint-work/outlet-dashboard']);
+    this.route.navigate(
+      [`${this.basePath}/outlet-dashboard`],
+      {
+        queryParams: { from: this.fromModule },
+      }
+    );
   }
 
   ionViewDidEnter() {
@@ -50,7 +68,11 @@ export class OutletListComponent {
     localStorage.setItem('outlet', JSON.stringify(outlet));
     localStorage.setItem('outletActivity', JSON.stringify(''));
     console.log('outlet id--->', outlet.id);
-    this.route.navigate(['/main/retailing/outlet-dashboard', outlet.id]);
+    // this.route.navigate(['/main/joint-work/outlet-dashboard', outlet.id]);
+    this.route.navigate(
+      [`${this.basePath}/outlet-dashboard`, outlet.id],
+      { queryParams: { from: this.fromModule } }
+    );
   }
 
   calloutletList() {
@@ -139,29 +161,62 @@ export class OutletListComponent {
     });
   }
 
+  createOutlet() {
+    this.route.navigate(
+      [`${this.basePath}/outlet/add-outlet`],
+      {
+        queryParams: { from: this.fromModule },
+      }
+    );
+  }
+
+
+  // async goToBackPage() {
+  //   this.alertController
+  //     .create({
+  //       // header: 'Store Check-Out',
+  //       // subHeader: 'Enter information requested',
+  //       message: 'Are you sure you want to Exit?',
+  //       buttons: [
+  //         {
+  //           text: 'Cancel',
+  //           handler: (data: any) => {
+  //             console.log('Canceled', data);
+  //           },
+  //         },
+  //         {
+  //           text: 'Ok',
+  //           handler: async (data: any) => {
+  //             this.route.navigate(['/main/joint-work/beat-list']);
+  //           },
+  //         },
+  //       ],
+  //     })
+  //     .then((res: any) => {
+  //       res.present();
+  //     });
+  // }
+
   async goToBackPage() {
-    this.alertController
-      .create({
-        // header: 'Store Check-Out',
-        // subHeader: 'Enter information requested',
-        message: 'Are you sure you want to Exit?',
-        buttons: [
-          {
-            text: 'Cancel',
-            handler: (data: any) => {
-              console.log('Canceled', data);
-            },
-          },
-          {
-            text: 'Ok',
-            handler: async (data: any) => {
-              this.route.navigate(['/main']);
-            },
-          },
-        ],
-      })
-      .then((res: any) => {
-        res.present();
-      });
+    let backUrl = '/main';
+
+    if (this.fromModule === 'retailing') {
+      backUrl = '/main';
+    } else if (this.fromModule === 'jointWork') {
+      backUrl = '/main/joint-work/beat-list';
+    }
+
+    const alert = await this.alertController.create({
+      message: 'Are you sure you want to Exit?',
+      buttons: [
+        { text: 'Cancel', role: 'cancel' },
+        {
+          text: 'Ok',
+          handler: () => this.route.navigate([backUrl]),
+        },
+      ],
+    });
+
+    await alert.present();
   }
 }

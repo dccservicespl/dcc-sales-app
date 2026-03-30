@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { NavigationExtras, Router } from '@angular/router';
+import { ActivatedRoute, NavigationExtras, Router } from '@angular/router';
 import { RetailingService } from '../../service/retailing.service';
 import { map } from 'rxjs';
 import { LoadingController, Platform } from '@ionic/angular';
@@ -13,6 +13,8 @@ import { HttpService } from 'src/app/shared/service/http.service';
   styleUrls: ['./review-outlet.component.scss'],
 })
 export class ReviewOutletComponent implements OnInit {
+  fromModule: string | null = null;
+  basePath: string = '';
   outletForm!: FormGroup;
   outletTypeArr: any;
   outletCatArr: any;
@@ -24,6 +26,7 @@ export class ReviewOutletComponent implements OnInit {
   planDetails: any;
   beatId: any;
   constructor(
+    private activateRoute: ActivatedRoute,
     private router: Router,
     private fb: FormBuilder,
     private retailingService: RetailingService,
@@ -39,6 +42,15 @@ export class ReviewOutletComponent implements OnInit {
     const storedPlan = localStorage.getItem('tourPlanDtlId');
     this.planDetails = storedPlan ? JSON.parse(storedPlan) : null;
     this.beatId = this.planDetails?.beatTypeMapiing?.beatId?.id;
+
+    this.fromModule =
+      this.activateRoute.snapshot.queryParamMap.get('from');
+
+    if (this.fromModule === 'jointWork') {
+      this.basePath = '/main/joint-work';
+    } else {
+      this.basePath = '/main/retailing';
+    }
   }
 
   ngOnInit() {
@@ -138,13 +150,21 @@ export class ReviewOutletComponent implements OnInit {
     console.log('payload-->> ', payload);
     if (this.outletForm.valid) {
       this.errStatus = false;
-      const navigationExtras: NavigationExtras = {
-        state: payload,
-      };
+      // const navigationExtras: NavigationExtras = {
+      //   state: payload,
+      // };
+
+      // this.router.navigate(
+      //   ['main/retailing/outlet/add-outlet/outlet-location'],
+      //   navigationExtras
+      // );
 
       this.router.navigate(
-        ['main/retailing/outlet/add-outlet/outlet-location'],
-        navigationExtras
+        [`${this.basePath}/outlet/add-outlet/outlet-location`],
+        {
+          state: payload,
+          queryParams: { from: this.fromModule }
+        }
       );
     } else {
       this.errStatus = true;
@@ -172,10 +192,16 @@ export class ReviewOutletComponent implements OnInit {
                 localStorage.setItem('outlet', JSON.stringify(res.data));
                 // this.router.navigate(['main/retailing/outlet-list', this.outletForm.value?.beat]);
                 const outletId = res.data.id; // Extract the newly saved outlet ID
-                this.router.navigate([
-                  '/main/retailing/outlet-dashboard',
-                  res.data.id,
-                ]);
+                // this.router.navigate([
+                //   '/main/retailing/outlet-dashboard',
+                //   res.data.id,
+                // ]);
+                this.router.navigate(
+                  [`${this.basePath}/outlet-dashboard`, res.data.id],
+                  {
+                    queryParams: { from: this.fromModule }
+                  }
+                );
               }
             },
             error: (err: any) => {

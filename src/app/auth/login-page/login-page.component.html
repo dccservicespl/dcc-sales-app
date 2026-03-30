@@ -7,46 +7,32 @@
 
       <ion-item class="ion-margin-vertical">
         <ion-icon name="mail-outline" slot="end" color="medium"></ion-icon>
-         <ion-input formControlName="username" placeholder="Enter Code" maxlength="7" >
+        <ion-input formControlName="username" placeholder="Enter Code" maxlength="7">
         </ion-input>
       </ion-item>
 
-      <ion-text
-        class="ion-text-left"
-        color="danger"
+      <ion-text class="ion-text-left" color="danger"
         *ngIf="!form.get('username').valid && form.get('username').touched">
-        <p 
-        class="error" 
-        *ngIf="form.get('username').invalid && form.get('username').errors.required">
-        *Please enter your username
-      </p>
+        <p class="error" *ngIf="form.get('username').invalid && form.get('username').errors.required">
+          *Please enter your username
+        </p>
       </ion-text>
 
       <ion-item class="ion-margin-vertical">
-        <ion-icon (click) = "onChange()"
-          [name] = "isTypePassword ? 'lock-closed-outline' : 'lock-open-outline'"
-          slot="end"
-          [color] = "isTypePassword ? 'medium' : 'primary'"
-        ></ion-icon>
+        <ion-icon (click)="onChange()" [name]="isTypePassword ? 'lock-closed-outline' : 'lock-open-outline'" slot="end"
+          [color]="isTypePassword ? 'medium' : 'primary'"></ion-icon>
 
-        <ion-input 
-        formControlName="password" 
-        placeholder="Enter Password"
-        [type] = "isTypePassword ? 'password' : 'text'"
-        maxlength="10">
+        <ion-input formControlName="password" placeholder="Enter Password" [type]="isTypePassword ? 'password' : 'text'"
+          maxlength="10">
         </ion-input>
       </ion-item>
 
       <ion-text class="ion-text-left" color="danger"
         *ngIf="!form.get('password').valid && form.get('password').touched">
-        <p 
-          class="error"
-          *ngIf="form.get('password').invalid && form.get('password').errors.required">
+        <p class="error" *ngIf="form.get('password').invalid && form.get('password').errors.required">
           *Please enter your Password
         </p>
-        <p 
-          class="error"
-          *ngIf="form.get('password').dirty">
+        <p class="error" *ngIf="form.get('password').dirty">
           *Password must be of atleast 10 characters
         </p>
       </ion-text>
@@ -56,9 +42,7 @@
       <p class="signup">
         <ion-note>
           Powered by
-          <ion-text routerLink="/home/signup" style="color: #8cc844"
-            >Data Consultants</ion-text
-          >
+          <ion-text routerLink="/home/signup" style="color: #8cc844">Data Consultants</ion-text>
         </ion-note>
       </p>
       <p class="signup" style="padding: 0; margin: 0"><b>Version</b> 1.0.0</p>

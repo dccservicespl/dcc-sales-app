@@ -10,27 +10,27 @@ import { DatePipe } from '@angular/common';
   templateUrl: './joint-work-with.component.html',
   styleUrls: ['./joint-work-with.component.scss'],
 })
-export class JointWorkWithComponent  implements OnInit {
-  
+export class JointWorkWithComponent implements OnInit {
+
   loaded = false;
   distributorList: any = [];
   userDetails: any;
   distributorListArr = new Array(10);
   userList: any = [];
-  tourplanDetails:any
+  tourplanDetails: any
   jointWorkUserId: any
-  joitWorkUserId:any=[]
-  noDataFound=false;
+  joitWorkUserId: any = []
+  noDataFound = false;
 
   constructor(
     private jointWorkService: JointWorkService,
     private route: Router,
     private activateRoute: ActivatedRoute,
-    private modalControll : ModalController,
+    private modalControll: ModalController,
     private toastController: ToastController,
     private alertController: AlertController,
     private datePipe: DatePipe,
-  ) { 
+  ) {
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
     this.tourplanDetails = JSON.parse(localStorage.getItem('tourPlanDtlId') || '');
 
@@ -38,7 +38,7 @@ export class JointWorkWithComponent  implements OnInit {
 
   ngOnInit() {
     console.log();
-    
+
   }
 
   ionViewDidEnter() {
@@ -52,16 +52,16 @@ export class JointWorkWithComponent  implements OnInit {
     const response = this.jointWorkService.fetchJointsWorkUserList(soId)?.pipe(
       map((res: any) => {
         if (res.status === 200) {
-          console.log("userList-->",res?.data);
-          this.jointWorkUserId={
-            id:res?.data[0]?.id,
-            activityId:5,
+          console.log("userList-->", res?.data);
+          this.jointWorkUserId = {
+            id: res?.data[0]?.id,
+            activityId: 5,
           }
           // localStorage.setItem('joitWorkUserId', res?.data[0]?.id)
-          localStorage.setItem('jointWorkUserId',JSON.stringify(this.jointWorkUserId))
+          localStorage.setItem('jointWorkUserId', JSON.stringify(this.jointWorkUserId))
           this.userList = res?.data;
-          if(this.userList?.length === 0)
-            this.noDataFound =  true
+          if (this.userList?.length === 0)
+            this.noDataFound = true
           this.loaded = true;
         } else {
           this.userList = [];
@@ -77,73 +77,127 @@ export class JointWorkWithComponent  implements OnInit {
     return response;
   }
 
-  async presentToast(msg:any) {
+  async presentToast(msg: any) {
     const toast = await this.toastController.create({
       message: `${msg}`,
       duration: 1500,
       position: 'top',
     });
-  
+
     await toast.present();
   }
 
-  goToBeatList(){
-    console.log('Tour Plan Details--->',this.tourplanDetails);
-    this.jointWorkUserId = JSON.parse(localStorage.getItem('jointWorkUserId')||'');
-    console.log(this.jointWorkUserId);
-    if(this.tourplanDetails.tourPlanActivityMstId.tourPlanActivityName === "Joint Working"){
-      console.log("First if condition");
-      console.log(this.tourplanDetails.joinWorkUserId.id);
-      console.log(this.jointWorkUserId.id);
-      if(this.tourplanDetails.joinWorkUserId.id === this.jointWorkUserId.id){
-        console.log("Inner if condition satisfied");
-        this.route.navigate(['main/retailing/beat-list']);
-      }else{
+  // goToBeatList() {
+  //   console.log('Tour Plan Details--->', this.tourplanDetails);
+  //   this.jointWorkUserId = JSON.parse(localStorage.getItem('jointWorkUserId') || '');
+  //   console.log(this.jointWorkUserId);
+  //   if (this.tourplanDetails.tourPlanActivityMstId.tourPlanActivityName === "Joint Working") {
+  //     console.log("First if condition");
+  //     console.log(this.tourplanDetails.joinWorkUserId.id);
+  //     console.log(this.jointWorkUserId.id);
+  //     if (this.tourplanDetails.joinWorkUserId.id === this.jointWorkUserId.id) {
+  //       console.log("Inner if condition satisfied");
+  //       this.route.navigate(['main/retailing/beat-list']);
+  //     } else {
+  //       this.alertController.create({
+  //         message: 'Activity is not same as tour plan! Do you want to continue?',
+  //         buttons: [
+  //           {
+  //             text: 'Cancel',
+  //             handler: (data: any) => {
+  //               console.log('Canceled', data);
+  //             }
+  //           },
+  //           {
+  //             text: 'Ok',
+  //             handler: async (data: any) => {
+  //               // this.call
+  //               this.route.navigate(['main/joint-work/beat-list']);
+  //             }
+  //           }
+  //         ]
+  //       }).then((res: any) => {
+  //         res.present();
+  //       });
+
+  //     }
+
+  //   }
+  //   else {
+  //     this.alertController.create({
+  //       message: 'Activity is not same as tour plan! Do you want to continue?',
+  //       buttons: [
+  //         {
+  //           text: 'Cancel',
+  //           handler: (data: any) => {
+  //             console.log('Canceled', data);
+  //           }
+  //         },
+  //         {
+  //           text: 'Ok',
+  //           handler: async (data: any) => {
+  //             // this.call
+  //             // this.route.navigate(['main/retailing/beat-list']);
+  //             this.route.navigate(['main/joint-work/beat-list']);
+  //           }
+  //         }
+  //       ]
+  //     }).then((res: any) => {
+  //       res.present();
+  //     });
+  //   }
+  // }
+
+  goToBeatList() {
+    this.jointWorkUserId = JSON.parse(localStorage.getItem('jointWorkUserId') || '');
+
+    if (this.tourplanDetails?.tourPlanActivityMstId?.tourPlanActivityName === "Joint Working") {
+
+      if (this.tourplanDetails.joinWorkUserId.id === this.jointWorkUserId.id) {
+
+
+        this.route.navigate(
+          ['main/retailing/beat-list'],
+          { queryParams: { from: 'retailing' } }
+        );
+
+      } else {
+
         this.alertController.create({
           message: 'Activity is not same as tour plan! Do you want to continue?',
           buttons: [
-            {
-              text: 'Cancel',
-              handler: (data: any) => {
-                console.log('Canceled', data); 
-              }
-            },
+            { text: 'Cancel' },
             {
               text: 'Ok',
-              handler: async (data: any) => {
-                // this.call
-                this.route.navigate(['main/retailing/beat-list']);
+              handler: () => {
+                this.route.navigate(
+                  ['main/joint-work/beat-list'],
+                  { queryParams: { from: 'jointWork' } }
+                );
               }
             }
           ]
-        }).then((res:any) => {
-          res.present();
-        });
+        }).then(res => res.present());
 
       }
-       
-    }
-    else{
+
+    } else {
+
       this.alertController.create({
         message: 'Activity is not same as tour plan! Do you want to continue?',
         buttons: [
-          {
-            text: 'Cancel',
-            handler: (data: any) => {
-              console.log('Canceled', data);
-            }
-          },
+          { text: 'Cancel' },
           {
             text: 'Ok',
-            handler: async (data: any) => {
-              // this.call
-              this.route.navigate(['main/retailing/beat-list']);
+            handler: () => {
+              this.route.navigate(
+                ['main/joint-work/beat-list'],
+                { queryParams: { from: 'jointWork' } }
+              );
             }
           }
         ]
-      }).then((res:any) => {
-        res.present();
-      });
+      }).then(res => res.present());
     }
   }
 

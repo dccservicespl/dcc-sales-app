@@ -22,6 +22,8 @@ import { AttendanceService } from 'src/app/main/attendance/service/attendance.se
   styleUrls: ['./outlet-location.component.scss'],
 })
 export class OutletLocationComponent implements OnInit {
+  fromModule: string | null = null;
+  basePath: string = '';
   coordinates: any;
   outletLatitude: any;
   outletLongitude: any;
@@ -42,7 +44,18 @@ export class OutletLocationComponent implements OnInit {
     private alertController: AlertController,
     private androidPermissions: AndroidPermissions,
     private attendanceService: AttendanceService
-  ) {}
+  ) {
+
+    this.fromModule =
+      this.activateRoute.snapshot.queryParamMap.get('from');
+
+    if (this.fromModule === 'jointWork') {
+      this.basePath = '/main/joint-work';
+    } else {
+      this.basePath = '/main/retailing';
+    }
+
+  }
 
   outletsArr: any;
   customActionSheetOptions = {
@@ -275,9 +288,17 @@ export class OutletLocationComponent implements OnInit {
     const navigationExtras: NavigationExtras = {
       state: this.routerState,
     };
+    // this.router.navigate(
+    //   ['main/retailing/outlet/add-outlet/outlet-location/outlet-image'],
+    //   navigationExtras
+    // );
+
     this.router.navigate(
-      ['main/retailing/outlet/add-outlet/outlet-location/outlet-image'],
-      navigationExtras
+      [`${this.basePath}/outlet/add-outlet/outlet-location/outlet-image`],
+      {
+        state: this.routerState,
+        queryParams: { from: this.fromModule }
+      }
     );
   }
 

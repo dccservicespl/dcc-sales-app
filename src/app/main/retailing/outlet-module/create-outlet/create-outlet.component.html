@@ -21,110 +21,117 @@
   <div class="ion-container">
 
 
-<div class="form-section">
+    <div class="form-section">
       <form [formGroup]="outletForm">
-      <ion-row>
-        <ion-col><h1 style="padding: 11px 0; margin: 0">Adding to Beat</h1></ion-col>
-        <!-- <ion-col style="text-align: right;">
+        <ion-row>
+          <ion-col>
+            <h1 style="padding: 11px 0; margin: 0">Adding to Beat</h1>
+          </ion-col>
+          <!-- <ion-col style="text-align: right;">
           <ion-chip color="success" class="chip-section" >DEMO BEAT-1</ion-chip>
         </ion-col> -->
-      </ion-row>
+        </ion-row>
 
-      <ion-item>
-        <ion-input labelPlacement="floating" formControlName="outletName" (keypress)="preventSpaces($event)">
-          <div slot="label">Outlets Name <ion-text color="danger">*</ion-text></div>
-        </ion-input>
-      </ion-item>
+        <ion-list>
+          <ion-item>
+            <ion-select aria-label="Beat" interface="action-sheet" placeholder="Select Beat" formControlName="beat">
+              <ion-select-option *ngFor="let beat of beatArr" [value]="beat?.id">{{beat?.beatName}}</ion-select-option>
+            </ion-select><ion-text color="danger">*</ion-text>
+          </ion-item>
+        </ion-list>
 
-      <ion-item>
-        <ion-input labelPlacement="floating" formControlName="address" (keypress)="preventSpaces($event)">
-          <div slot="label">Address <ion-text color="danger">*</ion-text></div>
-        </ion-input>
-      </ion-item>
-
-      <ion-item>
-        <ion-input labelPlacement="floating" formControlName="market" (keypress)="preventSpaces($event)">
-          <div slot="label">Market Name <ion-text color="danger">*</ion-text></div>
-        </ion-input>
-      </ion-item>
-      <ion-item>
-        <ion-input labelPlacement="floating" formControlName="competitor" (keypress)="preventSpaces($event)">
-          <div slot="label">Competitor</div>
-        </ion-input>
-      </ion-item>
-
-      <ion-list>
         <ion-item>
-          <ion-select aria-label="State" interface="action-sheet" placeholder="Select state"
-          formControlName="regionName">
-            <ion-select-option *ngFor="let data of statesArr" value="{{data?.name}}">{{data.name}}</ion-select-option>
-          </ion-select><ion-text color="danger">*</ion-text>
+          <ion-input labelPlacement="floating" formControlName="outletName" (keypress)="preventSpaces($event)">
+            <div slot="label">Outlets Name <ion-text color="danger">*</ion-text></div>
+          </ion-input>
         </ion-item>
-      </ion-list>
 
-      <ion-item>
-        <!-- <ion-input type="number"  labelPlacement="floating" formControlName="pin" maxlength="6" (keypress)="limitInputLength($event, 6)">
+        <ion-item>
+          <ion-input labelPlacement="floating" formControlName="address" (keypress)="preventSpaces($event)">
+            <div slot="label">Address <ion-text color="danger">*</ion-text></div>
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-input labelPlacement="floating" formControlName="market" (keypress)="preventSpaces($event)">
+            <div slot="label">Market Name <ion-text color="danger">*</ion-text></div>
+          </ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-input labelPlacement="floating" formControlName="competitor" (keypress)="preventSpaces($event)">
+            <div slot="label">Competitor</div>
+          </ion-input>
+        </ion-item>
+
+        <ion-list>
+          <ion-item>
+            <ion-select aria-label="State" interface="action-sheet" placeholder="Select state"
+              formControlName="regionName">
+              <ion-select-option *ngFor="let data of statesArr" value="{{data?.name}}">{{data.name}}</ion-select-option>
+            </ion-select><ion-text color="danger">*</ion-text>
+          </ion-item>
+        </ion-list>
+
+        <ion-item>
+          <!-- <ion-input type="number"  labelPlacement="floating" formControlName="pin" maxlength="6" (keypress)="limitInputLength($event, 6)">
           <div slot="label">Pin Code </div>
         </ion-input> -->
-        <ion-input
-    type="text"
-    inputmode="numeric"
-    pattern="[0-9]*"
-    labelPlacement="floating"
-    formControlName="pin"
-    maxlength="6"
-    (keypress)="validatePinInput($event, 6)"
-  >
-    <div slot="label">Pin Code</div>
-  </ion-input>
-      </ion-item>
-      <ion-text color="danger" *ngIf="outletForm.controls['pin'].touched && outletForm.controls['pin'].invalid">
-        <p *ngIf="outletForm.controls['pin'].errors?.['minlength'] || outletForm.controls['pin'].errors?.['maxlength']">
-          Pin code must be exactly 6 digits.
-        </p>
-      </ion-text>
-
-      <ion-list>
-        <ion-item>
-          <ion-select aria-label="Outlet Type" interface="action-sheet" placeholder="Select Outlet Type"
-          formControlName="outletTypeSo">
-            <ion-select-option *ngFor="let otType of outletTypeArr" [value]="otType?.id">{{otType?.fieldName}}</ion-select-option>
-          </ion-select><ion-text color="danger">*</ion-text>
+          <ion-input type="text" inputmode="numeric" pattern="[0-9]*" labelPlacement="floating" formControlName="pin"
+            maxlength="6" (keypress)="validatePinInput($event, 6)">
+            <div slot="label">Pin Code</div>
+          </ion-input>
         </ion-item>
-      </ion-list>
+        <ion-text color="danger" *ngIf="outletForm.controls['pin'].touched && outletForm.controls['pin'].invalid">
+          <p
+            *ngIf="outletForm.controls['pin'].errors?.['minlength'] || outletForm.controls['pin'].errors?.['maxlength']">
+            Pin code must be exactly 6 digits.
+          </p>
+        </ion-text>
 
-      <ion-list>
+        <ion-list>
+          <ion-item>
+            <ion-select aria-label="Outlet Type" interface="action-sheet" placeholder="Select Outlet Type"
+              formControlName="outletTypeSo">
+              <ion-select-option *ngFor="let otType of outletTypeArr"
+                [value]="otType?.id">{{otType?.fieldName}}</ion-select-option>
+            </ion-select><ion-text color="danger">*</ion-text>
+          </ion-item>
+        </ion-list>
+
+        <ion-list>
+          <ion-item>
+            <ion-select aria-label="Outlet Category" interface="action-sheet" placeholder="Select Outlet Category"
+              formControlName="outletCategorySo">
+              <ion-select-option *ngFor="let otCat of outletCatArr"
+                [value]="otCat?.id">{{otCat?.fieldName}}</ion-select-option>
+            </ion-select><ion-text color="danger">*</ion-text>
+          </ion-item>
+        </ion-list>
+
+        <h1>Contact Information</h1>
+
         <ion-item>
-          <ion-select aria-label="Outlet Category" interface="action-sheet" placeholder="Select Outlet Category"
-          formControlName="outletCategorySo">
-          <ion-select-option *ngFor="let otCat of outletCatArr" [value]="otCat?.id">{{otCat?.fieldName}}</ion-select-option>
-        </ion-select><ion-text color="danger">*</ion-text>
+          <ion-input labelPlacement="floating" formControlName="ownerFullName" (keypress)="preventSpaces($event)">
+            <div slot="label">Name <ion-text color="danger">*</ion-text></div>
+          </ion-input>
         </ion-item>
-      </ion-list>
 
-      <h1>Contact Information</h1>
+        <ion-item>
+          <ion-input labelPlacement="floating" formControlName="ownerContactNumber" type="number"
+            (keypress)="limitInputLength($event, 10)">
+            <div slot="label">Phone No.<ion-text color="danger">*</ion-text></div>
+          </ion-input>
+        </ion-item>
 
-      <ion-item>
-        <ion-input labelPlacement="floating" formControlName="ownerFullName" (keypress)="preventSpaces($event)">
-          <div slot="label">Name <ion-text color="danger">*</ion-text></div>
-        </ion-input>
-      </ion-item>
+        <ion-item>
+          <ion-input labelPlacement="floating" formControlName="ownerEmail" placeholder="email@domain.com"
+            (keypress)="preventSpaces($event)">
+            <div slot="label">Email </div>
+          </ion-input>
+        </ion-item>
+      </form>
 
-      <ion-item>
-        <ion-input labelPlacement="floating" formControlName="ownerContactNumber"
-        type="number"  (keypress)="limitInputLength($event, 10)">
-          <div  slot="label">Phone No.<ion-text color="danger">*</ion-text></div>
-        </ion-input>
-      </ion-item>
-
-      <ion-item>
-        <ion-input labelPlacement="floating" formControlName="ownerEmail" placeholder="email@domain.com" (keypress)="preventSpaces($event)">
-          <div slot="label">Email </div>
-        </ion-input>
-      </ion-item>
-    </form>
-
-</div>
+    </div>
 
   </div>
 </ion-content>
@@ -132,27 +139,15 @@
 <footer class="footer-section">
 
   <section class="footer-box-button">
-  <form [formGroup]="outletForm">
-  <ion-row>
-    <ion-col size="12" >
-        <ion-button [disabled]="!outletForm.valid" fill="clear"
-         class=" {{!outletForm.valid ? 'button5 color_box12' : 'button5 color_box10'}}"
-        (click)="goToMapPage()">
-          {{!outletForm.valid ? 'Fill required fields first' : 'Go to Next'}}</ion-button>
-    </ion-col>
-  </ion-row>
-  </form>
-</section>
+    <form [formGroup]="outletForm">
+      <ion-row>
+        <ion-col size="12">
+          <ion-button [disabled]="!outletForm.valid" fill="clear"
+            class=" {{!outletForm.valid ? 'button5 color_box12' : 'button5 color_box10'}}" (click)="goToMapPage()">
+            {{!outletForm.valid ? 'Fill required fields first' : 'Go to Next'}}</ion-button>
+        </ion-col>
+      </ion-row>
+    </form>
+  </section>
 
 </footer>
-
-
-
-
-
-
-
-
-
-
-

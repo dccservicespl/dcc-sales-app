@@ -15,6 +15,8 @@ import {
   styleUrls: ['./distributor-list.component.scss'],
 })
 export class DistributorListComponent {
+  fromModule: string | null = null;
+  basePath: string = '';
   routerState: any;
   outlet: any;
   planDetails: any;
@@ -30,9 +32,9 @@ export class DistributorListComponent {
     private alertController: AlertController,
     private platform: Platform
   ) {
-    this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
+    this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '{}');
     this.routerState = this.route.getCurrentNavigation()?.extras.state;
-    this.outlet = JSON.parse(localStorage.getItem('outlet') || '');
+    this.outlet = JSON.parse(localStorage.getItem('outlet') || '{}');
     console.log('routerState-->> ', this.routerState);
     const storedPlan = localStorage.getItem('tourPlanDtlId');
     this.planDetails = storedPlan ? JSON.parse(storedPlan) : null;
@@ -41,6 +43,14 @@ export class DistributorListComponent {
     this.platform.backButton.subscribeWithPriority(10, () => {
       this.goToBackPage();
     });
+
+    this.fromModule = this.activateRoute.snapshot.queryParamMap.get('from');
+
+    if (this.fromModule === 'jointWork') {
+      this.basePath = '/main/joint-work';
+    } else {
+      this.basePath = '/main/retailing';
+    }
   }
 
   loaded = false;
@@ -75,8 +85,13 @@ export class DistributorListComponent {
             text: 'Ok',
             handler: async (data: any) => {
               this.saveActivity();
+              // this.router.navigate([
+              //   '/main/joint-work/outlet-dashboard',
+              //   this.outlet?.id,
+              // ]);
+
               this.router.navigate([
-                '/main/retailing/outlet-dashboard',
+                `${this.basePath}/outlet-dashboard`,
                 this.outlet?.id,
               ]);
             },
@@ -113,17 +128,57 @@ export class DistributorListComponent {
     return response;
   }
 
+  // goToOrderPage(data: any) {
+  //   const payload = {
+  //     outletdistance: this.routerState['outletdistance'],
+  //     orderType: this.routerState['orderType'],
+  //     distributorId: data?.distributorId?.id,
+  //   };
+  //   const navigationExtras: NavigationExtras = {
+  //     state: payload,
+  //   };
+
+  //   this.route.navigate(['/main/retailing/order/add-order'], navigationExtras);
+  // }
+
+  // goToOrderPage(data: any) {
+
+  //   const outletDistance = this.routerState?.outletdistance;
+  //   const orderType = this.routerState?.orderType;
+
+  //   const payload = {
+  //     outletdistance: outletDistance,
+  //     orderType: orderType,
+  //     distributorId: data?.distributorId?.id,
+  //   };
+
+  //   const navigationExtras: NavigationExtras = {
+  //     state: payload,
+  //   };
+
+  //   // this.route.navigate(['/main/joint-work/order/add-order'], navigationExtras);
+  //   this.route.navigate(
+  //     [`${this.basePath}/order/add-order`],
+  //     navigationExtras
+  //   );
+  // }
+
   goToOrderPage(data: any) {
     const payload = {
-      outletdistance: this.routerState['outletdistance'],
-      orderType: this.routerState['orderType'],
+      outletdistance: this.routerState?.outletdistance,
+      orderType: this.routerState?.orderType,
       distributorId: data?.distributorId?.id,
     };
+
     const navigationExtras: NavigationExtras = {
       state: payload,
+      queryParams: { from: this.fromModule }
     };
 
-    this.route.navigate(['/main/retailing/order/add-order'], navigationExtras);
+    this.route.navigate(
+      [`${this.basePath}/order/add-order`],
+      navigationExtras
+    );
   }
 
   startTimeActivity =

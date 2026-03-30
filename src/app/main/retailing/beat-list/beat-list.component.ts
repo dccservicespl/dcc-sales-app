@@ -12,6 +12,8 @@ import { DatePipe } from '@angular/common';
   providers: [DatePipe]
 })
 export class BeatListComponent {
+  fromModule: string | null = null;
+  basePath: string = '';
   todaysTourPlan: any;
   constructor(
     private route: Router,
@@ -30,6 +32,14 @@ export class BeatListComponent {
     this.platform.backButton.subscribeWithPriority(10, () => {
       this.goToBackPage();
     });
+
+    this.fromModule = this.activateRoute.snapshot.queryParamMap.get('from');
+
+    if (this.fromModule === 'jointWork') {
+      this.basePath = '/main/joint-work';
+    } else {
+      this.basePath = '/main/retailing';
+    }
   }
 
   loaded = false;
@@ -38,8 +48,8 @@ export class BeatListComponent {
   beatListArr = new Array(10);
   beatName: string = '';
   toastMsg: any;
-  searchText:any
-  
+  searchText: any
+
   // gotoOutlet(){
   //   this.route.navigate(['main/retailing/outlet-list']);
   // }
@@ -85,8 +95,8 @@ export class BeatListComponent {
 
     this.retailingService.addBeat(payload)?.subscribe({
       next: (res: any) => {
-        console.log("check res:",res);
-        
+        console.log("check res:", res);
+
         if (res.status === 200) {
           console.log('Beat added successfully:', res);
           this.presentToast(res.message);
@@ -100,16 +110,16 @@ export class BeatListComponent {
       error: (error: any) => {
         this.modalControll.dismiss();
         console.error(error);
-        if(error.status === 406){
+        if (error.status === 406) {
           this.presentToast(error.error.message);
           this.beatName = '';
         }
-        
+
       },
     });
   }
 
-  goToOutletsPage(beatId:any,beatName:any){
+  goToOutletsPage(beatId: any, beatName: any) {
     localStorage.setItem('beatId', beatId);
     const beat = {
       id: beatId,
@@ -117,8 +127,8 @@ export class BeatListComponent {
     };
     localStorage.setItem('beat', JSON.stringify(beat));
 
-    if(this.todaysTourPlan?.beatId != null){
-      if(beatId !== this.todaysTourPlan?.beatId?.id){
+    if (this.todaysTourPlan?.beatId != null) {
+      if (beatId !== this.todaysTourPlan?.beatId?.id) {
         this.alertController.create({
           message: 'Selected beat is not same as tour plan! Do you want to continue?',
           buttons: [
@@ -132,33 +142,46 @@ export class BeatListComponent {
               text: 'Ok',
               handler: async (data: any) => {
                 // this.call
-                this.router.navigate(['/main/retailing/outlet-list',beatId])
+                // this.router.navigate(['/main/joint-work/outlet-list', beatId])
+                this.route.navigate(
+                  [`${this.basePath}/outlet-list`, beatId],
+                  { queryParams: { from: this.fromModule } }
+                );
               }
             }
           ]
-        }).then((res:any) => {
+        }).then((res: any) => {
           res.present();
         });
-      }else{
-        this.router.navigate(['/main/retailing/outlet-list',beatId])
+      } else {
+        // this.router.navigate(['/main/joint-work/outlet-list', beatId])
+        this.route.navigate(
+          [`${this.basePath}/outlet-list`, beatId],
+          { queryParams: { from: this.fromModule } }
+        );
       }
-    }else{
-      this.router.navigate(['/main/retailing/outlet-list',beatId])
+    } else {
+      // this.router.navigate(['/main/joint-work/outlet-list', beatId])
+      this.route.navigate(
+        [`${this.basePath}/outlet-list`, beatId],
+        { queryParams: { from: this.fromModule } }
+      );
+
     }
-    
 
-    
 
-    
+
+
+
   }
 
-  checkTodaysTourPlan(){
+  checkTodaysTourPlan() {
     const soId = this.userDetails?.userId;
     const currDate = this.datePipe.transform(new Date(), 'YYYY-MM-dd');
 
     const response$ = this.retailingService.fetchTourPlanDtlByDate(soId, currDate)?.pipe(
-      map((res:any) => {
-        if(res.status === 200){
+      map((res: any) => {
+        if (res.status === 200) {
           console.log(res?.data);
           this.todaysTourPlan = res?.data;
           localStorage.setItem('tourPlanDtlId', res?.data?.id)
@@ -169,7 +192,7 @@ export class BeatListComponent {
     return response$;
   }
 
-  async goToBackPage(){
+  async goToBackPage() {
     this.alertController.create({
       // header: 'Store Check-Out',
       // subHeader: 'Enter information requested',
@@ -189,7 +212,7 @@ export class BeatListComponent {
           }
         }
       ]
-    }).then((res:any) => {
+    }).then((res: any) => {
       res.present();
     });
   }

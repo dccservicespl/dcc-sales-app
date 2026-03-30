@@ -18,6 +18,8 @@ import { HttpService } from 'src/app/shared/service/http.service';
   providers: [DatePipe],
 })
 export class OutletDashboardComponent {
+  fromModule: string | null = null;
+  basePath: string = '';
   attendance: any;
   outlet: any;
   beatId: any;
@@ -41,12 +43,22 @@ export class OutletDashboardComponent {
   ) {
     this.outlet = JSON.parse(localStorage.getItem('outlet') || '');
     // this.beatId = JSON.parse(localStorage.getItem('beatId') || '');
+    // this.beatId = this.activatedRoute.snapshot.params['beatId'];
     this.userDetails = JSON.parse(localStorage.getItem('userDetails') || '');
     const storedPlan = localStorage.getItem('tourPlanDtlId');
     this.planDetails = storedPlan ? JSON.parse(storedPlan) : null;
-    this.beatId = this.planDetails?.beatTypeMapiing?.beatId?.id;
+    // this.beatId = this.planDetails?.beatTypeMapiing?.beatId?.id;
+    this.beatId = this.outlet.beat;
     this.hardWareBackPress();
     localStorage.setItem('startTimeStamp', '');
+
+    this.fromModule = this.activatedRoute.snapshot.queryParamMap.get('from');
+
+    if (this.fromModule === 'jointWork') {
+      this.basePath = '/main/joint-work';
+    } else {
+      this.basePath = '/main/retailing';
+    }
   }
 
   ionViewDidEnter() {
@@ -118,7 +130,7 @@ export class OutletDashboardComponent {
     const payload = {
       soId: this.userDetails?.userId,
       outletId: this.activatedRoute.snapshot.params['id'],
-      beatId: this.beatId,
+      beatId: this.outlet.beat,
       monYr: this.getCurrentMonYr(),
     };
     const response$ = this.retailingService.fetchOutletDetails(payload)?.pipe(
@@ -130,8 +142,7 @@ export class OutletDashboardComponent {
 
           this.outletImg =
             this.httpService.baseUrl +
-            `/master/showMedia?imageName=${
-              res?.data?.outlet_image.split('outlet/')[1]
+            `/master/showMedia?imageName=${res?.data?.outlet_image.split('outlet/')[1]
             }&formType=OUTLET`;
 
           if (res?.data?.last_5_orders?.length > 0) {
@@ -159,13 +170,18 @@ export class OutletDashboardComponent {
   }
 
   gotoBeginVisitmap() {
+    // this.route.navigate([
+    //   '/main/joint-work/outlet-dashboard/begin-visit-map',
+    //   this.outlet.id,
+    // ]);
     this.route.navigate([
-      '/main/retailing/outlet-dashboard/begin-visit-map',
+      `${this.basePath}/outlet-dashboard/begin-visit-map`,
       this.outlet.id,
     ]);
   }
   goToOutletList() {
-    this.route.navigate(['/main/retailing/outlet-list', this.beatId]);
+    // this.route.navigate(['/main/joint-work/outlet-list', this.beatId]);
+    this.route.navigate([`${this.basePath}/outlet-list`, this.beatId]);
   }
 
   hardWareBackPress() {
@@ -192,7 +208,11 @@ export class OutletDashboardComponent {
             text: 'Ok',
             handler: () => {
               // localStorage.setItem('outletActivity',JSON.stringify(""));
-              this.route.navigate(['/main/retailing/outlet-list', this.beatId]);
+              // this.route.navigate(['/main/joint-work/outlet-list', this.beatId]);
+              this.route.navigate([
+                `${this.basePath}/outlet-list`,
+                this.beatId
+              ]);
             },
           },
         ],
@@ -241,14 +261,30 @@ export class OutletDashboardComponent {
       orderType: 'Phone Call',
     };
 
+    // const navigationExtras: NavigationExtras = {
+    //   state: payload,
+    // };
+
     const navigationExtras: NavigationExtras = {
       state: payload,
+      queryParams: {
+        from: this.fromModule
+      }
     };
 
     console.log('Payload-->> ', navigationExtras);
 
     // setTimeout(() => {
-    this.route.navigate(['/main/retailing/distributor-list'], navigationExtras);
+    // this.route.navigate(['/main/joint-work/distributor-list'], navigationExtras);
+
+    // this.route.navigate(
+    //   ['/main/joint-work/distributor-list'],
+    //   navigationExtras
+    // );
+    this.route.navigate(
+      [`${this.basePath}/distributor-list`],
+      navigationExtras
+    );
   }
 
   getImgUri() {

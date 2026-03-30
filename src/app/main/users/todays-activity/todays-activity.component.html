@@ -1,7 +1,8 @@
 <ion-header class="header-section">
   <ion-toolbar class="header-section-bg">
-    <ion-buttons slot="start">
-      <ion-back-button></ion-back-button>
+    <ion-buttons slot="start" (click)="goToBackPage()">
+      <!-- <ion-back-button></ion-back-button> -->
+      <ion-icon name="arrow-back-outline"></ion-icon>
       <ion-title>Today's Sale Summary</ion-title>
     </ion-buttons>
     <ion-text slot="end"> </ion-text>
@@ -48,33 +49,29 @@
       </ion-row>
 
       <ion-row class="Value_box" *ngIf="showSummary">
-        <ion-col size="6"
-          ><p>Net Value</p>
+        <ion-col size="6">
+          <p>Net Value</p>
           <h4>
             ₹{{
-              todaysActivityDtl?.orderNetValue !== null
-                ? todaysActivityDtl?.orderNetValue
-                : 0
+            todaysActivityDtl?.orderNetValue !== null
+            ? todaysActivityDtl?.orderNetValue
+            : 0
             }}
           </h4>
         </ion-col>
-        <ion-col size="6" style="text-align: center"
-          ><p>QTY</p>
+        <ion-col size="6" style="text-align: center">
+          <p>QTY</p>
           <h4>
             {{
-              todaysActivityDtl?.orderNetQty !== null
-                ? todaysActivityDtl?.orderNetQty
-                : 0
+            todaysActivityDtl?.orderNetQty !== null
+            ? todaysActivityDtl?.orderNetQty
+            : 0
             }}
           </h4>
         </ion-col>
       </ion-row>
       <div class="table4" *ngIf="showSummary">
-        <ion-segment
-          value="Primary"
-          (ionChange)="segmentChanged($event)"
-          [scrollable]="true"
-        >
+        <ion-segment value="Primary" (ionChange)="segmentChanged($event)" [scrollable]="true">
           <ion-segment-button value="Primary">
             <ion-label>Primary</ion-label>
           </ion-segment-button>
@@ -95,8 +92,7 @@
         </ion-row>
 
         <ion-row class="table4-background" *ngFor="let data of primaryCatArr">
-          <ion-col size="4"
-            ><span>{{ data?.desciption }}</span>
+          <ion-col size="4"><span>{{ data?.desciption }}</span>
           </ion-col>
           <ion-col size="4">₹ {{ data?.orderNetValue }}</ion-col>
           <ion-col size="4">{{ data?.orderNetQty }} PCS</ion-col>
@@ -112,8 +108,7 @@
         </ion-row>
 
         <ion-row class="table4-background" *ngFor="let data of secondaryCatArr">
-          <ion-col size="4"
-            ><span>{{ data?.desciption }}</span>
+          <ion-col size="4"><span>{{ data?.desciption }}</span>
           </ion-col>
           <ion-col size="4">₹ {{ data?.orderNetValue }}</ion-col>
           <ion-col size="4">{{ data?.orderNetQty }} PCS</ion-col>
@@ -129,8 +124,7 @@
         </ion-row>
 
         <ion-row class="table4-background" *ngFor="let data of skuCatArr">
-          <ion-col size="4"
-            ><span>{{ data?.desciption }}</span>
+          <ion-col size="4"><span>{{ data?.desciption }}</span>
           </ion-col>
           <ion-col size="4">₹ {{ data?.orderNetValue }}</ion-col>
           <ion-col size="4">{{ data?.orderNetQty }} PCS</ion-col>

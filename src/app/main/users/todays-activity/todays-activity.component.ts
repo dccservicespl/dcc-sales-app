@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { UserService } from '../service/user.service';
+import { AlertController } from '@ionic/angular';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-todays-activity',
@@ -18,7 +20,7 @@ export class TodaysActivityComponent {
   showSummary: boolean = false;
   showSales: boolean = true;
 
-  constructor(private userService: UserService) {
+  constructor(private userService: UserService, private alertController: AlertController, private router: Router,) {
     this.userDtl = JSON.parse(localStorage.getItem('userDetails') || '');
     this.fetchTodaysActivity();
   }
@@ -61,5 +63,30 @@ export class TodaysActivityComponent {
       this.showSales = false;
       this.showPrimary = true;
     }
+  }
+
+  async goToBackPage() {
+    this.alertController.create({
+      // header: 'Store Check-Out',
+      // subHeader: 'Enter information requested',
+      message: 'Are you sure you want to Exit?',
+      buttons: [
+        {
+          text: 'Cancel',
+          handler: (data: any) => {
+            console.log('Canceled', data);
+          }
+        },
+        {
+          text: 'Ok',
+          handler: async (data: any) => {
+            // this.saveActivity();
+            this.router.navigate(['/main'])
+          }
+        }
+      ]
+    }).then((res: any) => {
+      res.present();
+    });
   }
 }

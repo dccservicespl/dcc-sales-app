@@ -38,24 +38,18 @@
         <ion-row *ngIf="todaysTourPlan !== '' && todaysTourPlan !== null">
           <ion-col>
             <ion-item color="light">
-              <ion-label
-                ><b>{{
+              <ion-label><b>{{
                   todaysTourPlan?.tourPlanActivityMstId?.tourPlanActivityName +
-                    " - " +
-                    (todaysTourPlan?.updateDetails?.split("-")[0] || "")
-                }}</b></ion-label
-              >
+                  " - " +
+                  (todaysTourPlan?.updateDetails?.split("-")[0] || "")
+                  }}</b></ion-label>
             </ion-item>
           </ion-col>
         </ion-row>
         <ion-row>
           <ion-col size="6" *ngFor="let item of features">
-            <div
-              class="box-section2 p-10 {{ item?.boxclass }}"
-              style="cursor: pointer"
-              [routerLink]="[item.routing]"
-              [ngStyle]="{ 'background-color': item.color }"
-            >
+            <div class="box-section2 p-10 {{ item?.boxclass }}" style="cursor: pointer" [routerLink]="[item.routing]"
+              [queryParams]="item.queryParams" [ngStyle]="{ 'background-color': item.color }">
               <div class="card_icon">
                 <img src="{{ item.src }}" alt="" />
               </div>

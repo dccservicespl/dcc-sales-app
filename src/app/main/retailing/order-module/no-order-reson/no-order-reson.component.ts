@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { RetailingService } from '../../service/retailing.service';
 import { catchError, map, throwError } from 'rxjs';
 import { REACTIVE_NODE } from '@angular/core/primitives/signals';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AlertController, Platform, ToastController } from '@ionic/angular';
 
 @Component({
@@ -11,6 +11,8 @@ import { AlertController, Platform, ToastController } from '@ionic/angular';
   styleUrls: ['./no-order-reson.component.scss'],
 })
 export class NoOrderResonComponent {
+  fromModule: string | null = null;
+  basePath: string = '';
   existingOutletActivity: any;
   beatId: any;
   outletId: any;
@@ -21,7 +23,8 @@ export class NoOrderResonComponent {
     private router: Router,
     private toastController: ToastController,
     private alertController: AlertController,
-    private platform: Platform
+    private platform: Platform,
+    private activatedRoute: ActivatedRoute,
   ) {
     this.noResonSubCategory(0);
     // this.existingOutletActivity = JSON.parse(localStorage.getItem('outletActivity') || '');
@@ -36,6 +39,14 @@ export class NoOrderResonComponent {
     this.platform.backButton.subscribeWithPriority(10, () => {
       this.goToBackPage();
     });
+
+    this.fromModule = this.activatedRoute.snapshot.queryParamMap.get('from');
+
+    if (this.fromModule === 'jointWork') {
+      this.basePath = '/main/joint-work';
+    } else {
+      this.basePath = '/main/retailing';
+    }
   }
 
   noOrderReason: any[] = [
@@ -104,7 +115,7 @@ export class NoOrderResonComponent {
             console.log('reasonList---->', this.reasonList);
           }
         },
-        error: (error: any) => {},
+        error: (error: any) => { },
       });
   }
 
@@ -181,15 +192,22 @@ export class NoOrderResonComponent {
         buttons: [
           {
             text: 'Cancel',
-            handler: (data: any) => {},
+            handler: (data: any) => { },
           },
           {
             text: 'Ok',
             handler: async (data: any) => {
+              // this.router.navigate([
+              //   '/main/retailing/outlet-dashboard',
+              //   this.outletId?.id,
+              // ]);
+
               this.router.navigate([
-                '/main/retailing/outlet-dashboard',
+                `${this.basePath}/outlet-dashboard`,
                 this.outletId?.id,
-              ]);
+              ], {
+                queryParams: { from: this.fromModule }
+              });
             },
           },
         ],
